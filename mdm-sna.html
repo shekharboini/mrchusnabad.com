@@ -60,7 +60,6 @@
     color: var(--text);
   }
   input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,148,136,0.18); }
-  .hoa-note { font-size: 11px; color: #475569; margin-top: 4px; }
 
   .checks { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
   .check-pill {
@@ -191,13 +190,28 @@
 
     <div class="field">
       <label>Item / Work <span class="req">*</span></label>
-      <select id="itemWork">
-        <option value="Egg Cost PP–VIII (PP–VIII)" data-hoa="2202-01-112-25-07-500-503 | Class: PP–VIII">Egg Cost PP–VIII (PP–VIII)</option>
-        <option value="Cooking Cost I–V" data-hoa="2202-01-112-25-01-500-503 | Class: I–V">Cooking Cost I–V</option>
-        <option value="Cooking Cost VI–VIII" data-hoa="2202-01-112-25-02-500-503 | Class: VI–VIII">Cooking Cost VI–VIII</option>
-        <option value="Honorarium to Cook-cum-Helpers" data-hoa="2202-01-112-25-05-500-503 | Class: I–VIII">Honorarium to Cook-cum-Helpers</option>
+      <select id="itemWork" onchange="onItemChange()">
+        <option value="Cooking Cost PP–V General (I–V)" data-hoa="" data-ref2="List of Cooking Cost PP–V General enclosed.">Cooking Cost PP–V General (I–V)</option>
+        <option value="Cooking Cost PP–V SC (I–V)" data-hoa="" data-ref2="List of Cooking Cost PP–V SC enclosed.">Cooking Cost PP–V SC (I–V)</option>
+        <option value="Cooking Cost PP–V ST (I–V)" data-hoa="" data-ref2="List of Cooking Cost PP–V ST enclosed.">Cooking Cost PP–V ST (I–V)</option>
+        <option value="Cooking Cost VI–VIII General (VI–VIII)" data-hoa="" data-ref2="List of Cooking Cost VI–VIII General enclosed.">Cooking Cost VI–VIII General (VI–VIII)</option>
+        <option value="Cooking Cost VI–VIII SC (VI–VIII)" data-hoa="" data-ref2="List of Cooking Cost VI–VIII SC enclosed.">Cooking Cost VI–VIII SC (VI–VIII)</option>
+        <option value="Cooking Cost VI–VIII ST (VI–VIII)" data-hoa="" data-ref2="List of Cooking Cost VI–VIII ST enclosed.">Cooking Cost VI–VIII ST (VI–VIII)</option>
+        <option value="Egg Cost PP–VIII (PP–VIII)" data-hoa="2202-01-112-25-07-500-503 | Class: PP–VIII" data-ref2="List of Egg Cost enclosed." selected>Egg Cost PP–VIII (PP–VIII)</option>
+        <option value="Cooking Cost IX–X General (IX–X)" data-hoa="" data-ref2="List of Cooking Cost IX–X General enclosed.">Cooking Cost IX–X General (IX–X)</option>
+        <option value="Cooking Cost IX–X SC (IX–X)" data-hoa="" data-ref2="List of Cooking Cost IX–X SC enclosed.">Cooking Cost IX–X SC (IX–X)</option>
+        <option value="Cooking Cost IX–X ST (IX–X)" data-hoa="" data-ref2="List of Cooking Cost IX–X ST enclosed.">Cooking Cost IX–X ST (IX–X)</option>
+        <option value="Egg Cost IX–X General (IX–X)" data-hoa="" data-ref2="List of Egg Cost IX–X General enclosed.">Egg Cost IX–X General (IX–X)</option>
+        <option value="Egg Cost IX–X SC (IX–X)" data-hoa="" data-ref2="List of Egg Cost IX–X SC enclosed.">Egg Cost IX–X SC (IX–X)</option>
+        <option value="Egg Cost IX–X ST (IX–X)" data-hoa="" data-ref2="List of Egg Cost IX–X ST enclosed.">Egg Cost IX–X ST (IX–X)</option>
+        <option value="CCH Honorarium @ 2000/- (CCH)" data-hoa="" data-ref2="List of CCH Honorarium @ 2000/- enclosed.">CCH Honorarium @ 2000/- (CCH)</option>
+        <option value="CCH Honorarium @ 1000/- (CCH)" data-hoa="2202-01-112-15-28-070-072 | Class: CCH" data-ref2="List of CCH Honorarium @ 1000/- enclosed.">CCH Honorarium @ 1000/- (CCH)</option>
       </select>
-      <div class="hoa-note" id="hoaText">Head of Account: 2202-01-112-25-07-500-503 | Class: PP–VIII</div>
+    </div>
+
+    <div class="field">
+      <label>Head of Account & Class (Editable)</label>
+      <input type="text" id="hoaInput" value="2202-01-112-25-07-500-503 | Class: PP–VIII" placeholder="Enter Head of Account | Class">
     </div>
 
     <div class="grid-2">
@@ -260,6 +274,16 @@
     return n.toLocaleString('en-IN');
   }
 
+  function onItemChange() {
+    const itemSel = document.getElementById('itemWork');
+    const opt = itemSel.options[itemSel.selectedIndex];
+    const hoa = opt.getAttribute('data-hoa') || "";
+    const ref2 = opt.getAttribute('data-ref2') || "";
+    document.getElementById('hoaInput').value = hoa;
+    if (ref2) document.getElementById('ref2').value = ref2;
+    renderDocs();
+  }
+
   function renderDocs() {
     const mandal = (document.getElementById('mandal').value || "HUSNABAD").toUpperCase();
     const meo = document.getElementById('meoName').value || "Smt. B. Manila";
@@ -270,10 +294,8 @@
     const year = document.getElementById('year').value;
     const cat = document.getElementById('category').value;
     const grant = document.getElementById('grantType').value;
-    const itemSel = document.getElementById('itemWork');
-    const itemText = itemSel.value;
-    const hoa = itemSel.options[itemSel.selectedIndex].getAttribute('data-hoa');
-    document.getElementById('hoaText').innerText = `Head of Account: ${hoa}`;
+    const itemText = document.getElementById('itemWork').value;
+    const hoa = document.getElementById('hoaInput').value.trim() || "______________________";
 
     const ref1 = document.getElementById('ref1').value;
     const ref2 = document.getElementById('ref2').value;
@@ -336,12 +358,14 @@
     document.getElementById('year').value = "2026";
     document.getElementById('allottedBy').value = "the DEO, Siddipet";
     procDateEl.valueAsDate = new Date();
-    renderDocs();
+    onItemChange();
   }
 
   document.querySelectorAll('input, select').forEach(el => {
-    el.addEventListener('input', renderDocs);
-    el.addEventListener('change', renderDocs);
+    if (el.id !== 'itemWork') {
+      el.addEventListener('input', renderDocs);
+      el.addEventListener('change', renderDocs);
+    }
   });
   renderDocs();
 </script>
