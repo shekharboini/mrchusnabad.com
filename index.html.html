@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRC HUSNABAD - Mandal Resource Centre</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #e0f2fe;
+    --accent: #0284c7;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f4f7fa;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+  /* Navbar */
+  header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+  .nav-wrap { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; flex-wrap: wrap; gap: 10px; }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+  .brand small { display: block; font-size: 11px; font-weight: 400; color: #bae6fd; }
+  nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  nav button, .drop-btn { background: transparent; color: #fff; border: none; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+  nav button:hover, nav button.active, .dropdown:hover .drop-btn { background: rgba(255,255,255,0.16); }
+
+  /* Dropdown */
+  .dropdown { position: relative; display: inline-block; }
+  .dropdown-content { display: none; position: absolute; right: 0; background: #fff; min-width: 220px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border-radius: 8px; overflow: hidden; z-index: 1001; border: 1px solid var(--border); }
+  .dropdown-content a { color: var(--text); padding: 10px 16px; text-decoration: none; display: block; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .dropdown-content a:hover { background: var(--primary-light); color: var(--primary); }
+  .dropdown:hover .dropdown-content { display: block; }
+
+  /* Hidden Admin Controls */
+  #adminToolbar { display: none; background: #fef3c7; border-bottom: 2px solid #f59e0b; padding: 10px 20px; text-align: center; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  #adminToolbar.visible { display: flex; }
+  .btn-admin { border: none; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; color: #fff; }
+  .btn-save { background: var(--success); }
+  .btn-export { background: var(--primary); }
+  .btn-exit { background: #64748b; }
+  .admin-only { display: none !important; }
+  body.editing .admin-only { display: inline-block !important; }
+  body.editing [contenteditable="true"] { outline: 2px dashed #f59e0b; background: #fffbeb; border-radius: 4px; padding: 2px 4px; }
+
+  /* Main Container */
+  main { max-width: 1120px; margin: 22px auto; padding: 0 16px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+  .hero { background: linear-gradient(135deg, #0f4c81, #0284c7); color: #fff; padding: 34px 28px; border-radius: 12px; margin-bottom: 20px; text-align: center; }
+  .hero h1 { margin: 0 0 8px; font-size: 28px; }
+  .hero p { margin: 0; font-size: 15px; color: #e0f2fe; }
+  h2.sec-title { margin: 0 0 16px; color: var(--primary); font-size: 20px; border-bottom: 2px solid var(--success); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Grids & Tables */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .portal-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .portal-card h3 { margin: 0; color: var(--primary); font-size: 16px; }
+  .portal-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .btn-link { display: inline-block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; }
+  .btn-link:hover { background: var(--primary); }
+  .btn-add { background: var(--success); color: #fff; border: none; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-del { background: var(--danger); color: #fff; border: none; padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+  tr:nth-child(even) { background: #f8fafc; }
+
+  /* Proceeding Generator */
+  label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+  input, select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background: #fff; }
+  input[readonly] { background: #e2e8f0; font-weight: 700; }
+  .details-box { background: var(--primary-light); border-left: 5px solid var(--accent); padding: 18px; border-radius: 6px; margin-top: 15px; }
+  .btn-generate { width: 100%; background: var(--success); color: #fff; border: none; padding: 13px; font-size: 15px; font-weight: 700; border-radius: 6px; cursor: pointer; margin-top: 18px; }
+  .btn-generate:hover { background: #15803d; }
+
+  /* Printable A4 Output */
+  #procOutput { display: none; background: #fff; padding: 40px; border: 1px solid #94a3b8; margin-top: 20px; font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.6; }
+  .proc-head { text-align: center; font-weight: bold; font-size: 16px; text-transform: uppercase; }
+  .proc-present { text-align: center; font-weight: bold; margin: 4px 0 14px; }
+  .proc-meta { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px; }
+  .proc-sub { margin-left: 36px; margin-bottom: 12px; text-align: justify; }
+  .proc-body { text-align: justify; text-indent: 36px; margin-bottom: 12px; }
+  .proc-sign { text-align: right; font-weight: bold; margin-top: 40px; }
+  .btn-print { background: var(--accent); color: #fff; border: none; padding: 9px 18px; border-radius: 5px; font-weight: 700; cursor: pointer; margin-bottom: 14px; font-family: 'Segoe UI', sans-serif; }
+
+  /* Footer */
+  footer { text-align: center; padding: 20px; font-size: 13px; color: var(--muted); border-top: 1px solid #e2e8f0; margin-top: 30px; background: #fff; user-select: none; }
+
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media print {
+    header, #adminToolbar, footer, .no-print { display: none !important; }
+    body { background: #fff; }
+    main { margin: 0; padding: 0; max-width: 100%; }
+    .card { box-shadow: none; border: none; padding: 0; }
+    #procOutput { display: block !important; border: none; padding: 10px; margin: 0; }
+  }
+</style>
+</head>
+<body class="">
+
+<header class="no-print">
+  <div class="nav-wrap">
+    <div class="brand">
+      <span class="editable">MRC HUSNABAD</span>
+      <small class="editable">Mandal Resource Centre, School Education, Siddipet Dist.</small>
+    </div>
+    <nav>
+      <button class="active" onclick="showSection('home', this)">Home</button>
+      <div class="dropdown">
+        <button class="drop-btn" onclick="showSection('proceedings', this)">All Proceedings ▾</button>
+        <div class="dropdown-content">
+          <a onclick="showSection('proceedings')">TS Proceeding Generator</a>
+          <a onclick="showSection('circulars')">Circulars &amp; Notices</a>
+        </div>
+      </div>
+      <button onclick="showSection('reports', this)">Data &amp; Reports</button>
+      <button onclick="showSection('circulars', this)">Circulars</button>
+      <button onclick="showSection('contact', this)">Contact Us</button>
+    </nav>
+  </div>
+</header>
+
+<div id="adminToolbar" class="no-print">
+  <strong>Admin Edit Mode Active:</strong> Click any highlighted text to edit.
+  <button class="btn-admin btn-save" onclick="saveAllData()">Save Changes</button>
+  <button class="btn-admin btn-export" onclick="exportCleanHTML()">Export Updated HTML</button>
+  <button class="btn-admin btn-exit" onclick="exitAdminMode()">Exit Admin</button>
+</div>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <h1 class="editable">MANDAL RESOURCE CENTRE – HUSNABAD</h1>
+      <p class="editable">Office of the Mandal Educational Officer, Husnabad Mandal, Telangana</p>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">Welcome Message</h2>
+      <p class="editable">Welcome to the official digital portal of Mandal Resource Centre (MRC), Husnabad. This portal provides quick access to School Education links, SNA SPARSH grant reporting tools, circulars, and automated MEO proceeding generation for all schools and teachers in Husnabad Mandal.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">
+        <span>Key Officials &amp; Staff Directory</span>
+        <button class="btn-add admin-only" onclick="addStaffRow()">+ Add Staff</button>
+      </h2>
+      <div style="overflow-x:auto;">
+        <table id="staffTable">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Name</th>
+              <th>Designation</th>
+              <th>Office / School</th>
+              <th class="admin-only">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="editable">1</td>
+              <td class="editable">Smt. Bandari. Manila</td>
+              <td class="editable">Mandal Educational Officer (MEO)</td>
+              <td class="editable">MEO Office, Husnabad</td>
+              <td class="admin-only"><button class="btn-del" onclick="deleteRow(this)">Delete</button></td>
+            </tr>
+            <tr>
+              <td class="editable">2</td>
+              <td class="editable">Boini Rajashekhar</td>
+              <td class="editable">MIS Coordinator</td>
+              <td class="editable">MRC Husnabad</td>
+              <td class="admin-only"><button class="btn-del" onclick="deleteRow(this)">Delete</button></td>
+            </tr>
+            <tr>
+              <td class="editable">3</td>
+              <td class="editable">Veldhandi Sanjay</td>
+              <td class="editable">CCO</td>
+              <td class="editable">MRC Husnabad</td>
+              <td class="admin-only"><button class="btn-del" onclick="deleteRow(this)">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA & REPORTS -->
+  <section id="reports" class="section">
+    <div class="card">
+      <h2 class="sec-title">
+        <span>Data &amp; Reports Portals</span>
+        <button class="btn-add admin-only" onclick="addPortalCard()">+ Add Portal</button>
+      </h2>
+      <div class="grid-3" id="portalGrid">
+        <div class="portal-card">
+          <div>
+            <h3 class="editable">SNA SPARSH Reports (FY 2026-27)</h3>
+            <p class="editable">Generate Proceedings, Resolutions, Budget Registers, and Utilization Certificates for Husnabad schools.</p>
+          </div>
+          <div>
+            <a class="btn-link" href="https://shekharboini.github.io/SS-GRANTS-SNA/blank.html" target="_blank">Open Portal</a>
+            <button class="btn-del admin-only" style="margin-left:6px;" onclick="this.closest('.portal-card').remove()">Delete</button>
+          </div>
+        </div>
+        <div class="portal-card">
+          <div>
+            <h3 class="editable">U-DISE+ Portal</h3>
+            <p class="editable">Unified District Information System for Education Plus – student and school data entry.</p>
+          </div>
+          <div>
+            <a class="btn-link" href="https://udiseplus.gov.in/" target="_blank">Open Portal</a>
+            <button class="btn-del admin-only" style="margin-left:6px;" onclick="this.closest('.portal-card').remove()">Delete</button>
+          </div>
+        </div>
+        <div class="portal-card">
+          <div>
+            <h3 class="editable">School Education Telangana</h3>
+            <p class="editable">Official Commissioner &amp; Director of School Education, Government of Telangana portal.</p>
+          </div>
+          <div>
+            <a class="btn-link" href="https://schooledu.telangana.gov.in/SCHOOLEDUCATION/" target="_blank">Open Portal</a>
+            <button class="btn-del admin-only" style="margin-left:6px;" onclick="this.closest('.portal-card').remove()">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIRCULARS -->
+  <section id="circulars" class="section">
+    <div class="card">
+      <h2 class="sec-title">
+        <span>Circulars &amp; Notices</span>
+        <button class="btn-add admin-only" onclick="addCircularRow()">+ Add Circular</button>
+      </h2>
+      <div style="overflow-x:auto;">
+        <table id="circularTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Rc. No</th>
+              <th>Subject</th>
+              <th>Link</th>
+              <th class="admin-only">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="editable">21-12-2026</td>
+              <td class="editable">Rc.No. 01/MEO/HSB/2026</td>
+              <td class="editable">Submission of FY 2026-27 SNA SPARSH Utilization Certificates</td>
+              <td class="editable"><a href="https://shekharboini.github.io/SS-GRANTS-SNA/blank.html" target="_blank">View</a></td>
+              <td class="admin-only"><button class="btn-del" onclick="deleteRow(this)">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL PROCEEDINGS / GENERATOR -->
+  <section id="proceedings" class="section">
+    <div class="card no-print">
+      <h2 class="sec-title">TS Proceeding Generator Dashboard</h2>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>DDO Name:</label>
+          <input type="text" id="ddoName" value="Smt. B. Manila">
+        </div>
+        <div>
+          <label>DDO Designation:</label>
+          <input type="text" id="ddoDesig" value="Mandal Educational Officer">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Mandal:</label>
+          <input type="text" id="mandal" value="HUSNABAD">
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          <div>
+            <label>Rc. No:</label>
+            <input type="text" id="rcNo" placeholder="Rc.No...">
+          </div>
+          <div>
+            <label>Rc. Date:</label>
+            <input type="date" id="rcDate">
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Employee Name &amp; Designation:</label>
+          <input type="text" id="empName" placeholder="e.g., G. Samba Shiva Reddy, SA-Social">
+        </div>
+        <div>
+          <label>Working Place (School):</label>
+          <input type="text" id="schoolName" placeholder="e.g., PMSHRI ZPHS Girls Husnabad">
+        </div>
+      </div>
+
+      <label>Proceeding Type:</label>
+      <select id="procType" onchange="switchProcFields()">
+        <option value="leave">Special / Medical / Family Leaves</option>
+        <option value="agi">Annual Grade Increment (AGI)</option>
+        <option value="aas">Automatic Advancement Scheme (AAS - 6/12/18/24 Years)</option>
+      </select>
+
+      <div id="leaveFields" class="details-box">
+        <label>Specific Leave Type:</label>
+        <select id="leaveType" style="margin-bottom:12px;">
+          <option value="Maternity Leave">Maternity Leave</option>
+          <option value="Paternity Leave">Paternity Leave</option>
+          <option value="Child Care Leave (CCL)">Child Care Leave (CCL)</option>
+          <option value="Medical Leave (Commuted Leave)">Medical Leave (Commuted Leave)</option>
+          <option value="Earned Leave">Earned Leave</option>
+          <option value="Half Pay Leave">Half Pay Leave</option>
+        </select>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div><label>Leave From:</label><input type="date" id="leaveFrom" onchange="calcLeaveDays()"></div>
+          <div><label>Leave To:</label><input type="date" id="leaveTo" onchange="calcLeaveDays()"></div>
+        </div>
+        <div class="grid-2">
+          <div><label>No. of Days (Auto):</label><input type="text" id="numDays" readonly=""></div>
+          <div><label>Leaves at Credit (Before):</label><input type="number" id="creditLeaves" placeholder="e.g., 180"></div>
+        </div>
+      </div>
+
+      <div id="agiFields" class="details-box" style="display:none;">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div><label>Present Pay (₹):</label><input type="number" id="agiOldPay" placeholder="e.g., 51320"></div>
+          <div><label>New Pay After Increment (₹):</label><input type="number" id="agiNewPay" placeholder="e.g., 52850"></div>
+        </div>
+        <label>Increment Effective Date:</label>
+        <input type="date" id="agiDate">
+      </div>
+
+      <div id="aasFields" class="details-box" style="display:none;">
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label>AAS Stage:</label>
+            <select id="aasStage">
+              <option value="6 Years (SPP-I)">6 Years (SPP-I)</option>
+              <option value="12 Years (SPP-IA)">12 Years (SPP-IA)</option>
+              <option value="18 Years (SPP-II)">18 Years (SPP-II)</option>
+              <option value="24 Years (SGP / SPP-IIA)">24 Years (SGP / SPP-IIA)</option>
+            </select>
+          </div>
+          <div><label>Effective Date:</label><input type="date" id="aasDate"></div>
+        </div>
+        <label>New Scale / Fixed Pay Details:</label>
+        <input type="text" id="aasPay" placeholder="e.g., Fixed at ₹54,220 in scale...">
+      </div>
+
+      <button class="btn-generate" onclick="generateProceeding()">Generate Proceeding Document</button>
+    </div>
+
+    <div id="procOutput">
+      <button class="btn-print no-print" onclick="window.print()">Print / Save as PDF</button>
+      <div id="procContent"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="card">
+      <h2 class="sec-title">Contact Us</h2>
+      <p class="editable"><strong>Office:</strong> Mandal Educational Office (MEO) &amp; Mandal Resource Centre (MRC), Husnabad</p>
+      <p class="editable"><strong>District:</strong> Siddipet, Telangana</p>
+      <p class="editable"><strong>MIS Coordinator:</strong> Boini Rajashekhar</p>
+      <p class="editable"><strong>Office Timings:</strong> Monday – Saturday, 10:00 AM to 5:00 PM</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footerTrigger">© 2026 Mandal Resource Centre (MRC) Husnabad – School Education Portal</span>
+</footer>
+
+<script>
+  const ADMIN_PIN = "husnabad123";
+  let footerClicks = 0, clickTimer;
+
+  // Navigation
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  }
+
+  // Secret Admin Triggers (NEVER visible to public)
+  if (new URLSearchParams(window.location.search).get('admin') === '1') {
+    promptAdminLogin();
+  }
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+      e.preventDefault();
+      promptAdminLogin();
+    }
+  });
+  document.getElementById('footerTrigger').addEventListener('click', () => {
+    footerClicks++;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => footerClicks = 0, 1500);
+    if (footerClicks >= 5) {
+      footerClicks = 0;
+      promptAdminLogin();
+    }
+  });
+
+  function promptAdminLogin() {
+    const pin = prompt("Enter Admin PIN:");
+    if (pin === ADMIN_PIN) {
+      document.body.classList.add('editing');
+      document.getElementById('adminToolbar').classList.add('visible');
+      document.querySelectorAll('.editable').forEach(el => el.setAttribute('contenteditable', 'true'));
+    } else if (pin !== null) {
+      alert("Incorrect PIN.");
+    }
+  }
+
+  function exitAdminMode() {
+    document.body.classList.remove('editing');
+    document.getElementById('adminToolbar').classList.remove('visible');
+    document.querySelectorAll('.editable').forEach(el => el.removeAttribute('contenteditable'));
+  }
+
+  function saveAllData() {
+    localStorage.setItem('mrc_husnabad_main', document.querySelector('main').innerHTML);
+    alert("Changes saved in this browser! Use 'Export Updated HTML' to publish for everyone.");
+  }
+
+  function exportCleanHTML() {
+    exitAdminMode();
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mrc-husnabad-portal.html";
+    a.click();
+    promptAdminLogin();
+  }
+
+  // Load saved edits if present
+  const savedMain = localStorage.getItem('mrc_husnabad_main');
+  if (savedMain) {
+    document.querySelector('main').innerHTML = savedMain;
+  }
+
+  // Admin Add/Delete helpers
+  function deleteRow(btn) { btn.closest('tr').remove(); }
+  function addStaffRow() {
+    const tbody = document.querySelector('#staffTable tbody');
+    const n = tbody.rows.length + 1;
+    const tr = tbody.insertRow();
+    tr.innerHTML = `<td class="editable" contenteditable="true">${n}</td><td class="editable" contenteditable="true">New Staff</td><td class="editable" contenteditable="true">Designation</td><td class="editable" contenteditable="true">School</td><td class="admin-only"><button class="btn-del" onclick="deleteRow(this)">Delete</button></td>`;
+  }
+  function addCircularRow() {
+    const tbody = document.querySelector('#circularTable tbody');
+    const tr = tbody.insertRow();
+    tr.innerHTML = `<td class="editable" contenteditable="true">Date</td><td class="editable" contenteditable="true">Rc.No...</td><td class="editable" contenteditable="true">Subject</td><td class="editable" contenteditable="true"><a href="#" target="_blank">View</a></td><td class="admin-only"><button class="btn-del" onclick="deleteRow(this)">Delete</button></td>`;
+  }
+  function addPortalCard() {
+    const url = prompt("Enter Portal URL:", "https://");
+    const title = prompt("Enter Portal Title:", "New Portal");
+    if (!url || !title) return;
+    const div = document.createElement('div');
+    div.className = 'portal-card';
+    div.innerHTML = `<div><h3 class="editable" contenteditable="true">${title}</h3><p class="editable" contenteditable="true">Portal description.</p></div><div><a class="btn-link" href="${url}" target="_blank">Open Portal</a><button class="btn-del admin-only" style="margin-left:6px;" onclick="this.closest('.portal-card').remove()">Delete</button></div>`;
+    document.getElementById('portalGrid').appendChild(div);
+  }
+
+  // Proceeding Generator
+  const rcDateEl = document.getElementById('rcDate');
+  if (rcDateEl) rcDateEl.valueAsDate = new Date();
+
+  function fmtDate(val) {
+    if (!val) return "__________";
+    const [y, m, d] = val.split("-");
+    return `${d}-${m}-${y}`;
+  }
+
+  function switchProcFields() {
+    const t = document.getElementById('procType').value;
+    document.getElementById('leaveFields').style.display = t === 'leave' ? 'block' : 'none';
+    document.getElementById('agiFields').style.display = t === 'agi' ? 'block' : 'none';
+    document.getElementById('aasFields').style.display = t === 'aas' ? 'block' : 'none';
+  }
+
+  function calcLeaveDays() {
+    const f = document.getElementById('leaveFrom').value;
+    const t = document.getElementById('leaveTo').value;
+    if (f && t) {
+      const diff = Math.floor((new Date(t) - new Date(f)) / 86400000) + 1;
+      document.getElementById('numDays').value = diff > 0 ? diff : "Invalid";
+    }
+  }
+
+  function generateProceeding() {
+    const ddo = document.getElementById('ddoName').value || "________________";
+    const desig = document.getElementById('ddoDesig').value || "Mandal Educational Officer";
+    const mandal = (document.getElementById('mandal').value || "HUSNABAD").toUpperCase();
+    const rcNo = document.getElementById('rcNo').value || "_______/MEO/HSB/2026";
+    const rcDate = fmtDate(document.getElementById('rcDate').value);
+    const emp = document.getElementById('empName').value || "________________";
+    const school = document.getElementById('schoolName').value || "________________";
+    const type = document.getElementById('procType').value;
+
+    let subText = "", orderBody = "";
+    if (type === 'leave') {
+      const lt = document.getElementById('leaveType').value;
+      const from = fmtDate(document.getElementById('leaveFrom').value);
+      const to = fmtDate(document.getElementById('leaveTo').value);
+      const days = parseInt(document.getElementById('numDays').value) || 0;
+      const credit = parseInt(document.getElementById('creditLeaves').value);
+      const balLine = (!isNaN(credit) && days > 0) ? `<div class="proc-body">Leaves at credit before sanction: ${credit} days. Balance at credit after sanction: ${Math.max(0, credit - days)} days.</div>` : "";
+      subText = `Sanction of ${lt} to ${emp}, ${school}, Mandal ${mandal} – Orders – Issued.`;
+      orderBody = `<div class="proc-body"><strong>ORDER:</strong> In the circumstances stated in the reference cited above, the ${desig}, ${mandal} is pleased to sanction <strong>${days > 0 ? days : '___'} days</strong> of <strong>${lt}</strong> to <strong>${emp}</strong> working at <strong>${school}</strong> from <strong>${from}</strong> to <strong>${to}</strong> under the Telangana Leave Rules.</div>${balLine}`;
+    } else if (type === 'agi') {
+      const oldP = document.getElementById('agiOldPay').value || "______";
+      const newP = document.getElementById('agiNewPay').value || "______";
+      const eff = fmtDate(document.getElementById('agiDate').value);
+      subText = `Sanction of Annual Grade Increment to ${emp}, ${school}, Mandal ${mandal} – Orders – Issued.`;
+      orderBody = `<div class="proc-body"><strong>ORDER:</strong> The ${desig}, ${mandal} is pleased to sanction the Annual Grade Increment to <strong>${emp}</strong>, ${school}, raising pay from <strong>₹${oldP}</strong> to <strong>₹${newP}</strong> with effect from <strong>${eff}</strong>.</div>`;
+    } else {
+      const st = document.getElementById('aasStage').value;
+      const eff = fmtDate(document.getElementById('aasDate').value);
+      const pay = document.getElementById('aasPay').value || "________________";
+      subText = `Appointment under Automatic Advancement Scheme (${st}) to ${emp}, ${school} – Orders – Issued.`;
+      orderBody = `<div class="proc-body"><strong>ORDER:</strong> The ${desig}, ${mandal} is pleased to sanction <strong>${st}</strong> under the Automatic Advancement Scheme to <strong>${emp}</strong>, ${school}, with effect from <strong>${eff}</strong>. Pay fixation details: <strong>${pay}</strong>.</div>`;
+    }
+
+    document.getElementById('procContent').innerHTML = `
+      <div class="proc-head">PROCEEDINGS OF THE MANDAL EDUCATIONAL OFFICER :: ${mandal}</div>
+      <div class="proc-present">Present: ${ddo}, ${desig}</div>
+      <div class="proc-meta"><div>Rc.No. ${rcNo}</div><div>Dated: ${rcDate}</div></div>
+      <hr>
+      <div class="proc-sub"><strong>Sub:</strong> School Education – Estt. – ${subText}<br><strong>Ref:</strong> Application of the individual dated ${rcDate}, forwarded by the Headmaster concerned.</div>
+      <div style="text-align:center;font-weight:bold;margin:10px 0;">***</div>
+      ${orderBody}
+      <div class="proc-body">The Headmaster concerned is requested to make necessary entries in the Service Register (SR) of the individual under proper attestation.</div>
+      <div class="proc-sign">${desig},<br>${mandal}</div>
+      <div style="margin-top:20px;font-size:13px;"><strong>To:</strong><br>1. The Individual concerned through the Headmaster.<br>2. The Headmaster, ${school}.<br>3. Copy to Stock File.</div>
+    `;
+    const out = document.getElementById('procOutput');
+    out.style.display = 'block';
+    out.scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+
+</body></html>
