@@ -19,18 +19,19 @@
   .top-banner {
     background: linear-gradient(90deg, #475569, #64748b);
     color: #fff;
-    padding: 18px 24px;
+    padding: 16px 24px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   }
   .top-banner h1 { margin: 0 0 4px; font-size: 20px; }
   .top-banner p { margin: 0; font-size: 13px; color: #e2e8f0; }
 
+  /* Left: Inputs | Right: Preview */
   .layout {
-    max-width: 1280px;
+    max-width: 1360px;
     margin: 20px auto;
     padding: 0 16px;
     display: grid;
-    grid-template-columns: 1.25fr 0.95fr;
+    grid-template-columns: 0.92fr 1.28fr;
     gap: 20px;
     align-items: start;
   }
@@ -38,21 +39,28 @@
   .panel {
     background: var(--card);
     border-radius: 16px;
-    padding: 22px;
+    padding: 20px;
     box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     border: 1px solid #fff;
   }
-  .panel-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 14px; letter-spacing: 0.4px; }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .panel-title { font-size: 14px; font-weight: 800; color: var(--primary); margin: 0; letter-spacing: 0.4px; }
+  .badge { background: #e0f2fe; color: var(--primary); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 10px; margin-bottom: 12px; }
-  .field { margin-bottom: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 10px; margin-bottom: 10px; }
+  .field { margin-bottom: 10px; }
   .grid-2 .field, .grid-3 .field { margin-bottom: 0; }
-  label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
   .req { color: #dc2626; }
   input, select {
     width: 100%;
-    padding: 9px 11px;
+    padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 13px;
@@ -61,313 +69,22 @@
   }
   input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,148,136,0.18); }
 
-  .checks { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+  .checks { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
   .check-pill {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 7px;
     background: #fff; border: 1px solid var(--border);
-    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .check-pill input { width: auto; accent-color: var(--teal); }
 
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  button {
-    border: none; padding: 10px 16px; border-radius: 8px;
-    font-size: 13px; font-weight: 700; cursor: pointer;
-  }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { border: none; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn-gen { background: var(--teal); color: #fff; }
   .btn-print { background: var(--primary); color: #fff; }
   .btn-reset { background: #fff; color: #334155; border: 1px solid var(--border); }
 
   /* Preview A4 Sheets */
-  .doc-sheet {
-    background: #fff;
-    padding: 34px 38px;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    font-family: 'Times New Roman', Times, serif;
-    color: #000;
-    line-height: 1.55;
-    font-size: 14px;
-    margin-bottom: 20px;
-  }
-  .doc-head { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; }
-  .doc-present { text-align: center; font-weight: bold; margin: 4px 0 12px; }
-  .doc-meta { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
-  .doc-sub { margin-left: 30px; margin-bottom: 10px; text-align: justify; }
-  .doc-body { text-align: justify; text-indent: 30px; margin-bottom: 10px; }
-  .doc-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-  .doc-table th, .doc-table td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
-  .doc-sign { text-align: right; font-weight: bold; margin-top: 34px; }
-  .page-break { page-break-before: always; }
-
-  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
-  @media print {
-    body { background: #fff; }
-    .top-banner, .no-print { display: none !important; }
-    .layout { display: block; margin: 0; padding: 0; max-width: 100%; }
-    .doc-sheet { box-shadow: none; border: none; padding: 12px; margin: 0; }
-  }
-</style>
-</head>
-<body>
-
-<div class="top-banner">
-  <h1>MDM Reports – Proceeding & Non-Drawal Certificate</h1>
-  <p>Fill the required inputs. Both documents update live as you type. Amount is claimed through IFMIS SNA SPARSH.</p>
-</div>
-
-<div class="layout">
-  <!-- LIVE PREVIEW -->
-  <div id="previewArea">
-    <div id="proceedingDoc" class="doc-sheet"></div>
-    <div id="ndcDoc" class="doc-sheet page-break"></div>
-  </div>
-
-  <!-- INPUT FORM -->
-  <div class="panel no-print">
-    <div class="panel-title">REPORT INPUTS</div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Mandal / MRC Name <span class="req">*</span></label>
-        <input type="text" id="mandal" value="HUSNABAD">
-      </div>
-      <div class="field">
-        <label>Name of MEO & Qualification <span class="req">*</span></label>
-        <input type="text" id="meoName" value="Smt. B. Manila">
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Proceeding No. <span class="req">*</span></label>
-        <input type="text" id="procNo" value="D4/MDM/2026">
-      </div>
-      <div class="field">
-        <label>Proceeding Date <span class="req">*</span></label>
-        <input type="date" id="procDate">
-      </div>
-    </div>
-
-    <div class="grid-3">
-      <div class="field">
-        <label>Financial Year <span class="req">*</span></label>
-        <input type="text" id="finYear" value="2026-27">
-      </div>
-      <div class="field">
-        <label>Month <span class="req">*</span></label>
-        <select id="month">
-          <option>January</option><option>February</option><option>March</option>
-          <option selected>April</option><option>May</option><option>June</option>
-          <option>July</option><option>August</option><option>September</option>
-          <option>October</option><option>November</option><option>December</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Year <span class="req">*</span></label>
-        <input type="number" id="year" value="2026">
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Category <span class="req">*</span></label>
-        <select id="category">
-          <option value="GEN (General)">GEN (General)</option>
-          <option value="SC (Scheduled Caste)">SC (Scheduled Caste)</option>
-          <option value="ST (Scheduled Tribe)">ST (Scheduled Tribe)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Grant Type <span class="req">*</span></label>
-        <select id="grantType">
-          <option value="Other Grant-in-aid share">Other Grant-in-aid share</option>
-          <option value="Central Share">Central Share</option>
-          <option value="State Share">State Share</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Item / Work <span class="req">*</span></label>
-      <select id="itemWork" onchange="onItemChange()">
-        <option value="Cooking Cost PP–V General (I–V)" data-hoa="" data-ref2="List of Cooking Cost PP–V General enclosed.">Cooking Cost PP–V General (I–V)</option>
-        <option value="Cooking Cost PP–V SC (I–V)" data-hoa="" data-ref2="List of Cooking Cost PP–V SC enclosed.">Cooking Cost PP–V SC (I–V)</option>
-        <option value="Cooking Cost PP–V ST (I–V)" data-hoa="" data-ref2="List of Cooking Cost PP–V ST enclosed.">Cooking Cost PP–V ST (I–V)</option>
-        <option value="Cooking Cost VI–VIII General (VI–VIII)" data-hoa="" data-ref2="List of Cooking Cost VI–VIII General enclosed.">Cooking Cost VI–VIII General (VI–VIII)</option>
-        <option value="Cooking Cost VI–VIII SC (VI–VIII)" data-hoa="" data-ref2="List of Cooking Cost VI–VIII SC enclosed.">Cooking Cost VI–VIII SC (VI–VIII)</option>
-        <option value="Cooking Cost VI–VIII ST (VI–VIII)" data-hoa="" data-ref2="List of Cooking Cost VI–VIII ST enclosed.">Cooking Cost VI–VIII ST (VI–VIII)</option>
-        <option value="Egg Cost PP–VIII (PP–VIII)" data-hoa="2202-01-112-25-07-500-503 | Class: PP–VIII" data-ref2="List of Egg Cost enclosed." selected>Egg Cost PP–VIII (PP–VIII)</option>
-        <option value="Cooking Cost IX–X General (IX–X)" data-hoa="" data-ref2="List of Cooking Cost IX–X General enclosed.">Cooking Cost IX–X General (IX–X)</option>
-        <option value="Cooking Cost IX–X SC (IX–X)" data-hoa="" data-ref2="List of Cooking Cost IX–X SC enclosed.">Cooking Cost IX–X SC (IX–X)</option>
-        <option value="Cooking Cost IX–X ST (IX–X)" data-hoa="" data-ref2="List of Cooking Cost IX–X ST enclosed.">Cooking Cost IX–X ST (IX–X)</option>
-        <option value="Egg Cost IX–X General (IX–X)" data-hoa="" data-ref2="List of Egg Cost IX–X General enclosed.">Egg Cost IX–X General (IX–X)</option>
-        <option value="Egg Cost IX–X SC (IX–X)" data-hoa="" data-ref2="List of Egg Cost IX–X SC enclosed.">Egg Cost IX–X SC (IX–X)</option>
-        <option value="Egg Cost IX–X ST (IX–X)" data-hoa="" data-ref2="List of Egg Cost IX–X ST enclosed.">Egg Cost IX–X ST (IX–X)</option>
-        <option value="CCH Honorarium @ 2000/- (CCH)" data-hoa="" data-ref2="List of CCH Honorarium @ 2000/- enclosed.">CCH Honorarium @ 2000/- (CCH)</option>
-        <option value="CCH Honorarium @ 1000/- (CCH)" data-hoa="2202-01-112-15-28-070-072 | Class: CCH" data-ref2="List of CCH Honorarium @ 1000/- enclosed.">CCH Honorarium @ 1000/- (CCH)</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Head of Account & Class (Editable)</label>
-      <input type="text" id="hoaInput" value="2202-01-112-25-07-500-503 | Class: PP–VIII" placeholder="Enter Head of Account | Class">
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Reference 1 (Rc.No. & Date) <span class="req">*</span></label>
-        <input type="text" id="ref1" value="Rc.No.4771/B6/B1/MDM/2026">
-      </div>
-      <div class="field">
-        <label>Reference 2 (Enclosure) <span class="req">*</span></label>
-        <input type="text" id="ref2" value="List of Egg Cost enclosed.">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Sanctioned Amount (Rs.) <span class="req">*</span></label>
-      <input type="number" id="sanctionedAmt" value="6360">
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Budget Allotted By <span class="req">*</span></label>
-        <input type="text" id="allottedBy" value="the DEO, Siddipet">
-      </div>
-      <div class="field">
-        <label>Budget Allotted (Rs.) <span class="req">*</span></label>
-        <input type="number" id="allottedAmt" value="106422">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>IFMIS SNA SPARSH Claim Reference (optional)</label>
-      <input type="text" id="ifmisRef" placeholder="e.g. IFMIS claim no. / token no.">
-    </div>
-
-    <div class="checks">
-      <label class="check-pill"><input type="checkbox" id="chkProc" checked> Proceeding</label>
-      <label class="check-pill"><input type="checkbox" id="chkNdc" checked> Non-Drawal Certificate</label>
-    </div>
-
-    <div class="actions">
-      <button class="btn-gen" onclick="renderDocs()">Generate Reports</button>
-      <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
-      <button class="btn-reset" onclick="resetForm()">Reset</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  const procDateEl = document.getElementById('procDate');
-  procDateEl.valueAsDate = new Date();
-
-  function formatDate(dStr) {
-    if (!dStr) return "__________";
-    const [y, m, d] = dStr.split("-");
-    return `${d}-${m}-${y}`;
-  }
-
-  function formatINR(num) {
-    const n = Number(num) || 0;
-    return n.toLocaleString('en-IN');
-  }
-
-  function onItemChange() {
-    const itemSel = document.getElementById('itemWork');
-    const opt = itemSel.options[itemSel.selectedIndex];
-    const hoa = opt.getAttribute('data-hoa') || "";
-    const ref2 = opt.getAttribute('data-ref2') || "";
-    document.getElementById('hoaInput').value = hoa;
-    if (ref2) document.getElementById('ref2').value = ref2;
-    renderDocs();
-  }
-
-  function renderDocs() {
-    const mandal = (document.getElementById('mandal').value || "HUSNABAD").toUpperCase();
-    const meo = document.getElementById('meoName').value || "Smt. B. Manila";
-    const procNo = document.getElementById('procNo').value || "D4/MDM/2026";
-    const procDate = formatDate(document.getElementById('procDate').value);
-    const fy = document.getElementById('finYear').value || "2026-27";
-    const month = document.getElementById('month').value;
-    const year = document.getElementById('year').value;
-    const cat = document.getElementById('category').value;
-    const grant = document.getElementById('grantType').value;
-    const itemText = document.getElementById('itemWork').value;
-    const hoa = document.getElementById('hoaInput').value.trim() || "______________________";
-
-    const ref1 = document.getElementById('ref1').value;
-    const ref2 = document.getElementById('ref2').value;
-    const amt = Number(document.getElementById('sanctionedAmt').value) || 0;
-    const allottedBy = document.getElementById('allottedBy').value || "the DEO, Siddipet";
-    const allottedAmt = Number(document.getElementById('allottedAmt').value) || 0;
-    const balance = allottedAmt - amt;
-    const ifmis = document.getElementById('ifmisRef').value.trim();
-    const ifmisLine = ifmis ? `<br><strong>IFMIS SNA SPARSH Ref:</strong> ${ifmis}` : "";
-
-    const showProc = document.getElementById('chkProc').checked;
-    const showNdc = document.getElementById('chkNdc').checked;
-    document.getElementById('proceedingDoc').style.display = showProc ? 'block' : 'none';
-    document.getElementById('ndcDoc').style.display = showNdc ? 'block' : 'none';
-
-    document.getElementById('proceedingDoc').innerHTML = `
-      <div class="doc-head">PROCEEDINGS OF THE MANDAL EDUCATIONAL OFFICER :: ${mandal}</div>
-      <div class="doc-present">Present: ${meo}, Mandal Educational Officer</div>
-      <div class="doc-meta"><div>Procs.Rc.No. ${procNo}</div><div>Dated: ${procDate}</div></div>
-      <hr>
-      <div class="doc-sub">
-        <strong>Sub:</strong> PM POSHAN (MDM) – Sanction of <strong>Rs. ${formatINR(amt)}/-</strong> towards <strong>${itemText}</strong> for the month of <strong>${month} ${year}</strong> (F.Y. ${fy}) under <strong>${cat} – ${grant}</strong> through IFMIS SNA SPARSH – Orders – Issued.<br>
-        <strong>Ref:</strong> 1. ${ref1}<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. ${ref2}${ifmisLine}
-      </div>
-      <div style="text-align:center;font-weight:bold;margin:8px 0;">***</div>
-      <div class="doc-body">
-        <strong>ORDER:</strong> In pursuance of the references cited above, sanction is hereby accorded for an amount of <strong>Rs. ${formatINR(amt)}/-</strong> towards <strong>${itemText}</strong> in respect of schools in <strong>${mandal}</strong> Mandal for the month of <strong>${month} ${year}</strong> under <strong>${cat} (${grant})</strong>.
-      </div>
-      <table class="doc-table">
-        <tr><th>Head of Account</th><td>${hoa}</td></tr>
-        <tr><th>Budget Allotted by ${allottedBy}</th><td>Rs. ${formatINR(allottedAmt)}/-</td></tr>
-        <tr><th>Present Sanctioned Amount</th><td><strong>Rs. ${formatINR(amt)}/-</strong></td></tr>
-        <tr><th>Balance Budget Available</th><td>Rs. ${formatINR(balance)}/-</td></tr>
-      </table>
-      <div class="doc-body">
-        The amount shall be claimed through <strong>IFMIS SNA SPARSH</strong> and credited directly to the concerned accounts as per the enclosed list.
-      </div>
-      <div class="doc-sign">Mandal Educational Officer,<br>${mandal}</div>
-    `;
-
-    document.getElementById('ndcDoc').innerHTML = `
-      <div class="doc-head" style="text-decoration:underline;margin-bottom:14px;">NON-DRAWAL CERTIFICATE</div>
-      <div class="doc-meta"><div>Ref. Procs.Rc.No. ${procNo}</div><div>Dated: ${procDate}</div></div>
-      <div class="doc-body" style="margin-top:20px;">
-        Certified that the amount of <strong>Rs. ${formatINR(amt)}/-</strong> sanctioned towards <strong>${itemText}</strong> for the month of <strong>${month} ${year}</strong> (F.Y. ${fy}) under <strong>${cat} – ${grant}</strong> (${hoa}) in respect of <strong>${mandal}</strong> Mandal has <strong>not been drawn or claimed earlier</strong> in any bill or portal prior to this claim through <strong>IFMIS SNA SPARSH</strong>.
-      </div>
-      <div class="doc-body">
-        Further certified that the budget allotted by <strong>${allottedBy}</strong> is <strong>Rs. ${formatINR(allottedAmt)}/-</strong>, and after deducting the present claim of <strong>Rs. ${formatINR(amt)}/-</strong>, the balance amount is <strong>Rs. ${formatINR(balance)}/-</strong>.${ifmis ? ` (IFMIS Ref: ${ifmis})` : ''}
-      </div>
-      <div class="doc-sign">Mandal Educational Officer,<br>${mandal}</div>
-    `;
-  }
-
-  function resetForm() {
-    document.querySelectorAll('input[type="text"], input[type="number"]').forEach(i => i.value = "");
-    document.getElementById('mandal').value = "HUSNABAD";
-    document.getElementById('meoName').value = "Smt. B. Manila";
-    document.getElementById('finYear').value = "2026-27";
-    document.getElementById('year').value = "2026";
-    document.getElementById('allottedBy').value = "the DEO, Siddipet";
-    procDateEl.valueAsDate = new Date();
-    onItemChange();
-  }
-
-  document.querySelectorAll('input, select').forEach(el => {
-    if (el.id !== 'itemWork') {
-      el.addEventListener('input', renderDocs);
-      el.addEventListener('change', renderDocs);
-    }
-  });
-  renderDocs();
-</script>
-</body>
-</html>
+  .preview-wrap {
+    background: rgba(255,255,255,0.65);
+    border-radius: 16px;
+    padding:
