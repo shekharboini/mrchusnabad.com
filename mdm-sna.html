@@ -9,17 +9,17 @@
     --primary: #0f4c81;
     --teal: #0d9488;
     --danger: #dc2626;
-    --card: #f4f8fd;
+    --card: #ffffff;
     --border: #cbd5e1;
     --text: #1e293b;
   }
   * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-  body { margin: 0; background: linear-gradient(135deg, #c7d2fe 0%, #e0e7ff 50%, #fce7f3 100%); color: var(--text); min-height: 100vh; }
-  .top-banner { background: linear-gradient(90deg, #475569, #64748b); color: #fff; padding: 18px 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  body { margin: 0; background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #ecfeff 100%); color: var(--text); min-height: 100vh; }
+  .top-banner { background: linear-gradient(90deg, #0f4c81, #0d9488); color: #fff; padding: 18px 24px; box-shadow: 0 4px 12px rgba(15, 76, 129, 0.18); }
   .top-banner h1 { margin: 0 0 4px; font-size: 20px; }
-  .top-banner p { margin: 0; font-size: 13px; color: #e2e8f0; }
-  .layout { max-width: 1280px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start; }
-  .panel { background: var(--card); border-radius: 16px; padding: 22px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 1px solid #fff; }
+  .top-banner p { margin: 0; font-size: 13px; color: #e0f2fe; }
+  .layout { max-width: 1280px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 20px; align-items: start; }
+  .panel { background: var(--card); border-radius: 16px; padding: 22px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; }
   .panel-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 14px; letter-spacing: 0.4px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 10px; margin-bottom: 12px; }
@@ -45,7 +45,7 @@
   .upload-status { font-size: 11px; color: #475569; text-align: center; }
 
   .checks { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
-  .check-pill { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .check-pill { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
   .check-pill input { width: auto; accent-color: var(--teal); }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   button { border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -107,11 +107,7 @@
 </div>
 
 <div class="layout">
-  <div id="previewArea">
-    <div id="proceedingDoc" class="doc-sheet"></div>
-    <div id="ndcDoc" class="doc-sheet page-break"></div>
-  </div>
-
+  <!-- LEFT SIDE: REPORT INPUTS -->
   <div class="panel no-print">
     <div class="panel-title">REPORT INPUTS</div>
 
@@ -260,6 +256,12 @@
       <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
       <button class="btn-reset" onclick="resetForm()">Reset</button>
     </div>
+  </div>
+
+  <!-- RIGHT SIDE: LIVE PREVIEW -->
+  <div id="previewArea">
+    <div id="proceedingDoc" class="doc-sheet"></div>
+    <div id="ndcDoc" class="doc-sheet page-break"></div>
   </div>
 </div>
 
