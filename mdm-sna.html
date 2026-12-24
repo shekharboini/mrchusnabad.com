@@ -50,11 +50,23 @@
   .sign-img { width: 130px; display: block; margin: 0 auto 4px; }
   .page-break { page-break-before: always; }
   @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+  @page {
+    size: A4;
+    margin: 0;
+  }
   @media print {
-    body { background: #fff; }
+    body { background: #fff; margin: 0; }
     .top-banner, .no-print { display: none !important; }
     .layout { display: block; margin: 0; padding: 0; max-width: 100%; }
-    .doc-sheet { box-shadow: none; border: none; padding: 12px; margin: 0; }
+    .doc-sheet {
+      box-shadow: none;
+      border: none;
+      margin: 0;
+      padding: 26mm 18mm 20mm 18mm;
+    }
+    .sign-box {
+      margin-top: 65px;
+    }
   }
 </style>
 </head>
