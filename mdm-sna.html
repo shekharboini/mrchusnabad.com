@@ -8,6 +8,7 @@
   :root {
     --primary: #0f4c81;
     --teal: #0d9488;
+    --danger: #dc2626;
     --card: #f4f8fd;
     --border: #cbd5e1;
     --text: #1e293b;
@@ -30,12 +31,18 @@
   input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,148,136,0.18); }
 
   .upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .upload-box { display: flex; flex-direction: column; gap: 4px; }
   .upload-btn {
     display: block; text-align: center; background: #fff; border: 1.5px dashed var(--teal);
     color: var(--teal); padding: 9px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .upload-btn:hover { background: #f0fdfa; }
-  .upload-status { font-size: 11px; color: #475569; margin-top: 3px; text-align: center; }
+  .btn-del {
+    display: none; background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5;
+    padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; width: 100%;
+  }
+  .btn-del:hover { background: #fecaca; }
+  .upload-status { font-size: 11px; color: #475569; text-align: center; }
 
   .checks { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
   .check-pill { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
@@ -45,17 +52,29 @@
   .btn-gen { background: var(--teal); color: #fff; }
   .btn-print { background: var(--primary); color: #fff; }
   .btn-reset { background: #fff; color: #334155; border: 1px solid var(--border); }
-  .doc-sheet { background: #fff; padding: 34px 38px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.55; font-size: 14px; margin-bottom: 20px; }
-  .doc-head { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; }
-  .doc-present { text-align: center; font-weight: bold; margin: 4px 0 12px; }
-  .doc-meta { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
-  .doc-sub { margin-left: 30px; margin-bottom: 10px; text-align: justify; }
+
+  /* Preview A4 Sheets */
+  .doc-sheet { background: #fff; padding: 34px 38px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.55; font-size: 14px; margin-bottom: 20px; position: relative; }
+  .header-wrap { position: relative; padding-top: 6px; padding-bottom: 6px; }
+  .header-stamp {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .doc-head { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; position: relative; z-index: 2; }
+  .doc-present { text-align: center; font-weight: bold; margin: 4px 0 12px; position: relative; z-index: 2; }
+  .doc-meta { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; position: relative; z-index: 2; }
+  .doc-sub { margin-left: 30px; margin-bottom: 10px; text-align: justify; position: relative; z-index: 2; }
   .doc-body { text-align: justify; text-indent: 30px; margin-bottom: 10px; }
   .doc-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
   .doc-table th, .doc-table td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
-  .doc-sign { text-align: right; font-weight: bold; margin-top: 34px; }
-  .sign-box { display: flex; justify-content: flex-end; align-items: flex-end; gap: 20px; margin-top: 55px; }
-  .stamp-img { width: 95px; opacity: 0.85; }
+  .sign-box { display: flex; justify-content: flex-end; align-items: flex-end; margin-top: 55px; }
+  .doc-sign { text-align: center; font-weight: bold; }
   .sign-img { width: 130px; display: block; margin: 0 auto 4px; }
   .page-break { page-break-before: always; }
 
@@ -217,15 +236,17 @@
     </div>
 
     <div class="upload-row">
-      <div>
+      <div class="upload-box">
         <label class="upload-btn" for="signUpload">Upload Sign</label>
         <input type="file" id="signUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event, 'sign')">
         <div class="upload-status" id="signStatus">No file chosen</div>
+        <button type="button" class="btn-del" id="signDelBtn" onclick="deleteImage('sign')">Delete Sign</button>
       </div>
-      <div>
+      <div class="upload-box">
         <label class="upload-btn" for="stampUpload">Upload Stamp</label>
         <input type="file" id="stampUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event, 'stamp')">
         <div class="upload-status" id="stampStatus">No file chosen</div>
+        <button type="button" class="btn-del" id="stampDelBtn" onclick="deleteImage('stamp')">Delete Stamp</button>
       </div>
     </div>
 
@@ -441,14 +462,26 @@
     }
   };
 
-  let signDataUrl = localStorage.getItem('mrc_sign_img') || 'signature.png';
-  let stampDataUrl = localStorage.getItem('mrc_stamp_img') || 'stamp.png';
+  let signDataUrl = localStorage.getItem('mrc_sign_img') || '';
+  let stampDataUrl = localStorage.getItem('mrc_stamp_img') || '';
 
-  if (localStorage.getItem('mrc_sign_img')) {
-    document.getElementById('signStatus').innerText = 'Saved signature ready';
-  }
-  if (localStorage.getItem('mrc_stamp_img')) {
-    document.getElementById('stampStatus').innerText = 'Saved stamp ready';
+  function updateUploadUI() {
+    const signDel = document.getElementById('signDelBtn');
+    const stampDel = document.getElementById('stampDelBtn');
+    if (signDataUrl) {
+      document.getElementById('signStatus').innerText = 'Signature uploaded';
+      signDel.style.display = 'block';
+    } else {
+      document.getElementById('signStatus').innerText = 'No file chosen';
+      signDel.style.display = 'none';
+    }
+    if (stampDataUrl) {
+      document.getElementById('stampStatus').innerText = 'Stamp uploaded';
+      stampDel.style.display = 'block';
+    } else {
+      document.getElementById('stampStatus').innerText = 'No file chosen';
+      stampDel.style.display = 'none';
+    }
   }
 
   function handleImageUpload(event, type) {
@@ -460,15 +493,28 @@
       if (type === 'sign') {
         signDataUrl = dataUrl;
         localStorage.setItem('mrc_sign_img', dataUrl);
-        document.getElementById('signStatus').innerText = file.name;
       } else {
         stampDataUrl = dataUrl;
         localStorage.setItem('mrc_stamp_img', dataUrl);
-        document.getElementById('stampStatus').innerText = file.name;
       }
+      updateUploadUI();
       renderDocs();
     };
     reader.readAsDataURL(file);
+  }
+
+  function deleteImage(type) {
+    if (type === 'sign') {
+      signDataUrl = '';
+      localStorage.removeItem('mrc_sign_img');
+      document.getElementById('signUpload').value = '';
+    } else {
+      stampDataUrl = '';
+      localStorage.removeItem('mrc_stamp_img');
+      document.getElementById('stampUpload').value = '';
+    }
+    updateUploadUI();
+    renderDocs();
   }
 
   const procDateEl = document.getElementById('procDate');
@@ -530,11 +576,13 @@
       hoaBreakdownHTML += '</table>';
     }
 
+    const headerStampImg = stampDataUrl ? '<img src="' + stampDataUrl + '" class="header-stamp" alt="Stamp">' : '';
+    const signImgTag = signDataUrl ? '<img src="' + signDataUrl + '" class="sign-img" alt="Signature">' : '';
+
     const signBlock =
       '<div class="sign-box">' +
-        '<img src="' + stampDataUrl + '" class="stamp-img" alt="Stamp" onerror="this.style.display=\'none\'">' +
-        '<div class="doc-sign" style="margin-top:0;text-align:center;">' +
-          '<img src="' + signDataUrl + '" class="sign-img" alt="Signature" onerror="this.style.display=\'none\'">' +
+        '<div class="doc-sign">' +
+          signImgTag +
           'Mandal Educational Officer,<br>' + mandal +
         '</div>' +
       '</div>';
@@ -543,8 +591,11 @@
     document.getElementById('ndcDoc').style.display = document.getElementById('chkNdc').checked ? 'block' : 'none';
 
     document.getElementById('proceedingDoc').innerHTML =
-      '<div class="doc-head">PROCEEDINGS OF THE MANDAL EDUCATIONAL OFFICER :: ' + mandal + '</div>' +
-      '<div class="doc-present">Present: ' + meo + '</div>' +
+      '<div class="header-wrap">' +
+        headerStampImg +
+        '<div class="doc-head">PROCEEDINGS OF THE MANDAL EDUCATIONAL OFFICER :: ' + mandal + '</div>' +
+        '<div class="doc-present">Present: ' + meo + '</div>' +
+      '</div>' +
       '<div class="doc-meta"><div>Procs.Rc.No. ' + procNo + '</div><div>Dated: ' + procDate + '</div></div><hr>' +
       '<div class="doc-sub"><strong>Sub:</strong> PM POSHAN (MDM) – Sanction of <strong>Rs. ' + formatINR(amt) + '/-</strong> towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> through IFMIS SNA SPARSH – Orders – Issued.<br><strong>Ref:</strong> 1. ' + ref1 + '<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. ' + ref2 + ifmisLine + '</div>' +
       '<div style="text-align:center;font-weight:bold;margin:8px 0;">***</div>' +
@@ -559,7 +610,10 @@
       signBlock;
 
     document.getElementById('ndcDoc').innerHTML =
-      '<div class="doc-head" style="text-decoration:underline;margin-bottom:14px;">NON-DRAWAL CERTIFICATE</div>' +
+      '<div class="header-wrap">' +
+        headerStampImg +
+        '<div class="doc-head" style="text-decoration:underline;margin-bottom:14px;">NON-DRAWAL CERTIFICATE</div>' +
+      '</div>' +
       '<div class="doc-meta"><div>Ref. Procs.Rc.No. ' + procNo + '</div><div>Dated: ' + procDate + '</div></div>' +
       '<div class="doc-body" style="margin-top:20px;">Certified that the amount of <strong>Rs. ' + formatINR(amt) + '/-</strong> sanctioned towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> (' + hoa + ') in respect of <strong>' + mandal + '</strong> Mandal has <strong>not been drawn or claimed earlier</strong> in any bill or portal prior to this claim through <strong>IFMIS SNA SPARSH</strong>.</div>' +
       '<div class="doc-body">Further certified that the budget allotted by <strong>' + allottedBy + '</strong> is <strong>Rs. ' + formatINR(allottedAmt) + '/-</strong>, and after deducting the present claim of <strong>Rs. ' + formatINR(amt) + '/-</strong>, the balance amount is <strong>Rs. ' + formatINR(balance) + '/-</strong>.' + (ifmis ? ' (IFMIS Ref: ' + ifmis + ')' : '') + '</div>' +
@@ -583,6 +637,7 @@
       el.addEventListener('change', renderDocs);
     }
   });
+  updateUploadUI();
   renderDocs();
 </script>
 </body>
