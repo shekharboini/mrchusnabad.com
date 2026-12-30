@@ -29,7 +29,7 @@
   .top-banner h1 { margin: 0 0 2px; font-size: 20px; }
   .top-banner p { margin: 0; font-size: 12.5px; color: #e0e7ff; }
 
-  .container { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
+  .container { max-width: 1220px; margin: 18px auto; padding: 0 14px; }
 
   .card {
     background: #fff;
@@ -66,6 +66,7 @@
     color: var(--text);
   }
   input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+  .hint { font-size: 10.5px; color: #64748b; margin-top: 3px; line-height: 1.3; }
 
   .summary-bar {
     background: #fff;
@@ -77,7 +78,7 @@
     gap: 10px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .pill {
@@ -85,62 +86,86 @@
     color: #fff;
     padding: 7px 12px;
     border-radius: 8px;
-    font-size: 11.5px;
-    min-width: 110px;
+    font-size: 11px;
+    min-width: 115px;
   }
-  .pill span { display: block; font-size: 10px; opacity: 0.85; }
-  .pill strong { font-size: 13px; }
+  .pill span { display: block; font-size: 9.5px; opacity: 0.88; }
+  .pill strong { font-size: 12.5px; }
   .btn-row { display: flex; gap: 8px; }
   button {
     border: none;
-    padding: 10px 16px;
+    padding: 9px 15px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
   }
   .btn-reset { background: #6366f1; color: #fff; }
   .btn-print { background: #f59e0b; color: #fff; }
 
-  /* Preview A4 Docs */
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn {
+    background: #e2e8f0;
+    color: #1e293b;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+  .tab-btn.active { background: #0f4c81; color: #fff; }
+
+  /* Preview Sheets */
   .doc-sheet {
     background: #fff;
     padding: 26px 32px;
     border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     font-family: 'Times New Roman', Times, serif;
     color: #000;
-    line-height: 1.5;
-    font-size: 13.5px;
+    line-height: 1.45;
+    font-size: 12.5px;
     margin-bottom: 20px;
+    overflow-x: auto;
   }
-  .doc-title { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; text-decoration: underline; margin-bottom: 10px; }
-  .doc-head { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; }
-  .doc-subhead { text-align: center; font-weight: bold; font-size: 14px; margin: 2px 0 10px; }
-  .meta { display: flex; justify-content: space-between; font-weight: bold; margin: 8px 0; }
-  .body-p { text-align: justify; text-indent: 32px; margin: 8px 0; }
-  table.doc-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
-  table.doc-tbl th, table.doc-tbl td { border: 1px solid #000; padding: 5px 7px; }
-  table.doc-tbl th { background: #f1f5f9; }
-  .sign-right { text-align: right; font-weight: bold; margin-top: 38px; }
-  .sign-split { display: flex; justify-content: space-between; font-weight: bold; margin-top: 42px; }
-  .page-break { page-break-before: always; }
+  .doc-sheet.hidden { display: none; }
+  .doc-title { text-align: center; font-weight: bold; font-size: 14.5px; text-transform: uppercase; text-decoration: underline; margin-bottom: 10px; }
+  .doc-head { text-align: center; font-weight: bold; font-size: 14.5px; text-transform: uppercase; }
+  .doc-subhead { text-align: center; font-weight: bold; font-size: 13px; margin: 2px 0 8px; }
+  .meta-row { display: flex; justify-content: space-between; margin: 6px 0; font-size: 12.5px; }
+  table.kv-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+  table.kv-tbl td { padding: 2px 4px; vertical-align: top; }
+  table.pay-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11.5px; }
+  table.pay-tbl th, table.pay-tbl td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+  table.pay-tbl th { background: #e2e8f0; text-align: center; }
 
-  @page { size: A4; margin: 0; }
+  table.bill-tbl { width: 100%; border-collapse: collapse; font-size: 9.2px; margin-top: 6px; }
+  table.bill-tbl th, table.bill-tbl td { border: 1px solid #000; padding: 2px 3px; text-align: right; white-space: nowrap; }
+  table.bill-tbl th { background: #dbeafe; text-align: center; }
+  table.bill-tbl td.left { text-align: left; }
+  table.bill-tbl td.center { text-align: center; }
+  table.bill-tbl tr.tot-row td { font-weight: bold; background: #f1f5f9; }
+
+  .sign-right { text-align: right; font-weight: bold; margin-top: 30px; }
+  .sign-split { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 26px; font-size: 12px; }
+
+  @page { size: A4; margin: 8mm; }
   @media (max-width: 900px) {
     .grid-4, .grid-5, .grid-2-wide { grid-template-columns: 1fr 1fr; }
   }
   @media print {
     body { background: #fff; padding: 0; }
-    .top-banner, .no-print { display: none !important; }
+    .top-banner, .no-print, .tabs { display: none !important; }
     .container { max-width: 100%; margin: 0; padding: 0; }
     .doc-sheet {
       box-shadow: none;
       border: none;
       margin: 0;
-      padding: 16mm 16mm 12mm 16mm;
-      font-size: 13.5px;
+      padding: 6mm 8mm;
     }
+    .doc-sheet.hidden { display: none !important; }
   }
 </style>
 </head>
@@ -148,7 +173,7 @@
 
 <div class="top-banner">
   <h1>AAS RPS-2020 — Request Letter, Proceeding & Bill Generator</h1>
-  <p>MRC Husnabad | Fill the form below and click Print / Save PDF to generate all three official documents.</p>
+  <p>MRC Husnabad | Fill the form below, switch tabs to preview, and print any of the three official documents.</p>
 </div>
 
 <div class="container">
@@ -213,6 +238,7 @@
               <option value="Senior Assistant (School Edn)">Senior Assistant (School Edn)</option>
               <option value="Office Subordinate (School Edn)">Office Subordinate (School Edn)</option>
             </select>
+            <div class="hint" id="cadreHint">Department: School Education | Ordinary: 31040-92050 | 6 Yrs: 32810-96890 | 12 Yrs: 42300-115270 | 18 Yrs: 42300-115270 | 24 Yrs: 51320-127310</div>
           </div>
         </div>
       </div>
@@ -226,10 +252,10 @@
           <div class="field">
             <label>AAS Scale Applied</label>
             <select id="aasApplied" onchange="updateScales()">
-              <option>SGP (6 Years)</option>
-              <option>SPP-I (12 Years)</option>
-              <option selected>SPP-IB (18 Years)</option>
-              <option>SPP-II (24 Years)</option>
+              <option value="SGP (6 Years)">SGP (6 Years)</option>
+              <option value="SPP-IA (12 Years)">SPP-IA (12 Years)</option>
+              <option value="SPP-IB (18 Years)" selected>SPP-IB (18 Years)</option>
+              <option value="SPP-II (24 Years)">SPP-II (24 Years)</option>
             </select>
           </div>
           <div class="field">
@@ -239,18 +265,18 @@
           <div class="field">
             <label>Increment Month</label>
             <select id="incMonth">
-              <option>1 - Jan</option><option>2 - Feb</option><option>3 - Mar</option>
-              <option>4 - Apr</option><option>5 - May</option><option>6 - Jun</option>
-              <option selected>7 - Jul</option><option>8 - Aug</option><option>9 - Sep</option>
-              <option>10 - Oct</option><option>11 - Nov</option><option>12 - Dec</option>
+              <option value="1">1 - Jan</option><option value="2">2 - Feb</option><option value="3">3 - Mar</option>
+              <option value="4">4 - Apr</option><option value="5">5 - May</option><option value="6">6 - Jun</option>
+              <option value="7" selected>7 - Jul</option><option value="8">8 - Aug</option><option value="9">9 - Sep</option>
+              <option value="10">10 - Oct</option><option value="11">11 - Nov</option><option value="12">12 - Dec</option>
             </select>
           </div>
           <div class="field">
-            <label>EOL days not counted (0 if Nil)</label>
+            <label>E.O.L. days not counted (0 if Nil)</label>
             <input type="number" id="eolDays" value="0">
           </div>
           <div class="field">
-            <label>Basic Pay Drawn (Rs.)</label>
+            <label>Basic Pay Drawn (present scale) as on Award Date</label>
             <input type="number" id="basicPay" value="92050">
           </div>
         </div>
@@ -277,6 +303,7 @@
               <option value="21230-63010">21230-63010</option>
               <option value="24280-72850">24280-72850</option>
             </select>
+            <div class="hint">Fixed pay = next stage in AAS scale above drawn pay (FR 22(a)(i) read with FR 31(2)).</div>
           </div>
           <div class="field">
             <label>HRA %</label>
@@ -305,10 +332,6 @@
             <input type="number" id="duePtax" value="0">
           </div>
           <div class="field">
-            <label>Fixed Pay (AAS) (Rs.)</label>
-            <input type="number" id="fixedPay" value="94470">
-          </div>
-          <div class="field">
             <label>Bill Period Up To</label>
             <input type="date" id="billUpto" value="2026-10-31">
           </div>
@@ -334,8 +357,8 @@
             <input type="text" id="issuerOffice" value="MRC HUSNABAD">
           </div>
           <div class="field">
-            <label>Proceeding Rc. No.</label>
-            <input type="text" id="procNo" value="145/MEO/HNB/2026">
+            <label>Proceeding Rc. No (number part)</label>
+            <input type="text" id="procNo" value="........">
           </div>
           <div class="field">
             <label>Proceeding Date</label>
@@ -344,38 +367,30 @@
         </div>
         <div class="grid-5">
           <div class="field">
-            <label>Is DDO same as Issuer?</label>
+            <label>Is DDO same as Proceeding Issuer?</label>
             <select id="ddoSame"><option>YES</option><option>NO</option></select>
           </div>
           <div class="field">
             <label>DDO Name (if No)</label>
-            <input type="text" id="ddoName" value="Smt. B. MANILA">
+            <input type="text" id="ddoName" value="A.VidyaSagar">
           </div>
           <div class="field">
             <label>DDO Designation (if No)</label>
-            <input type="text" id="ddoDesig" value="Mandal Educational Officer">
+            <input type="text" id="ddoDesig" value="Complex Headmaster">
           </div>
           <div class="field">
             <label>DDO Office (if No)</label>
-            <input type="text" id="ddoOffice" value="MRC HUSNABAD">
+            <input type="text" id="ddoOffice" value="ZPHS Pothireddypally">
           </div>
           <div class="field">
-            <label>Letter Lr. No.</label>
-            <input type="text" id="lrNo" value="42/2026">
+            <label>Letter Lr. No</label>
+            <input type="text" id="lrNo" value="">
           </div>
         </div>
         <div class="grid-5">
           <div class="field">
             <label>Letter Date</label>
             <input type="date" id="lrDate" value="2026-11-04">
-          </div>
-          <div class="field">
-            <label>Total Net Arrears (Rs.)</label>
-            <input type="number" id="netArrears" value="121700">
-          </div>
-          <div class="field">
-            <label>Next AGI Date</label>
-            <input type="date" id="nextAgi" value="2027-07-01">
           </div>
         </div>
       </div>
@@ -385,26 +400,44 @@
     <div class="summary-bar">
       <div class="pills">
         <div class="pill"><span>Award Date</span><strong id="pAward">--</strong></div>
+        <div class="pill"><span>Completion Date</span><strong id="pComp">--</strong></div>
         <div class="pill"><span>Scale & Fixed Pay</span><strong id="pScale">--</strong></div>
         <div class="pill"><span>Next AGI</span><strong id="pAgi">--</strong></div>
         <div class="pill"><span>Total Net Arrears</span><strong id="pArrears">--</strong></div>
       </div>
       <div class="btn-row">
-        <button class="btn-reset" onclick="resetSample()">Reset to sample</button>
-        <button class="btn-print" onclick="window.print()">Print / Save PDF of this document</button>
+        <button class="btn-reset" onclick="location.reload()">Reset to sample</button>
+        <button class="btn-print" onclick="printCurrentDoc()">Print / Save PDF of this document</button>
       </div>
     </div>
+  </div>
+
+  <!-- DOCUMENT TABS -->
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="showTab('docLetter', this)">1. Request Letter</button>
+    <button class="tab-btn" onclick="showTab('docProc', this)">2. Proceeding</button>
+    <button class="tab-btn" onclick="showTab('docBill', this)">3. Arrears Bill</button>
   </div>
 
   <!-- 1. REQUEST LETTER -->
   <div id="docLetter" class="doc-sheet"></div>
   <!-- 2. PROCEEDING -->
-  <div id="docProc" class="doc-sheet page-break"></div>
+  <div id="docProc" class="doc-sheet hidden"></div>
   <!-- 3. ARREARS BILL -->
-  <div id="docBill" class="doc-sheet page-break"></div>
+  <div id="docBill" class="doc-sheet hidden"></div>
 </div>
 
 <script>
+  // RPS-2020 Master Scale stages (subset covering SGT/SA/LP/PET/JA/SA/OS)
+  const RPS_STAGES = [
+    19000,19570,20150,20740,21350,21970,22610,23270,23950,24650,25370,26110,26870,27650,
+    28450,29270,30110,30970,31040,31940,32810,33730,34670,35630,36610,37610,38630,39670,
+    40730,41810,42300,43490,44680,45960,47240,48520,49920,51320,52720,54220,55720,57220,
+    58850,60480,62110,63840,65570,67300,69150,71000,72850,74840,76830,78820,80960,83100,
+    85240,87510,89780,92050,94470,96890,99310,101870,104430,106990,109750,112510,115270,
+    118280,121290,124300,127310
+  ];
+
   const CADRE_SCALES = {
     "Secondary Grade Teacher (School Edn)": ["31040-92050", "32810-96890", "42300-115270", "42300-115270", "51320-127310"],
     "School Assistant (School Edn)": ["42300-115270", "42300-115270", "51320-127310", "51320-127310", "51320-127310"],
@@ -415,39 +448,54 @@
     "Office Subordinate (School Edn)": ["19000-58850", "21230-63010", "24280-72850", "27130-80960", "27130-80960"]
   };
 
+  const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const SCALE_LONG_TEXT = "42300-1190-44680-1280-48520-1400-52720-1500-57220-1630-62110-1730-67300-1850-72850-1990-78820-2140-85240-2270-92050-2420-99310-2560-106990-2760-115270 (38)";
+
+  function nextStage(pay) {
+    for (let s of RPS_STAGES) {
+      if (s > pay) return s;
+    }
+    return pay;
+  }
+
+  function getDaRate(dt) {
+    // Telangana DA rates approximation matching RPS-2020 schedule
+    if (dt >= new Date(2024, 6, 1)) return 0.40;
+    if (dt >= new Date(2024, 0, 1)) return 0.373;
+    return 0.3367;
+  }
+
+  function fmtINR(n) { return Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+  function fmtDateSlash(d) {
+    return String(d.getDate()).padStart(2,'0') + "/" + String(d.getMonth()+1).padStart(2,'0') + "/" + d.getFullYear();
+  }
+  function fmtDateMed(d) {
+    return String(d.getDate()).padStart(2,'0') + "/" + MONTHS_SHORT[d.getMonth()] + "/" + d.getFullYear();
+  }
+
+  function showTab(id, btn) {
+    ['docLetter','docProc','docBill'].forEach(t => document.getElementById(t).classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function printCurrentDoc() { window.print(); }
+
   function updateScales() {
     const cadre = document.getElementById('cadre').value;
     const aas = document.getElementById('aasApplied').value;
     const scales = CADRE_SCALES[cadre];
     if (!scales) return;
-    let idx = 1; // 6 yrs
+    document.getElementById('cadreHint').innerText =
+      "Department: School Education | Ordinary: " + scales[0] + " | 6 Yrs: " + scales[1] + " | 12 Yrs: " + scales[2] + " | 18 Yrs: " + scales[3] + " | 24 Yrs: " + scales[4];
+    let idx = 1;
     if (aas.includes("12")) idx = 2;
     else if (aas.includes("18")) idx = 3;
     else if (aas.includes("24")) idx = 4;
     document.getElementById('presentScale').value = scales[idx - 1];
     document.getElementById('aasScale').value = scales[idx];
     renderAll();
-  }
-
-  function fmtDate(dStr) {
-    if (!dStr) return "__/__/____";
-    const p = dStr.split("-");
-    return p[2] + "/" + p[1] + "/" + p[0];
-  }
-  function fmtINR(n) { return (Number(n) || 0).toLocaleString('en-IN'); }
-
-  function calcAwardDate(dojStr, aasText, eol) {
-    if (!dojStr) return "__/__/____";
-    const d = new Date(dojStr);
-    let yrs = 18;
-    if (aasText.includes("6")) yrs = 6;
-    else if (aasText.includes("12")) yrs = 12;
-    else if (aasText.includes("24")) yrs = 24;
-    d.setFullYear(d.getFullYear() + yrs);
-    d.setDate(d.getDate() + (Number(eol) || 0));
-    const dd = String(d.getDate()).padStart(2, '0');
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    return dd + "/" + mm + "/" + d.getFullYear();
   }
 
   function renderAll() {
@@ -461,92 +509,289 @@
     const prof = document.getElementById('profQual').value;
     const deptTests = document.getElementById('deptTests').value;
     const pfType = document.getElementById('pfType').value;
-    const cadre = document.getElementById('cadre').value;
+    const cadreFull = document.getElementById('cadre').value;
+    const cadreShort = cadreFull.split(" (")[0];
 
     const aasApplied = document.getElementById('aasApplied').value;
-    const doj = document.getElementById('doj').value;
-    const incMonth = document.getElementById('incMonth').value;
-    const eolDays = document.getElementById('eolDays').value;
-    const basicPay = document.getElementById('basicPay').value;
+    let aasYrs = 18;
+    let aasShort = "SPP-IB(18Yrs)";
+    let aasLong = "Special Promotion Post Scale I-B";
+    if (aasApplied.includes("6")) { aasYrs = 6; aasShort = "SGP(6Yrs)"; aasLong = "Special Grade Post Scale"; }
+    else if (aasApplied.includes("12")) { aasYrs = 12; aasShort = "SPP-IA(12Yrs)"; aasLong = "Special Promotion Post Scale I-A"; }
+    else if (aasApplied.includes("24")) { aasYrs = 24; aasShort = "SPP-II(24Yrs)"; aasLong = "Special Promotion Post Scale II"; }
+
+    const dojVal = document.getElementById('doj').value;
+    const doj = dojVal ? new Date(dojVal) : new Date(2005, 10, 21);
+    const eolDays = Number(document.getElementById('eolDays').value) || 0;
+    const incM = Number(document.getElementById('incMonth').value) - 1;
+    const basicDrawnAtAward = Number(document.getElementById('basicPay').value) || 92050;
     const presentScale = document.getElementById('presentScale').value;
     const aasScale = document.getElementById('aasScale').value;
-    const hraPct = document.getElementById('hraPct').value;
-    const irPct = document.getElementById('irPct').value;
-    const fixedPay = document.getElementById('fixedPay').value;
-    const billUpto = document.getElementById('billUpto').value;
+    const hraPct = (Number(document.getElementById('hraPct').value) || 0) / 100;
+    const irPct = (Number(document.getElementById('irPct').value) || 0) / 100;
+    const drawnCca = Number(document.getElementById('drawnCca').value) || 0;
+    const dueCca = Number(document.getElementById('dueCca').value) || 0;
+    const drawnPtax = Number(document.getElementById('drawnPtax').value) || 0;
+    const duePtax = Number(document.getElementById('duePtax').value) || 0;
+    const billUptoVal = document.getElementById('billUpto').value;
+    const billUpto = billUptoVal ? new Date(billUptoVal) : new Date(2026, 9, 31);
 
     const issuerName = document.getElementById('issuerName').value;
     const issuerDesig = document.getElementById('issuerDesig').value;
     const issuerOffice = document.getElementById('issuerOffice').value;
-    const procNo = document.getElementById('procNo').value;
-    const procDate = document.getElementById('procDate').value;
-    const ddoSame = document.getElementById('ddoSame').value;
-    const ddoDesig = ddoSame === "YES" ? issuerDesig : document.getElementById('ddoDesig').value;
-    const ddoOffice = ddoSame === "YES" ? issuerOffice : document.getElementById('ddoOffice').value;
+    const procNo = document.getElementById('procNo').value || "........";
+    const procDate = new Date(document.getElementById('procDate').value || "2026-11-11");
     const lrNo = document.getElementById('lrNo').value;
-    const lrDate = document.getElementById('lrDate').value;
-    const netArrears = document.getElementById('netArrears').value;
-    const nextAgi = document.getElementById('nextAgi').value;
+    const lrDate = new Date(document.getElementById('lrDate').value || "2026-11-04");
 
-    const awardDate = calcAwardDate(doj, aasApplied, eolDays);
+    // Award & Completion dates
+    const awardDate = new Date(doj.getTime());
+    awardDate.setFullYear(awardDate.getFullYear() + aasYrs);
+    awardDate.setDate(awardDate.getDate() + eolDays);
+    const compDate = new Date(awardDate.getTime());
+    compDate.setDate(compDate.getDate() - 1);
 
-    document.getElementById('pAward').innerText = awardDate;
+    const fixedPay = nextStage(basicDrawnAtAward);
+
+    // Build Pay Revision Rows (Award + AGIs up to Bill Upto)
+    let revRows = [];
+    let curDrawn = basicDrawnAtAward;
+    let curDue = fixedPay;
+    revRows.push({
+      date: fmtDateMed(awardDate),
+      drawn: curDrawn,
+      due: curDue,
+      dRem: "As on award of AAS",
+      uRem: "Award of " + aasShort + " under FR 22 (a) (i) read with F.R.31 (2)"
+    });
+
+    let agiDt = new Date(awardDate.getFullYear(), incM, 1);
+    if (agiDt <= awardDate) agiDt.setFullYear(agiDt.getFullYear() + 1);
+    while (agiDt <= billUpto) {
+      curDrawn = nextStage(curDrawn);
+      curDue = nextStage(curDue);
+      revRows.push({
+        date: fmtDateMed(agiDt),
+        drawn: curDrawn,
+        due: curDue,
+        dRem: "AGI",
+        uRem: "AGI"
+      });
+      agiDt = new Date(agiDt.getFullYear() + 1, incM, 1);
+    }
+    const nextAgiStr = fmtDateMed(agiDt);
+
+    let revTableRowsHTML = revRows.map((r, i) =>
+      '<tr>' +
+        '<td style="text-align:center;">' + (i + 1) + '</td>' +
+        '<td>' + r.date + '</td>' +
+        '<td>' + presentScale + ' / ' + fmtINR(r.drawn) + '</td>' +
+        '<td>' + r.dRem + '</td>' +
+        '<td>' + r.date + '</td>' +
+        '<td>' + aasScale + ' / ' + fmtINR(r.due) + '</td>' +
+        '<td>' + r.uRem + '</td>' +
+      '</tr>'
+    ).join('');
+
+    const payTableHTML =
+      '<table class="pay-tbl">' +
+        '<tr>' +
+          '<th rowspan="2" style="width:32px;">S.No</th>' +
+          '<th colspan="3">Drawn Pay Particulars</th>' +
+          '<th colspan="3">To be drawn Pay Particulars</th>' +
+        '</tr>' +
+        '<tr><th>Date</th><th>Drawn Scale Pay</th><th>Remark</th><th>Date</th><th>To be drawn Scale Pay</th><th>Remark</th></tr>' +
+        revTableRowsHTML +
+      '</table>';
+
+    // Build Month-by-Month Arrears Bill
+    let mCur = new Date(awardDate.getFullYear(), awardDate.getMonth(), 1);
+    let billRowsHTML = '';
+    let sno = 1;
+    let tot = { db:0,dd:0,dh:0,di:0,dc:0,dt:0,dcps:0,dpt:0, wb:0,wd:0,wh:0,wi:0,wc:0,wt:0,wcps:0,wpt:0, nb:0,nd:0,nh:0,ni:0,nc:0,nt:0,ncps:0,npt:0 };
+
+    while (mCur <= billUpto) {
+      const y = mCur.getFullYear(), m = mCur.getMonth();
+      const dim = new Date(y, m + 1, 0).getDate();
+      const startDay = (y === awardDate.getFullYear() && m === awardDate.getMonth()) ? awardDate.getDate() : 1;
+      const endDay = (y === billUpto.getFullYear() && m === billUpto.getMonth()) ? billUpto.getDate() : dim;
+      const days = endDay - startDay + 1;
+      const factor = days / dim;
+
+      // determine basic pay for this month
+      let bDrawn = basicDrawnAtAward, bDue = fixedPay;
+      const mStartDt = new Date(y, m, startDay);
+      for (let r of revRows) {
+        const rd = new Date(r.date);
+        if (rd <= mStartDt) { bDrawn = r.drawn; bDue = r.due; }
+      }
+      const daR = getDaRate(mStartDt);
+
+      const dBasic = Math.round(bDue * factor);
+      const dDa = Math.round(dBasic * daR);
+      const dHra = Math.round(dBasic * hraPct);
+      const dIr = Math.round(dBasic * irPct);
+      const dCca = Math.round(dueCca * factor);
+      const dTot = dBasic + dDa + dHra + dIr + dCca;
+      const dCps = pfType === "CPS" ? Math.round((dBasic + dDa) * 0.10) : 0;
+      const dPt = Math.round(duePtax * factor);
+
+      const wBasic = Math.round(bDrawn * factor);
+      const wDa = Math.round(wBasic * daR);
+      const wHra = Math.round(wBasic * hraPct);
+      const wIr = Math.round(wBasic * irPct);
+      const wCca = Math.round(drawnCca * factor);
+      const wTot = wBasic + wDa + wHra + wIr + wCca;
+      const wCps = pfType === "CPS" ? Math.round((wBasic + wDa) * 0.10) : 0;
+      const wPt = Math.round(drawnPtax * factor);
+
+      const nBasic = dBasic - wBasic, nDa = dDa - wDa, nHra = dHra - wHra, nIr = dIr - wIr, nCca = dCca - wCca;
+      const nTot = dTot - wTot, nCps = dCps - wCps, nPt = dPt - wPt;
+
+      tot.db+=dBasic; tot.dd+=dDa; tot.dh+=dHra; tot.di+=dIr; tot.dc+=dCca; tot.dt+=dTot; tot.dcps+=dCps; tot.dpt+=dPt;
+      tot.wb+=wBasic; tot.wd+=wDa; tot.wh+=wHra; tot.wi+=wIr; tot.wc+=wCca; tot.wt+=wTot; tot.wcps+=wCps; tot.wpt+=wPt;
+      tot.nb+=nBasic; tot.nd+=nDa; tot.nh+=nHra; tot.ni+=nIr; tot.nc+=nCca; tot.nt+=nTot; tot.ncps+=nCps; tot.npt+=nPt;
+
+      const pStr = String(startDay).padStart(2,'0') + "-" + String(endDay).padStart(2,'0') + "/" + MONTHS_SHORT[m] + "/" + y;
+      billRowsHTML +=
+        '<tr>' +
+          '<td class="center">' + String(sno).padStart(2,'0') + '</td><td class="left">' + pStr + '</td><td class="center">' + days + '</td>' +
+          '<td>' + fmtINR(dBasic) + '</td><td>' + fmtINR(dDa) + '</td><td>' + fmtINR(dHra) + '</td><td>' + fmtINR(dIr) + '</td><td>' + fmtINR(dCca) + '</td><td>' + fmtINR(dTot) + '</td><td>' + fmtINR(dCps) + '</td><td>' + fmtINR(dPt) + '</td>' +
+          '<td>' + fmtINR(wBasic) + '</td><td>' + fmtINR(wDa) + '</td><td>' + fmtINR(wHra) + '</td><td>' + fmtINR(wIr) + '</td><td>' + fmtINR(wCca) + '</td><td>' + fmtINR(wTot) + '</td><td>' + fmtINR(wCps) + '</td><td>' + fmtINR(wPt) + '</td>' +
+          '<td>' + fmtINR(nBasic) + '</td><td>' + fmtINR(nDa) + '</td><td>' + fmtINR(nHra) + '</td><td>' + fmtINR(nIr) + '</td><td>' + fmtINR(nCca) + '</td><td>' + fmtINR(nTot) + '</td><td>' + fmtINR(nCps) + '</td><td>' + fmtINR(nPt) + '</td>' +
+        '</tr>';
+
+      sno++;
+      mCur = new Date(y, m + 1, 1);
+    }
+
+    const totalMonths = sno - 1;
+    const netArrears = tot.nt - tot.ncps - tot.npt;
+
+    // Update summary bar pills
+    document.getElementById('pAward').innerText = fmtDateSlash(awardDate);
+    document.getElementById('pComp').innerText = fmtDateSlash(compDate);
     document.getElementById('pScale').innerText = aasScale + " / " + fmtINR(fixedPay);
-    document.getElementById('pAgi').innerText = fmtDate(nextAgi);
+    document.getElementById('pAgi').innerText = nextAgiStr;
     document.getElementById('pArrears').innerText = "Rs. " + fmtINR(netArrears);
+
+    const refsBlock =
+      '1.G.O.Ms.No. 96 Finance (Pay Commission-II) Dept.,Dt. 20.05.2011<br>' +
+      '2.G.O.Ms.No. 51 Finance (HRM.IV) Dept.,Dt. 11.06.2021<br>' +
+      '3.G.O.Ms.No. 65 Finance(HRM.IV) Dept.,Dt. 17.06.2021<br>' +
+      '4.Memo no:034408/248/PC-II/2011 Date:04-02-2012<br>' +
+      '5.G.O.MS NO.40. DATED:7.5.2002<br>' +
+      '6.Application & Original Service Register of the individual';
 
     // 1. REQUEST LETTER
     document.getElementById('docLetter').innerHTML =
-      '<div class="doc-title">REQUEST LETTER FOR SANCTION OF ' + aasApplied.toUpperCase() + '</div>' +
-      '<div class="meta"><div>From:<br>' + prefix + ' ' + empName + '<br>' + cadre + '<br>' + workPlace + ', ' + mandal + '</div><div>Date: ' + fmtDate(lrDate) + '<br>Lr.No. ' + lrNo + '</div></div>' +
-      '<div><strong>To,</strong><br>The ' + issuerDesig + ',<br>' + issuerOffice + ', ' + district + ' Dist.</div>' +
-      '<p style="margin:10px 0;"><strong>Sub:</strong> Estt. – Automatic Advancement Scheme (RPS-2020) – Request for sanction of <strong>' + aasApplied + '</strong> – Reg.</p>' +
-      '<p>Sir / Madam,</p>' +
-      '<div class="body-p">I, <strong>' + prefix + ' ' + empName + '</strong> (Emp. Code: <strong>' + empCode + '</strong>), working as <strong>' + cadre + '</strong> at <strong>' + workPlace + '</strong>, ' + mandal + ' Mandal, submit that I joined in the present cadre on <strong>' + fmtDate(doj) + '</strong>. I have passed the required departmental tests (<strong>' + deptTests + '</strong>) and hold qualifications <strong>' + acad + ', ' + prof + '</strong>.</div>' +
-      '<div class="body-p">Therefore, I request you to kindly sanction <strong>' + aasApplied + '</strong> with effect from <strong>' + awardDate + '</strong> in the scale of <strong>' + aasScale + '</strong> with pay fixed at <strong>Rs. ' + fmtINR(fixedPay) + '/-</strong>.</div>' +
-      '<div class="sign-right">Yours faithfully,<br><br><br>(' + prefix + ' ' + empName + ')<br>' + cadre + '</div>';
+      '<div class="doc-title">APPLICATION FOR SANCTION OF AAS ' + aasShort + ' INCREMENT</div>' +
+      '<div class="meta-row">' +
+        '<div><strong>From</strong><br>' + empName + '<br>' + cadreShort + '<br>' + workPlace + '</div>' +
+        '<div><strong>To</strong><br>' + issuerDesig + '<br>' + issuerOffice + '</div>' +
+      '</div>' +
+      '<div class="meta-row" style="margin-top:8px;"><div>Lr No &nbsp;&nbsp;' + (lrNo || '') + '/' + lrDate.getFullYear() + '</div><div>Date &nbsp;&nbsp;' + fmtDateSlash(lrDate) + '</div></div>' +
+      '<table class="kv-tbl">' +
+        '<tr><td style="width:45px;font-weight:bold;">Sub:-</td><td>School Education-Request for sanction of AAS Scale of ' + aasLong + ' after completion of ' + aasYrs + ' years regular service in the cadre of ' + cadreShort + ' of ' + empName + ' w.e.f.' + fmtDateSlash(doj) + ' in RPS-2020 -Request-Reg.</td></tr>' +
+        '<tr><td style="font-weight:bold;">Ref:</td><td>' + refsBlock + '</td></tr>' +
+      '</table>' +
+      '<p style="margin:6px 0;">&nbsp;&nbsp;&nbsp;&nbsp;Respected Sir,</p>' +
+      '<p style="text-align:justify;text-indent:30px;margin:4px 0;">With reference to the cited subject above and after due verification of service register I would like to put the following few lines for your easy verification for sanction of ' + aasShort + ' at an earliest dates.</p>' +
+      '<table class="kv-tbl">' +
+        '<tr><td style="width:24px;">1</td><td style="width:290px;">Name &Employee Code</td><td style="width:12px;">:</td><td>' + empName + ' (' + empCode + ')</td></tr>' +
+        '<tr><td>2</td><td>Present Cadre</td><td>:</td><td>' + cadreShort + '</td></tr>' +
+        '<tr><td>3</td><td>Working Place</td><td>:</td><td>' + workPlace + '</td></tr>' +
+        '<tr><td>4</td><td>Mdl</td><td>:</td><td>' + mandal + '</td></tr>' +
+        '<tr><td>5</td><td>Academic Qualifications</td><td>:</td><td>' + acad + '</td></tr>' +
+        '<tr><td>6</td><td>Professional Qualifications</td><td>:</td><td>' + prof + '</td></tr>' +
+        '<tr><td>7</td><td>Whether Departmental Tests Passed</td><td>:</td><td>' + deptTests + '</td></tr>' +
+        '<tr><td>8</td><td>Date of Joining in the Present post</td><td>:</td><td>' + fmtDateSlash(doj) + '</td></tr>' +
+        '<tr><td>9</td><td>No. of E.O.L\'s not count for AAS Service in Present Post</td><td>:</td><td>' + (eolDays > 0 ? eolDays + ' Days' : '-Nil-') + '</td></tr>' +
+        '<tr><td>10</td><td>Dates of stoppage of increments with cumulative effect(not counted for AAS) in Present scale</td><td>:</td><td>-Nil-</td></tr>' +
+        '<tr><td>11</td><td>Date of Completion of ' + aasYrs + ' Years service</td><td>:</td><td>' + fmtDateSlash(compDate) + '</td></tr>' +
+        '<tr><td>12</td><td>Date to be Appointment in the ' + aasShort + ' Post</td><td>:</td><td>' + fmtDateSlash(awardDate) + '</td></tr>' +
+        '<tr><td>13</td><td>Scale & Basic Pay as on date of ' + fmtDateSlash(compDate) + '</td><td>:</td><td>' + presentScale + ' / ' + fmtINR(basicDrawnAtAward) + '</td></tr>' +
+        '<tr><td>14</td><td>Scale & Basic Pay to be fixed as on ' + fmtDateSlash(awardDate) + ' in the ' + aasShort + ' as per FR 22 (a) (i) read with F.R.31 (2)</td><td>:</td><td>' + aasScale + ' / ' + fmtINR(fixedPay) + '</td></tr>' +
+      '</table>' +
+      '<p style="margin:6px 0 4px;">The detailed revision of Pay & subsequent dates of increments as follows w.e.f award of AAS Scale on ' + fmtDateSlash(awardDate) + '</p>' +
+      payTableHTML +
+      '<p style="margin:6px 0;">Date of Next Annual Grade increment will be allowed on <strong>' + nextAgiStr + '</strong></p>' +
+      '<div class="sign-right">Your\'s faithfully<br><br><br>' + empName + '<br>' + cadreShort + ',' + workPlace + '</div>';
 
     // 2. PROCEEDING
     document.getElementById('docProc').innerHTML =
-      '<div class="doc-head">PROCEEDINGS OF THE ' + issuerDesig + ' :: ' + issuerOffice + '</div>' +
+      '<div class="doc-head">PROCEEDINGS OF THE ' + issuerDesig.toUpperCase() + ', ' + issuerOffice.toUpperCase() + '</div>' +
       '<div class="doc-subhead">Present: ' + issuerName + '</div>' +
-      '<div class="meta"><div>Procs.Rc.No. ' + procNo + '</div><div>Date: ' + fmtDate(procDate) + '</div></div><hr>' +
-      '<p><strong>Sub:</strong> Automatic Advancement Scheme (RPS-2020) – Sanction of <strong>' + aasApplied + '</strong> to <strong>' + prefix + ' ' + empName + '</strong>, ' + cadre + ', ' + workPlace + ' – Orders – Issued.</p>' +
-      '<p><strong>Ref:</strong> Application Lr.No. ' + lrNo + ', Dt. ' + fmtDate(lrDate) + ' of the individual.</p>' +
-      '<div style="text-align:center;font-weight:bold;margin:6px 0;">* * *</div>' +
-      '<div class="body-p"><strong>ORDER:</strong> In pursuance of the reference cited, sanction is hereby accorded for <strong>' + aasApplied + '</strong> in RPS-2020 to <strong>' + prefix + ' ' + empName + '</strong> (Emp. Code: <strong>' + empCode + '</strong>, PF: <strong>' + pfType + '</strong>), working as <strong>' + cadre + '</strong> at <strong>' + workPlace + '</strong>, ' + mandal + ' Mandal, w.e.f. <strong>' + awardDate + '</strong>.</div>' +
-      '<table class="doc-tbl">' +
-        '<tr><th>Present Scale</th><td>' + presentScale + '</td><th>Basic Pay Drawn</th><td>Rs. ' + fmtINR(basicPay) + '/-</td></tr>' +
-        '<tr><th>AAS Scale Sanctioned</th><td><strong>' + aasScale + '</strong></td><th>Pay Fixed in AAS</th><td><strong>Rs. ' + fmtINR(fixedPay) + '/-</strong></td></tr>' +
-        '<tr><th>EOL Days Not Counted</th><td>' + eolDays + '</td><th>Date of Next AGI</th><td><strong>' + fmtDate(nextAgi) + '</strong></td></tr>' +
+      '<div class="meta-row"><div><strong>Pro.Rc.No :</strong> ' + procNo + '/AAS/' + procDate.getFullYear() + '</div><div><strong>Date :</strong> ' + fmtDateSlash(procDate) + '</div></div>' +
+      '<table class="kv-tbl">' +
+        '<tr><td style="width:45px;font-weight:bold;">Sub</td><td>School Education-Automatic Advancement Scheme in RPS-2020 -Appointment of ' + prefix + '.' + empName + ',' + cadreShort + ',' + workPlace + ',' + mandal + '(Mdl),' + district + ' District in to ' + aasLong + ' on completion of ' + aasYrs + ' Years Service in the cadre of ' + cadreFull + ' - Orders Issued.</td></tr>' +
+        '<tr><td style="font-weight:bold;">Ref</td><td>' + refsBlock + '</td></tr>' +
       '</table>' +
-      '<div class="body-p">The monetary benefit shall be drawn up to <strong>' + fmtDate(billUpto) + '</strong> as per rules.</div>' +
-      '<div class="sign-right"><br><br>' + issuerDesig + ',<br>' + issuerOffice + '</div>';
+      '<div style="text-align:center;font-weight:bold;margin:4px 0;">ORDER</div>' +
+      '<p style="text-align:justify;text-indent:28px;margin:4px 0;">' + prefix + '.' + empName + ',' + cadreShort + ',' + workPlace + ',' + mandal + '(Mdl),' + district + ' District is appointed to ' + aasLong + ' under Automatic Advancement Scheme in the cadre of ' + cadreShort + ' on completion of ' + aasYrs + ' Years service with effect from ' + fmtDateSlash(awardDate) + ' Vide entries available in the Original service register of the individual.</p>' +
+      '<p style="text-align:justify;text-indent:28px;margin:4px 0;">The Govt have issued G.O.\'s & clarifications regarding to Automatic Advancement Scheme vide Ref 1 to 4 th cited.</p>' +
+      '<p style="text-align:justify;text-indent:28px;margin:4px 0;">In pursuance of the power delegated of the powers vide ref.5 th cited, Sri/Smt ' + empName + ',' + cadreShort + ',' + workPlace + ',' + mandal + ' Mandal has been appointed to AAS ' + aasLong + ' and awarded the Scale of pay as : ' + SCALE_LONG_TEXT + ' and pay has been fixed as shown below.</p>' +
+      '<table class="kv-tbl">' +
+        '<tr><td style="width:24px;">1</td><td style="width:290px;">Academic Qualifications</td><td style="width:12px;">:</td><td>' + acad + '</td></tr>' +
+        '<tr><td>2</td><td>Professional Qualifications</td><td>:</td><td>' + prof + '</td></tr>' +
+        '<tr><td>3</td><td>Whether Departmental Tests Passed</td><td>:</td><td>' + deptTests + '</td></tr>' +
+        '<tr><td>4</td><td>Date of Joining in the Present post</td><td>:</td><td>' + fmtDateSlash(doj) + '</td></tr>' +
+        '<tr><td>5</td><td>No. of E.O.L\'s not count for AAS Service in Present Post</td><td>:</td><td>' + (eolDays > 0 ? eolDays + ' Days' : '-Nil-') + '</td></tr>' +
+        '<tr><td></td><td>Dates of stoppage of increments with cumulative effect(not counted for AAS)</td><td>:</td><td>-Nil-</td></tr>' +
+        '<tr><td>6</td><td>Date of Completion of ' + aasYrs + ' Years service</td><td>:</td><td>' + fmtDateSlash(compDate) + '</td></tr>' +
+        '<tr><td>7</td><td>Date of appointment in the ' + aasShort + ' Post</td><td>:</td><td>' + fmtDateSlash(awardDate) + '</td></tr>' +
+        '<tr><td>8</td><td>Scale & Basic Pay as on date of ' + fmtDateSlash(compDate) + '</td><td>:</td><td>' + presentScale + ' / ' + fmtINR(basicDrawnAtAward) + '</td></tr>' +
+        '<tr><td>9</td><td>Scale & Basic Pay fixed as on ' + fmtDateSlash(awardDate) + ' in the ' + aasShort + ' as per FR 22 a (1)</td><td>:</td><td>' + aasScale + ' / ' + fmtINR(fixedPay) + '</td></tr>' +
+      '</table>' +
+      '<p style="margin:6px 0 4px;">The detailed revision of Pays & subsequent dates of increments as follows with effect from ' + fmtDateSlash(awardDate) + '</p>' +
+      payTableHTML +
+      '<p style="margin:4px 0;">Date of Next Annual Grade increment will be sanction on <strong>' + nextAgiStr + '</strong></p>' +
+      '<p style="margin:4px 0;">Monetary benefit allowed with effect from ' + fmtDateSlash(awardDate) + '</p>' +
+      '<p style="text-align:justify;text-indent:28px;margin:4px 0;">The incumbent is informed to verify the above entries before submission of bill at Treasury and if any changes are needed immediately inform to the under signed for necessary Corrections.</p>' +
+      '<p style="text-align:justify;text-indent:28px;margin:4px 0;">If any audit objection arises in future in excess amount paid will be recovered in lump sum without any prior notice to the individual.The necessary entries are made in the Service Register of the individual.</p>' +
+      '<div class="sign-split">' +
+        '<div><strong>Copy to;</strong><br>1.The individual<br>2.Concerned Treasury officer<br>3. Stock file.</div>' +
+        '<div style="text-align:center;"><strong>' + issuerDesig.toUpperCase() + '</strong><br>' + issuerOffice.toUpperCase() + '</div>' +
+      '</div>';
 
     // 3. ARREARS BILL
     document.getElementById('docBill').innerHTML =
-      '<div class="doc-title">AAS RPS-2020 ARREARS PAY FIXATION BILL ABSTRACT</div>' +
-      '<div class="meta"><div>Employee: ' + prefix + ' ' + empName + ' (' + empCode + ')</div><div>School: ' + workPlace + '</div></div>' +
-      '<div class="meta"><div>Procs.Rc.No. ' + procNo + ' (Dt. ' + fmtDate(procDate) + ')</div><div>Bill Period Up To: ' + fmtDate(billUpto) + '</div></div>' +
-      '<table class="doc-tbl">' +
-        '<tr><th>Description</th><th style="text-align:right;">Amount / Details</th></tr>' +
-        '<tr><td>AAS Scale Applied</td><td style="text-align:right;">' + aasApplied + '</td></tr>' +
-        '<tr><td>Award Date</td><td style="text-align:right;">' + awardDate + '</td></tr>' +
-        '<tr><td>Drawn Basic Pay / Scale</td><td style="text-align:right;">Rs. ' + fmtINR(basicPay) + '/- (' + presentScale + ')</td></tr>' +
-        '<tr><td>Due Fixed Pay / AAS Scale</td><td style="text-align:right;">Rs. ' + fmtINR(fixedPay) + '/- (' + aasScale + ')</td></tr>' +
-        '<tr><td>HRA % / I.R. %</td><td style="text-align:right;">' + hraPct + '% / ' + irPct + '%</td></tr>' +
-        '<tr><td>Increment Month / Next AGI</td><td style="text-align:right;">' + incMonth + ' / ' + fmtDate(nextAgi) + '</td></tr>' +
-        '<tr><th>Total Net Arrears Claimed</th><th style="text-align:right;">Rs. ' + fmtINR(netArrears) + '/-</th></tr>' +
+      '<div style="text-align:center;font-weight:bold;font-size:13.5px;margin-bottom:4px;">AAS Arrears of ' + prefix + ', ' + empName + ', ' + cadreShort + ',' + workPlace + ', due to ' + aasShort + '</div>' +
+      '<div class="meta-row" style="font-size:11px;">' +
+        '<div><strong>Revised Scale of Pay :</strong> ' + aasScale + ' / ' + fmtINR(fixedPay) + ' &nbsp;&nbsp; <strong>Present Scale :</strong> ' + presentScale + ' / ' + fmtINR(basicDrawnAtAward) + '</div>' +
+        '<div><strong>Bill period up to :</strong> ' + fmtDateSlash(billUpto) + ' &nbsp;|&nbsp; PF : <strong>' + pfType + '</strong> &nbsp;|&nbsp; HRA ' + (hraPct*100) + '% &nbsp;|&nbsp; I.R. ' + (irPct*100) + '%</div>' +
+      '</div>' +
+      '<table class="bill-tbl">' +
+        '<thead>' +
+          '<tr>' +
+            '<th rowspan="2">S.No</th><th rowspan="2">Period</th><th rowspan="2">Days</th>' +
+            '<th colspan="8">DUE PAY & ALLOWANCES</th>' +
+            '<th colspan="8">DRAWN PAY & ALLOWANCES</th>' +
+            '<th colspan="8">DIFFERENCE PAY & ALLOWANCES</th>' +
+          '</tr>' +
+          '<tr>' +
+            '<th>BASIC</th><th>DA</th><th>HRA</th><th>TS Incr</th><th>CCA</th><th>TOTAL</th><th>CPS</th><th>P.TAX</th>' +
+            '<th>BASIC</th><th>DA</th><th>HRA</th><th>TS Incr</th><th>CCA</th><th>TOTAL</th><th>CPS</th><th>P.TAX</th>' +
+            '<th>BASIC</th><th>DA</th><th>HRA</th><th>TS Incr</th><th>CCA</th><th>TOTAL</th><th>CPS</th><th>P.TAX</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody>' +
+          billRowsHTML +
+          '<tr class="tot-row">' +
+            '<td colspan="3" class="left">TOTAL (' + totalMonths + ' months)</td>' +
+            '<td>' + fmtINR(tot.db) + '</td><td>' + fmtINR(tot.dd) + '</td><td>' + fmtINR(tot.dh) + '</td><td>' + fmtINR(tot.di) + '</td><td>' + fmtINR(tot.dc) + '</td><td>' + fmtINR(tot.dt) + '</td><td>' + fmtINR(tot.dcps) + '</td><td>' + fmtINR(tot.dpt) + '</td>' +
+            '<td>' + fmtINR(tot.wb) + '</td><td>' + fmtINR(tot.wd) + '</td><td>' + fmtINR(tot.wh) + '</td><td>' + fmtINR(tot.wi) + '</td><td>' + fmtINR(tot.wc) + '</td><td>' + fmtINR(tot.wt) + '</td><td>' + fmtINR(tot.wcps) + '</td><td>' + fmtINR(tot.wpt) + '</td>' +
+            '<td>' + fmtINR(tot.nb) + '</td><td>' + fmtINR(tot.nd) + '</td><td>' + fmtINR(tot.nh) + '</td><td>' + fmtINR(tot.ni) + '</td><td>' + fmtINR(tot.nc) + '</td><td>' + fmtINR(tot.nt) + '</td><td>' + fmtINR(tot.ncps) + '</td><td>' + fmtINR(tot.npt) + '</td>' +
+          '</tr>' +
+        '</tbody>' +
       '</table>' +
-      '<div class="sign-split">' +
-        '<div>Individual Signature<br>(' + prefix + ' ' + empName + ')</div>' +
-        '<div style="text-align:center;">DDO / Head of Office<br>' + ddoDesig + ', ' + ddoOffice + '</div>' +
+      '<div class="sign-split" style="font-size:11px;margin-top:14px;">' +
+        '<div>DA rates as per DATA sheet. CPS = 10% of (Basic + DA) for CPS. Net = Total difference - CPS difference - P.Tax difference.<br><strong>Total net arrears: Rs. ' + fmtINR(netArrears) + '</strong> &nbsp;|&nbsp; Award date: ' + fmtDateSlash(awardDate) + ' &nbsp;|&nbsp; Next AGI: ' + nextAgiStr + '</div>' +
+        '<div style="text-align:center;"><strong>' + issuerDesig.toUpperCase() + '</strong><br>' + issuerOffice.toUpperCase() + '</div>' +
       '</div>';
   }
 
-  function resetSample() { location.reload(); }
-
-  document.querySelectorAll('input, select').forEach(function(el) {
+  document.querySelectorAll('input, select').forEach(el => {
     if (el.id !== 'cadre' && el.id !== 'aasApplied') {
       el.addEventListener('input', renderAll);
       el.addEventListener('change', renderAll);
