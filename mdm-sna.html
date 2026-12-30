@@ -244,7 +244,7 @@
         <option value="Egg Cost IX–X General (IX–X)" data-ref2="List of Egg Cost IX–X General enclosed.">Egg Cost IX–X General (IX–X)</option>
         <option value="Egg Cost IX–X SC (IX–X)" data-ref2="List of Egg Cost IX–X SC enclosed.">Egg Cost IX–X SC (IX–X)</option>
         <option value="Egg Cost IX–X ST (IX–X)" data-ref2="List of Egg Cost IX–X ST enclosed.">Egg Cost IX–X ST (IX–X)</option>
-        <option value="CCH Honorarium @ 2000/- (CCH)" data-ref2="List of CCH Honorarium @ 2000/- enclosed.">CCH Honorarium @ 2000/- (CCH)</option>
+        <option value="CCH Honorarium @ 2000/- (CCH)" data-ref2="List of CCH Honorarium @ 2000/- enclosed.">CCH Honorarium @ 2000/- (PP-VIII)</option>
         <option value="CCH Honorarium @ 1000/- (PP–V)" data-ref2="List of CCH Honorarium @ 1000/- (PP–V) enclosed.">CCH Honorarium @ 1000/- (PP–V)</option>
         <option value="CCH Honorarium @ 1000/- (VI–VIII)" data-ref2="List of CCH Honorarium @ 1000/- (VI–VIII) enclosed.">CCH Honorarium @ 1000/- (VI–VIII)</option>
       </select>
@@ -494,7 +494,7 @@
         ["503", "Other Expenditure"]
       ]
     },
-    "CCH Honorarium @ 2000/- (CCH)": {
+    "CCH Honorarium @ 2000/- (PP-VIII)": {
       code: "2202-01-112-15-28-070-072",
       cls: "CCH",
       lines: [
@@ -507,9 +507,22 @@
         ["072", "Other Charges / Honorarium"]
       ]
     },
-    "CCH Honorarium @ 1000/- (CCH)": {
+    "CCH Honorarium @ 1000/- (PP–V)": {
       code: "2202-01-112-15-28-070-072",
-      cls: "CCH",
+      cls: "PP–V",
+      lines: [
+        ["2202", "General Education"],
+        ["01", "Elementary Education"],
+        ["112", "Pradhan Mantri Poshan Shakti Nirman (PM POSHAN)"],
+        ["15", "Centrally Sponsored Schemes"],
+        ["28", "Honorarium to Cook-cum-Helpers (CCH)"],
+        ["070", "Payments for Professional and Special Services"],
+        ["072", "Other Charges / Honorarium"]
+      ]
+    },
+    "CCH Honorarium @ 1000/- (VI–VIII)": {
+      code: "2202-01-112-15-28-070-072",
+      cls: "VI–VIII",
       lines: [
         ["2202", "General Education"],
         ["01", "Elementary Education"],
@@ -520,7 +533,6 @@
         ["072", "Other Charges / Honorarium"]
       ]
     }
-  };
 
   let signDataUrl = localStorage.getItem('mrc_sign_img') || '';
   let stampDataUrl = localStorage.getItem('mrc_stamp_img') || '';
