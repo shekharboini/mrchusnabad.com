@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAS RPS-2020 — Request Letter, Proceeding & Bill Generator | MRC Husnabad</title>
+<style>
+  :root {
+    --blue: #2563eb;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --border: #cbd5e1;
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    margin: 0;
+    background: linear-gradient(130deg, #c7d2fe 0%, #e0e7ff 30%, #d1fae5 65%, #fce7f3 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 30px;
+  }
+  .top-banner {
+    background: linear-gradient(90deg, #3b5998 0%, #6b46c1 100%);
+    color: #fff;
+    padding: 14px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  .top-banner h1 { margin: 0 0 2px; font-size: 20px; }
+  .top-banner p { margin: 0; font-size: 12.5px; color: #e0e7ff; }
+
+  .container { max-width: 1120px; margin: 18px auto; padding: 0 14px; }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.07);
+    border: 1px solid #e2e8f0;
+  }
+  .card-head {
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    padding: 9px 16px;
+    text-transform: uppercase;
+  }
+  .head-blue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+  .head-teal { background: linear-gradient(90deg, #10b981, #34d399); }
+  .head-amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  .card-body { padding: 14px 16px; }
+
+  .grid-4 { display: grid; grid-template-columns: 0.7fr 1.5fr 1fr 1.2fr; gap: 10px; margin-bottom: 10px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 10px; }
+  .grid-2-wide { display: grid; grid-template-columns: 0.8fr 2.2fr; gap: 10px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12.5px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+  .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+  .summary-bar {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    min-width: 110px;
+  }
+  .pill span { display: block; font-size: 10px; opacity: 0.85; }
+  .pill strong { font-size: 13px; }
+  .btn-row { display: flex; gap: 8px; }
+  button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-reset { background: #6366f1; color: #fff; }
+  .btn-print { background: #f59e0b; color: #fff; }
+
+  /* Preview A4 Docs */
+  .doc-sheet {
+    background: #fff;
+    padding: 26px 32px;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    font-family: 'Times New Roman', Times, serif;
+    color: #000;
+    line-height: 1.5;
+    font-size: 13.5px;
+    margin-bottom: 20px;
+  }
+  .doc-title { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; text-decoration: underline; margin-bottom: 10px; }
+  .doc-head { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; }
+  .doc-subhead { text-align: center; font-weight: bold; font-size: 14px; margin: 2px 0 10px; }
+  .meta { display: flex; justify-content: space-between; font-weight: bold; margin: 8px 0; }
+  .body-p { text-align: justify; text-indent: 32px; margin: 8px 0; }
+  table.doc-tbl { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12.5px; }
+  table.doc-tbl th, table.doc-tbl td { border: 1px solid #000; padding: 5px 7px; }
+  table.doc-tbl th { background: #f1f5f9; }
+  .sign-right { text-align: right; font-weight: bold; margin-top: 38px; }
+  .sign-split { display: flex; justify-content: space-between; font-weight: bold; margin-top: 42px; }
+  .page-break { page-break-before: always; }
+
+  @page { size: A4; margin: 0; }
+  @media (max-width: 900px) {
+    .grid-4, .grid-5, .grid-2-wide { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .top-banner, .no-print { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .doc-sheet {
+      box-shadow: none;
+      border: none;
+      margin: 0;
+      padding: 16mm 16mm 12mm 16mm;
+      font-size: 13.5px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <h1>AAS RPS-2020 — Request Letter, Proceeding & Bill Generator</h1>
+  <p>MRC Husnabad | Fill the form below and click Print / Save PDF to generate all three official documents.</p>
+</div>
+
+<div class="container">
+  <div class="no-print">
+    <!-- 1. EMPLOYEE -->
+    <div class="card">
+      <div class="card-head head-blue">1. EMPLOYEE</div>
+      <div class="card-body">
+        <div class="grid-4">
+          <div class="field">
+            <label>Prefix</label>
+            <select id="prefix"><option>Sri</option><option>Smt.</option><option>Kum.</option></select>
+          </div>
+          <div class="field">
+            <label>Employee Name</label>
+            <input type="text" id="empName" value="VEMULA ASHOK KUMAR">
+          </div>
+          <div class="field">
+            <label>Employee Code</label>
+            <input type="text" id="empCode" value="1234567">
+          </div>
+          <div class="field">
+            <label>Working Place (School / Office)</label>
+            <input type="text" id="workPlace" value="MPUPS Gandipally">
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="field">
+            <label>Mandal</label>
+            <input type="text" id="mandal" value="HUSNABAD">
+          </div>
+          <div class="field">
+            <label>District</label>
+            <input type="text" id="district" value="Siddipet">
+          </div>
+          <div class="field">
+            <label>Academic Qualification</label>
+            <input type="text" id="acadQual" value="M.Sc">
+          </div>
+          <div class="field">
+            <label>Professional Qualification</label>
+            <input type="text" id="profQual" value="B.Ed">
+          </div>
+          <div class="field">
+            <label>Departmental Tests Passed</label>
+            <select id="deptTests"><option>YES</option><option>NO</option></select>
+          </div>
+        </div>
+        <div class="grid-2-wide">
+          <div class="field">
+            <label>PF Type</label>
+            <select id="pfType"><option>CPS</option><option>GPF</option></select>
+          </div>
+          <div class="field">
+            <label>Present Cadre (Designation & Department)</label>
+            <input type="text" id="cadre" value="Secondary Grade Teacher (School Edn)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SERVICE & PAY -->
+    <div class="card">
+      <div class="card-head head-teal">2. SERVICE & PAY</div>
+      <div class="card-body">
+        <div class="grid-5">
+          <div class="field">
+            <label>AAS Scale Applied</label>
+            <select id="aasApplied">
+              <option>SGP (6 Years)</option>
+              <option>SPP-I (12 Years)</option>
+              <option selected>SPP-IB (18 Years)</option>
+              <option>SPP-II (24 Years)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date of Joining in Present Cadre</label>
+            <input type="date" id="doj" value="2005-11-21">
+          </div>
+          <div class="field">
+            <label>Increment Month</label>
+            <select id="incMonth">
+              <option>1 - Jan</option><option>2 - Feb</option><option>3 - Mar</option>
+              <option>4 - Apr</option><option>5 - May</option><option>6 - Jun</option>
+              <option selected>7 - Jul</option><option>8 - Aug</option><option>9 - Sep</option>
+              <option>10 - Oct</option><option>11 - Nov</option><option>12 - Dec</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>EOL days not counted (0 if Nil)</label>
+            <input type="number" id="eolDays" value="0">
+          </div>
+          <div class="field">
+            <label>Basic Pay Drawn (Rs.)</label>
+            <input type="number" id="basicPay" value="92050">
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="field">
+            <label>Present Scale</label>
+            <input type="text" id="presentScale" value="42300-115270">
+          </div>
+          <div class="field">
+            <label>AAS Scale (to be drawn)</label>
+            <input type="text" id="aasScale" value="42300-115270">
+          </div>
+          <div class="field">
+            <label>HRA %</label>
+            <input type="number" id="hraPct" value="11">
+          </div>
+          <div class="field">
+            <label>I.R. %</label>
+            <input type="number" id="irPct" value="5">
+          </div>
+          <div class="field">
+            <label>Drawn CCA (Rs.)</label>
+            <input type="number" id="drawnCca" value="0">
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="field">
+            <label>Due CCA (Rs.)</label>
+            <input type="number" id="dueCca" value="0">
+          </div>
+          <div class="field">
+            <label>Drawn P.Tax (Rs.)</label>
+            <input type="number" id="drawnPtax" value="0">
+          </div>
+          <div class="field">
+            <label>Due P.Tax (Rs.)</label>
+            <input type="number" id="duePtax" value="0">
+          </div>
+          <div class="field">
+            <label>Fixed Pay (AAS) (Rs.)</label>
+            <input type="number" id="fixedPay" value="94470">
+          </div>
+          <div class="field">
+            <label>Bill Period Up To</label>
+            <input type="date" id="billUpto" value="2026-10-31">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. OFFICE, LETTER & PROCEEDING -->
+    <div class="card">
+      <div class="card-head head-amber">3. OFFICE, LETTER & PROCEEDING</div>
+      <div class="card-body">
+        <div class="grid-5">
+          <div class="field">
+            <label>Issuer Name & Qualification</label>
+            <input type="text" id="issuerName" value="Smt. B. MANILA, M.A., M.Ed.">
+          </div>
+          <div class="field">
+            <label>Issuer Designation</label>
+            <input type="text" id="issuerDesig" value="Mandal Educational Officer">
+          </div>
+          <div class="field">
+            <label>Issuer Office</label>
+            <input type="text" id="issuerOffice" value="MRC HUSNABAD">
+          </div>
+          <div class="field">
+            <label>Proceeding Rc. No.</label>
+            <input type="text" id="procNo" value="145/MEO/HNB/2026">
+          </div>
+          <div class="field">
+            <label>Proceeding Date</label>
+            <input type="date" id="procDate" value="2026-11-11">
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="field">
+            <label>Is DDO same as Issuer?</label>
+            <select id="ddoSame"><option>YES</option><option>NO</option></select>
+          </div>
+          <div class="field">
+            <label>DDO Name (if No)</label>
+            <input type="text" id="ddoName" value="Smt. B. MANILA">
+          </div>
+          <div class="field">
+            <label>DDO Designation (if No)</label>
+            <input type="text" id="ddoDesig" value="Mandal Educational Officer">
+          </div>
+          <div class="field">
+            <label>DDO Office (if No)</label>
+            <input type="text" id="ddoOffice" value="MRC HUSNABAD">
+          </div>
+          <div class="field">
+            <label>Letter Lr. No.</label>
+            <input type="text" id="lrNo" value="42/2026">
+          </div>
+        </div>
+        <div class="grid-5">
+          <div class="field">
+            <label>Letter Date</label>
+            <input type="date" id="lrDate" value="2026-11-04">
+          </div>
+          <div class="field">
+            <label>Total Net Arrears (Rs.)</label>
+            <input type="number" id="netArrears" value="121700">
+          </div>
+          <div class="field">
+            <label>Next AGI Date</label>
+            <input type="date" id="nextAgi" value="2027-07-01">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY & ACTION BAR -->
+    <div class="summary-bar">
+      <div class="pills">
+        <div class="pill"><span>Award Date</span><strong id="pAward">--</strong></div>
+        <div class="pill"><span>Scale & Fixed Pay</span><strong id="pScale">--</strong></div>
+        <div class="pill"><span>Next AGI</span><strong id="pAgi">--</strong></div>
+        <div class="pill"><span>Total Net Arrears</span><strong id="pArrears">--</strong></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-reset" onclick="resetSample()">Reset to sample</button>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF of this document</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. REQUEST LETTER -->
+  <div id="docLetter" class="doc-sheet"></div>
+  <!-- 2. PROCEEDING -->
+  <div id="docProc" class="doc-sheet page-break"></div>
+  <!-- 3. ARREARS BILL -->
+  <div id="docBill" class="doc-sheet page-break"></div>
+</div>
+
+<script>
+  function fmtDate(dStr) {
+    if (!dStr) return "__/__/____";
+    const p = dStr.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function fmtINR(n) { return (Number(n) || 0).toLocaleString('en-IN'); }
+
+  function calcAwardDate(dojStr, aasText, eol) {
+    if (!dojStr) return "__/__/____";
+    const d = new Date(dojStr);
+    let yrs = 18;
+    if (aasText.includes("6")) yrs = 6;
+    else if (aasText.includes("12")) yrs = 12;
+    else if (aasText.includes("24")) yrs = 24;
+    d.setFullYear(d.getFullYear() + yrs);
+    d.setDate(d.getDate() + (Number(eol) || 0));
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return dd + "/" + mm + "/" + d.getFullYear();
+  }
+
+  function renderAll() {
+    const prefix = document.getElementById('prefix').value;
+    const empName = document.getElementById('empName').value;
+    const empCode = document.getElementById('empCode').value;
+    const workPlace = document.getElementById('workPlace').value;
+    const mandal = document.getElementById('mandal').value;
+    const district = document.getElementById('district').value;
+    const acad = document.getElementById('acadQual').value;
+    const prof = document.getElementById('profQual').value;
+    const deptTests = document.getElementById('deptTests').value;
+    const pfType = document.getElementById('pfType').value;
+    const cadre = document.getElementById('cadre').value;
+
+    const aasApplied = document.getElementById('aasApplied').value;
+    const doj = document.getElementById('doj').value;
+    const incMonth = document.getElementById('incMonth').value;
+    const eolDays = document.getElementById('eolDays').value;
+    const basicPay = document.getElementById('basicPay').value;
+    const presentScale = document.getElementById('presentScale').value;
+    const aasScale = document.getElementById('aasScale').value;
+    const hraPct = document.getElementById('hraPct').value;
+    const irPct = document.getElementById('irPct').value;
+    const fixedPay = document.getElementById('fixedPay').value;
+    const billUpto = document.getElementById('billUpto').value;
+
+    const issuerName = document.getElementById('issuerName').value;
+    const issuerDesig = document.getElementById('issuerDesig').value;
+    const issuerOffice = document.getElementById('issuerOffice').value;
+    const procNo = document.getElementById('procNo').value;
+    const procDate = document.getElementById('procDate').value;
+    const ddoSame = document.getElementById('ddoSame').value;
+    const ddoName = ddoSame === "YES" ? issuerName : document.getElementById('ddoName').value;
+    const ddoDesig = ddoSame === "YES" ? issuerDesig : document.getElementById('ddoDesig').value;
+    const ddoOffice = ddoSame === "YES" ? issuerOffice : document.getElementById('ddoOffice').value;
+    const lrNo = document.getElementById('lrNo').value;
+    const lrDate = document.getElementById('lrDate').value;
+    const netArrears = document.getElementById('netArrears').value;
+    const nextAgi = document.getElementById('nextAgi').value;
+
+    const awardDate = calcAwardDate(doj, aasApplied, eolDays);
+
+    // Summary Pills
+    document.getElementById('pAward').innerText = awardDate;
+    document.getElementById('pScale').innerText = aasScale + " / " + fmtINR(fixedPay);
+    document.getElementById('pAgi').innerText = fmtDate(nextAgi);
+    document.getElementById('pArrears').innerText = "Rs. " + fmtINR(netArrears);
+
+    // 1. REQUEST LETTER
+    document.getElementById('docLetter').innerHTML =
+      '<div class="doc-title">REQUEST LETTER FOR SANCTION OF ' + aasApplied.toUpperCase() + '</div>' +
+      '<div class="meta"><div>From:<br>' + prefix + ' ' + empName + '<br>' + cadre + '<br>' + workPlace + ', ' + mandal + '</div><div>Date: ' + fmtDate(lrDate) + '<br>Lr.No. ' + lrNo + '</div></div>' +
+      '<div><strong>To,</strong><br>The ' + issuerDesig + ',<br>' + issuerOffice + ', ' + district + ' Dist.</div>' +
+      '<p style="margin:10px 0;"><strong>Sub:</strong> Estt. – Automatic Advancement Scheme (RPS-2020) – Request for sanction of <strong>' + aasApplied + '</strong> – Reg.</p>' +
+      '<p>Sir / Madam,</p>' +
+      '<div class="body-p">I, <strong>' + prefix + ' ' + empName + '</strong> (Emp. Code: <strong>' + empCode + '</strong>), working as <strong>' + cadre + '</strong> at <strong>' + workPlace + '</strong>, ' + mandal + ' Mandal, submit that I joined in the present cadre on <strong>' + fmtDate(doj) + '</strong>. I have passed the required departmental tests (<strong>' + deptTests + '</strong>) and hold qualifications <strong>' + acad + ', ' + prof + '</strong>.</div>' +
+      '<div class="body-p">Therefore, I request you to kindly sanction <strong>' + aasApplied + '</strong> with effect from <strong>' + awardDate + '</strong> in the scale of <strong>' + aasScale + '</strong> with pay fixed at <strong>Rs. ' + fmtINR(fixedPay) + '/-</strong>.</div>' +
+      '<div class="sign-right">Yours faithfully,<br><br><br>(' + prefix + ' ' + empName + ')<br>' + cadre + '</div>';
+
+    // 2. PROCEEDING
+    document.getElementById('docProc').innerHTML =
+      '<div class="doc-head">PROCEEDINGS OF THE ' + issuerDesig + ' :: ' + issuerOffice + '</div>' +
+      '<div class="doc-subhead">Present: ' + issuerName + '</div>' +
+      '<div class="meta"><div>Procs.Rc.No. ' + procNo + '</div><div>Date: ' + fmtDate(procDate) + '</div></div><hr>' +
+      '<p><strong>Sub:</strong> Automatic Advancement Scheme (RPS-2020) – Sanction of <strong>' + aasApplied + '</strong> to <strong>' + prefix + ' ' + empName + '</strong>, ' + cadre + ', ' + workPlace + ' – Orders – Issued.</p>' +
+      '<p><strong>Ref:</strong> Application Lr.No. ' + lrNo + ', Dt. ' + fmtDate(lrDate) + ' of the individual.</p>' +
+      '<div style="text-align:center;font-weight:bold;margin:6px 0;">* * *</div>' +
+      '<div class="body-p"><strong>ORDER:</strong> In pursuance of the reference cited, sanction is hereby accorded for <strong>' + aasApplied + '</strong> in RPS-2020 to <strong>' + prefix + ' ' + empName + '</strong> (Emp. Code: <strong>' + empCode + '</strong>, PF: <strong>' + pfType + '</strong>), working as <strong>' + cadre + '</strong> at <strong>' + workPlace + '</strong>, ' + mandal + ' Mandal, w.e.f. <strong>' + awardDate + '</strong>.</div>' +
+      '<table class="doc-tbl">' +
+        '<tr><th>Present Scale</th><td>' + presentScale + '</td><th>Basic Pay Drawn</th><td>Rs. ' + fmtINR(basicPay) + '/-</td></tr>' +
+        '<tr><th>AAS Scale Sanctioned</th><td><strong>' + aasScale + '</strong></td><th>Pay Fixed in AAS</th><td><strong>Rs. ' + fmtINR(fixedPay) + '/-</strong></td></tr>' +
+        '<tr><th>EOL Days Not Counted</th><td>' + eolDays + '</td><th>Date of Next AGI</th><td><strong>' + fmtDate(nextAgi) + '</strong></td></tr>' +
+      '</table>' +
+      '<div class="body-p">The monetary benefit shall be drawn up to <strong>' + fmtDate(billUpto) + '</strong> as per rules.</div>' +
+      '<div class="sign-right"><br><br>' + issuerDesig + ',<br>' + issuerOffice + '</div>';
+
+    // 3. ARREARS BILL
+    document.getElementById('docBill').innerHTML =
+      '<div class="doc-title">AAS RPS-2020 ARREARS PAY FIXATION BILL ABSTRACT</div>' +
+      '<div class="meta"><div>Employee: ' + prefix + ' ' + empName + ' (' + empCode + ')</div><div>School: ' + workPlace + '</div></div>' +
+      '<div class="meta"><div>Procs.Rc.No. ' + procNo + ' (Dt. ' + fmtDate(procDate) + ')</div><div>Bill Period Up To: ' + fmtDate(billUpto) + '</div></div>' +
+      '<table class="doc-tbl">' +
+        '<tr><th>Description</th><th style="text-align:right;">Amount / Details</th></tr>' +
+        '<tr><td>AAS Scale Applied</td><td style="text-align:right;">' + aasApplied + '</td></tr>' +
+        '<tr><td>Award Date</td><td style="text-align:right;">' + awardDate + '</td></tr>' +
+        '<tr><td>Drawn Basic Pay / Scale</td><td style="text-align:right;">Rs. ' + fmtINR(basicPay) + '/- (' + presentScale + ')</td></tr>' +
+        '<tr><td>Due Fixed Pay / AAS Scale</td><td style="text-align:right;">Rs. ' + fmtINR(fixedPay) + '/- (' + aasScale + ')</td></tr>' +
+        '<tr><td>HRA % / I.R. %</td><td style="text-align:right;">' + hraPct + '% / ' + irPct + '%</td></tr>' +
+        '<tr><td>Increment Month / Next AGI</td><td style="text-align:right;">' + incMonth + ' / ' + fmtDate(nextAgi) + '</td></tr>' +
+        '<tr><th>Total Net Arrears Claimed</th><th style="text-align:right;">Rs. ' + fmtINR(netArrears) + '/-</th></tr>' +
+      '</table>' +
+      '<div class="sign-split">' +
+        '<div>Individual Signature<br>(' + prefix + ' ' + empName + ')</div>' +
+        '<div style="text-align:center;">DDO / Head of Office<br>' + ddoDesig + ', ' + ddoOffice + '</div>' +
+      '</div>';
+  }
+
+  function resetSample() { location.reload(); }
+
+  document.querySelectorAll('input, select').forEach(function(el) {
+    el.addEventListener('input', renderAll);
+    el.addEventListener('change', renderAll);
+  });
+  renderAll();
+</script>
+</body>
+</html>
