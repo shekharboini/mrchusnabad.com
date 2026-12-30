@@ -123,7 +123,14 @@
   .doc-table th, .doc-table td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
   .sign-box { display: flex; justify-content: flex-end; align-items: flex-end; margin-top: 55px; }
   .doc-sign { text-align: center; font-weight: bold; }
-  .sign-img { width: 130px; display: block; margin: 0 auto 4px; }
+  .sign-img {
+    width: 220px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto -15px;
+    object-fit: contain;
+  }
   .page-break { page-break-before: always; }
 
   @page {
@@ -681,7 +688,6 @@
       '<div class="doc-body" style="margin-top:20px;">Received an amount of <strong>Rs. ' + formatINR(amt) + '/-</strong> in advance towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> (' + hoa + ') in respect of <strong>' + mandal + '</strong> Mandal, claimed through <strong>IFMIS SNA SPARSH</strong>' + (ifmis ? ' (Ref: ' + ifmis + ')' : '') + '.</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:60px;">' +
         '<div style="text-align:center;">' +
-          '<div style="border:1.5px dashed #000;width:85px;height:95px;display:flex;align-items:center;justify-content:center;font-size:11px;margin-bottom:6px;">Affix<br>Revenue<br>Stamp</div>' +
           '<strong>Signature of Payee</strong>' +
         '</div>' +
         '<div class="doc-sign">' +
