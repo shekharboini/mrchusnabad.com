@@ -128,7 +128,7 @@
     max-width: 100%;
     height: auto;
     display: block;
-    margin: 0 auto -15px;
+    margin: 0 auto;
     object-fit: contain;
   }
   .page-break { page-break-before: always; }
@@ -642,7 +642,6 @@
       '<div class="sign-box">' +
         '<div class="doc-sign">' +
           signImgTag +
-          'Mandal Educational Officer,<br>' + mandal +
         '</div>' +
       '</div>';
 
@@ -686,15 +685,7 @@
       '</div>' +
       '<div class="doc-meta"><div>Ref. Procs.Rc.No. ' + procNo + '</div><div>Dated: ' + procDate + '</div></div>' +
       '<div class="doc-body" style="margin-top:20px;">Received an amount of <strong>Rs. ' + formatINR(amt) + '/-</strong> in advance towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> (' + hoa + ') in respect of <strong>' + mandal + '</strong> Mandal, claimed through <strong>IFMIS SNA SPARSH</strong>' + (ifmis ? ' (Ref: ' + ifmis + ')' : '') + '.</div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:60px;">' +
-        '<div style="text-align:center;">' +
-          '<strong>Signature of Payee</strong>' +
-        '</div>' +
-        '<div class="doc-sign">' +
-          signImgTag +
-          'Mandal Educational Officer,<br>' + mandal +
-        '</div>' +
-      '</div>';
+      signBlock;
   }
 
   function resetForm() {
