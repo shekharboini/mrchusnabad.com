@@ -117,10 +117,7 @@
   .doc-head { text-align: center; font-weight: bold; font-size: 15px; text-transform: uppercase; position: relative; z-index: 2; }
   .doc-present { text-align: center; font-weight: bold; margin: 4px 0 12px; position: relative; z-index: 2; }
   .doc-meta { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; position: relative; z-index: 2; }
-  .doc-sub { margin-left: 30px; margin-bottom: 10px; text-align: justify; position: relative; z-index: 2; }
   .doc-body { text-align: justify; text-indent: 30px; margin-bottom: 10px; }
-  .doc-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-  .doc-table th, .doc-table td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
   .sign-box { display: flex; justify-content: flex-end; align-items: flex-end; margin-top: 55px; }
   .doc-sign { text-align: center; font-weight: bold; }
   .sign-img {
@@ -244,7 +241,7 @@
         <option value="Egg Cost IX–X General (IX–X)" data-ref2="List of Egg Cost IX–X General enclosed.">Egg Cost IX–X General (IX–X)</option>
         <option value="Egg Cost IX–X SC (IX–X)" data-ref2="List of Egg Cost IX–X SC enclosed.">Egg Cost IX–X SC (IX–X)</option>
         <option value="Egg Cost IX–X ST (IX–X)" data-ref2="List of Egg Cost IX–X ST enclosed.">Egg Cost IX–X ST (IX–X)</option>
-        <option value="CCH Honorarium @ 2000/- (CCH)" data-ref2="List of CCH Honorarium @ 2000/- enclosed.">CCH Honorarium @ 2000/- (PP-VIII)</option>
+        <option value="CCH Honorarium @ 2000/- (CCH)" data-ref2="List of CCH Honorarium @ 2000/- enclosed.">CCH Honorarium @ 2000/- (CCH)</option>
         <option value="CCH Honorarium @ 1000/- (PP–V)" data-ref2="List of CCH Honorarium @ 1000/- (PP–V) enclosed.">CCH Honorarium @ 1000/- (PP–V)</option>
         <option value="CCH Honorarium @ 1000/- (VI–VIII)" data-ref2="List of CCH Honorarium @ 1000/- (VI–VIII) enclosed.">CCH Honorarium @ 1000/- (VI–VIII)</option>
       </select>
@@ -494,7 +491,7 @@
         ["503", "Other Expenditure"]
       ]
     },
-    "CCH Honorarium @ 2000/- (PP-VIII)": {
+    "CCH Honorarium @ 2000/- (CCH)": {
       code: "2202-01-112-15-28-070-072",
       cls: "CCH",
       lines: [
@@ -533,6 +530,7 @@
         ["072", "Other Charges / Honorarium"]
       ]
     }
+  };
 
   let signDataUrl = localStorage.getItem('mrc_sign_img') || '';
   let stampDataUrl = localStorage.getItem('mrc_stamp_img') || '';
@@ -639,15 +637,6 @@
     const ifmisLine = ifmis ? '<br><strong>IFMIS SNA SPARSH Ref:</strong> ' + ifmis : '';
 
     const info = HOA_MAP[itemText];
-    let hoaBreakdownHTML = '<div style="margin:10px 0;"><strong><u>' + hoa + '</u> – ' + itemText + '</strong></div>';
-    if (info && info.lines) {
-      hoaBreakdownHTML += '<table style="width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 12px 18px;">';
-      info.lines.forEach(function(pair) {
-        hoaBreakdownHTML += '<tr><td style="width:55px;font-weight:bold;">' + pair[0] + '</td><td style="width:18px;">–</td><td>' + pair[1] + '</td></tr>';
-      });
-      hoaBreakdownHTML += '</table>';
-    }
-
     const headerStampImg = stampDataUrl ? '<img src="' + stampDataUrl + '" class="header-stamp" alt="Stamp">' : '';
     const signImgTag = signDataUrl ? '<img src="' + signDataUrl + '" class="sign-img" alt="Signature">' : '';
 
@@ -665,20 +654,39 @@
     document.getElementById('proceedingDoc').innerHTML =
       '<div class="header-wrap">' +
         headerStampImg +
-        '<div class="doc-head">PROCEEDINGS OF THE MANDAL EDUCATIONAL OFFICER :: ' + mandal + '</div>' +
+        '<div class="doc-head">PROCEEDINGS OF MANDAL EDUCATIONAL OFFICER, MRC ' + mandal + '</div>' +
         '<div class="doc-present">Present: ' + meo + '</div>' +
       '</div>' +
-      '<div class="doc-meta"><div>Procs.Rc.No. ' + procNo + '</div><div>Dated: ' + procDate + '</div></div><hr>' +
-      '<div class="doc-sub"><strong>Sub:</strong> PM POSHAN (MDM) – Sanction of <strong>Rs. ' + formatINR(amt) + '/-</strong> towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> through IFMIS SNA SPARSH – Orders – Issued.<br><strong>Ref:</strong> 1. ' + ref1 + '<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. ' + ref2 + ifmisLine + '</div>' +
-      '<div style="text-align:center;font-weight:bold;margin:8px 0;">***</div>' +
-      '<div class="doc-body"><strong>ORDER:</strong> In pursuance of the references cited above, sanction is hereby accorded for an amount of <strong>Rs. ' + formatINR(amt) + '/-</strong> towards <strong>' + itemText + '</strong> in respect of schools in <strong>' + mandal + '</strong> Mandal for the month of <strong>' + month + ' ' + year + '</strong> under <strong>' + cat + ' (' + grant + ')</strong>.</div>' +
-      hoaBreakdownHTML +
-      '<table class="doc-table">' +
-      '<tr><th>Budget Allotted by ' + allottedBy + '</th><td>Rs. ' + formatINR(allottedAmt) + '/-</td></tr>' +
-      '<tr><th>Present Sanctioned Amount</th><td><strong>Rs. ' + formatINR(amt) + '/-</strong></td></tr>' +
-      '<tr><th>Balance Budget Available</th><td>Rs. ' + formatINR(balance) + '/-</td></tr>' +
+      '<div class="doc-meta" style="margin-top:8px;"><div><strong>NO:</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + procNo + '</div><div><strong>DATE:</strong>&nbsp;&nbsp;' + procDate + '</div></div>' +
+      '<table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;line-height:1.5;">' +
+        '<tr>' +
+          '<td style="width:65px;vertical-align:top;font-weight:bold;">SUB:</td>' +
+          '<td style="text-align:justify;">Mid-Day Meals Programme ' + fy + ' – Central Assistance towards <strong>' + itemText + '</strong> of Mid-Day Meals Scheme in schools in the Mandal for the month of <strong>' + month + '-' + year + '</strong> (' + cat + ') – Sanctioned amount claimed through IFMIS SNA SPARSH – Sanction Orders Issued – Reg.</td>' +
+        '</tr>' +
+        '<tr>' +
+          '<td style="vertical-align:top;font-weight:bold;padding-top:6px;">REF:</td>' +
+          '<td style="padding-top:6px;">1. ' + ref1 + '<br>2. ' + ref2 + ifmisLine + '</td>' +
+        '</tr>' +
       '</table>' +
-      '<div class="doc-body">The amount shall be claimed through <strong>IFMIS SNA SPARSH</strong> and credited directly to the concerned accounts as per the enclosed list.</div>' +
+      '<div style="text-align:center;font-weight:bold;margin:8px 0;">* &nbsp; * &nbsp; *</div>' +
+      '<div style="font-weight:bold;text-decoration:underline;margin-bottom:6px;">ORDER:</div>' +
+      '<div class="doc-body">In pursuance of the orders issued in the ref-1st cited above, the Mandal Educational Officer, ' + mandal + ' is pleased to accord sanction for an amount of <strong>Rs.' + formatINR(amt) + '/-</strong> towards <strong>' + itemText + '</strong> of Mid-Day Meals Scheme in schools in the Mandal as <strong>' + grant + '</strong> for the month of <strong>' + month + '-' + year + '</strong> (' + cat + ') during ' + fy + ', as shown in the list enclosed.</div>' +
+      '<div class="doc-body">The sanctioned amount is claimed through <strong>IFMIS SNA SPARSH</strong> under the head of account shown below.</div>' +
+      '<div style="text-align:center;font-size:13.5px;margin:10px 0 4px;">The amount sanctioned from the following head of account:–</div>' +
+      '<div style="text-align:center;margin-bottom:6px;"><strong><u>' + hoa + '</u> – ' + itemText + '</strong></div>' +
+      (info && info.lines
+        ? '<table style="width:90%;margin:0 auto 12px;border-collapse:collapse;font-size:13px;">' +
+            info.lines.map(function(pair) {
+              return '<tr><td style="width:50px;font-weight:bold;">' + pair[0] + '</td><td style="width:16px;">–</td><td>' + pair[1] + '</td></tr>';
+            }).join('') +
+          '</table>'
+        : '') +
+      '<div style="text-align:center;font-weight:bold;text-decoration:underline;margin:12px 0 6px;">ABSTRACT</div>' +
+      '<table style="width:82%;margin:0 auto;border-collapse:collapse;font-size:13.5px;">' +
+        '<tr><td style="width:30px;">1.</td><td>Budget allotted by ' + allottedBy + '</td><td style="text-align:right;width:120px;">' + formatINR(allottedAmt) + '</td></tr>' +
+        '<tr><td>2.</td><td style="border-bottom:1px solid #000;">Expenditure including this bill</td><td style="text-align:right;border-bottom:1px solid #000;">' + formatINR(amt) + '</td></tr>' +
+        '<tr><td>3.</td><td style="padding-top:4px;">Balance</td><td style="text-align:right;padding-top:4px;"><strong>' + formatINR(balance) + '</strong></td></tr>' +
+      '</table>' +
       signBlock;
 
     document.getElementById('ndcDoc').innerHTML =
