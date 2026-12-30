@@ -66,7 +66,6 @@
     color: var(--text);
   }
   input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
-  .hint { font-size: 11px; color: #64748b; margin-top: 4px; }
 
   .summary-bar {
     background: #fff;
@@ -205,7 +204,15 @@
           </div>
           <div class="field">
             <label>Present Cadre (Designation & Department)</label>
-            <input type="text" id="cadre" value="Secondary Grade Teacher (School Edn)">
+            <select id="cadre" onchange="updateScales()">
+              <option value="Secondary Grade Teacher (School Edn)" selected>Secondary Grade Teacher (School Edn)</option>
+              <option value="School Assistant (School Edn)">School Assistant (School Edn)</option>
+              <option value="Language Pandit Gr-II (School Edn)">Language Pandit Gr-II (School Edn)</option>
+              <option value="Physical Education Teacher (School Edn)">Physical Education Teacher (School Edn)</option>
+              <option value="Junior Assistant (School Edn)">Junior Assistant (School Edn)</option>
+              <option value="Senior Assistant (School Edn)">Senior Assistant (School Edn)</option>
+              <option value="Office Subordinate (School Edn)">Office Subordinate (School Edn)</option>
+            </select>
           </div>
         </div>
       </div>
@@ -218,7 +225,7 @@
         <div class="grid-5">
           <div class="field">
             <label>AAS Scale Applied</label>
-            <select id="aasApplied">
+            <select id="aasApplied" onchange="updateScales()">
               <option>SGP (6 Years)</option>
               <option>SPP-I (12 Years)</option>
               <option selected>SPP-IB (18 Years)</option>
@@ -249,12 +256,27 @@
         </div>
         <div class="grid-5">
           <div class="field">
-            <label>Present Scale</label>
-            <input type="text" id="presentScale" value="42300-115270">
+            <label>Present Scale (pay drawn at award)</label>
+            <select id="presentScale">
+              <option value="31040-92050">31040-92050</option>
+              <option value="32810-96890">32810-96890</option>
+              <option value="42300-115270" selected>42300-115270</option>
+              <option value="51320-127310">51320-127310</option>
+              <option value="24280-72850">24280-72850</option>
+              <option value="27130-80960">27130-80960</option>
+              <option value="19000-58850">19000-58850</option>
+            </select>
           </div>
           <div class="field">
             <label>AAS Scale (to be drawn)</label>
-            <input type="text" id="aasScale" value="42300-115270">
+            <select id="aasScale">
+              <option value="32810-96890">32810-96890</option>
+              <option value="42300-115270" selected>42300-115270</option>
+              <option value="51320-127310">51320-127310</option>
+              <option value="27130-80960">27130-80960</option>
+              <option value="21230-63010">21230-63010</option>
+              <option value="24280-72850">24280-72850</option>
+            </select>
           </div>
           <div class="field">
             <label>HRA %</label>
@@ -383,6 +405,30 @@
 </div>
 
 <script>
+  const CADRE_SCALES = {
+    "Secondary Grade Teacher (School Edn)": ["31040-92050", "32810-96890", "42300-115270", "42300-115270", "51320-127310"],
+    "School Assistant (School Edn)": ["42300-115270", "42300-115270", "51320-127310", "51320-127310", "51320-127310"],
+    "Language Pandit Gr-II (School Edn)": ["31040-92050", "32810-96890", "42300-115270", "42300-115270", "51320-127310"],
+    "Physical Education Teacher (School Edn)": ["31040-92050", "32810-96890", "42300-115270", "42300-115270", "51320-127310"],
+    "Junior Assistant (School Edn)": ["24280-72850", "27130-80960", "31040-92050", "32810-96890", "32810-96890"],
+    "Senior Assistant (School Edn)": ["31040-92050", "32810-96890", "42300-115270", "42300-115270", "51320-127310"],
+    "Office Subordinate (School Edn)": ["19000-58850", "21230-63010", "24280-72850", "27130-80960", "27130-80960"]
+  };
+
+  function updateScales() {
+    const cadre = document.getElementById('cadre').value;
+    const aas = document.getElementById('aasApplied').value;
+    const scales = CADRE_SCALES[cadre];
+    if (!scales) return;
+    let idx = 1; // 6 yrs
+    if (aas.includes("12")) idx = 2;
+    else if (aas.includes("18")) idx = 3;
+    else if (aas.includes("24")) idx = 4;
+    document.getElementById('presentScale').value = scales[idx - 1];
+    document.getElementById('aasScale').value = scales[idx];
+    renderAll();
+  }
+
   function fmtDate(dStr) {
     if (!dStr) return "__/__/____";
     const p = dStr.split("-");
@@ -435,7 +481,6 @@
     const procNo = document.getElementById('procNo').value;
     const procDate = document.getElementById('procDate').value;
     const ddoSame = document.getElementById('ddoSame').value;
-    const ddoName = ddoSame === "YES" ? issuerName : document.getElementById('ddoName').value;
     const ddoDesig = ddoSame === "YES" ? issuerDesig : document.getElementById('ddoDesig').value;
     const ddoOffice = ddoSame === "YES" ? issuerOffice : document.getElementById('ddoOffice').value;
     const lrNo = document.getElementById('lrNo').value;
@@ -445,7 +490,6 @@
 
     const awardDate = calcAwardDate(doj, aasApplied, eolDays);
 
-    // Summary Pills
     document.getElementById('pAward').innerText = awardDate;
     document.getElementById('pScale').innerText = aasScale + " / " + fmtINR(fixedPay);
     document.getElementById('pAgi').innerText = fmtDate(nextAgi);
@@ -503,8 +547,10 @@
   function resetSample() { location.reload(); }
 
   document.querySelectorAll('input, select').forEach(function(el) {
-    el.addEventListener('input', renderAll);
-    el.addEventListener('change', renderAll);
+    if (el.id !== 'cadre' && el.id !== 'aasApplied') {
+      el.addEventListener('input', renderAll);
+      el.addEventListener('change', renderAll);
+    }
   });
   renderAll();
 </script>
