@@ -28,9 +28,23 @@
   }
   .top-banner h1 { margin: 0 0 1px; font-size: 20px; line-height: 1.2; }
   .top-banner p { margin: 0; font-size: 13px; line-height: 1.2; color: #e0f2fe; }
+
+  .layout {
+    max-width: 1280px;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 20px;
+    align-items: start;
   }
-  .layout { max-width: 1280px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 20px; align-items: start; }
-  .panel { background: var(--card); border-radius: 16px; padding: 22px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0; }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+  }
   .panel-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 14px; letter-spacing: 0.4px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
   .grid-3 { display: grid; grid-template-columns: 1fr 1fr 0.9fr; gap: 10px; margin-bottom: 12px; }
@@ -38,7 +52,15 @@
   .grid-2 .field, .grid-3 .field { margin-bottom: 0; }
   label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
   .req { color: #dc2626; }
-  input, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; background: #fff; color: var(--text); }
+  input, select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: #fff;
+    color: var(--text);
+  }
   input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,148,136,0.18); }
 
   .upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
@@ -55,8 +77,12 @@
   .btn-del:hover { background: #fecaca; }
   .upload-status { font-size: 11px; color: #475569; text-align: center; }
 
-  .checks { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
-  .check-pill { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .checks { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .check-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: #f8fafc; border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
   .check-pill input { width: auto; accent-color: var(--teal); }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   button { border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -65,7 +91,18 @@
   .btn-reset { background: #fff; color: #334155; border: 1px solid var(--border); }
 
   /* Preview A4 Sheets */
-  .doc-sheet { background: #fff; padding: 34px 38px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.55; font-size: 14px; margin-bottom: 20px; position: relative; }
+  .doc-sheet {
+    background: #fff;
+    padding: 34px 38px;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    font-family: 'Times New Roman', Times, serif;
+    color: #000;
+    line-height: 1.55;
+    font-size: 14px;
+    margin-bottom: 20px;
+    position: relative;
+  }
   .header-wrap { position: relative; padding-top: 6px; padding-bottom: 6px; }
   .header-stamp {
     position: absolute;
@@ -260,6 +297,7 @@
     <div class="checks">
       <label class="check-pill"><input type="checkbox" id="chkProc" checked> Proceeding</label>
       <label class="check-pill"><input type="checkbox" id="chkNdc" checked> Non-Drawal Certificate</label>
+      <label class="check-pill"><input type="checkbox" id="chkAsr" checked> Advance Stamped Receipt</label>
     </div>
 
     <div class="actions">
@@ -273,6 +311,7 @@
   <div id="previewArea">
     <div id="proceedingDoc" class="doc-sheet"></div>
     <div id="ndcDoc" class="doc-sheet page-break"></div>
+    <div id="asrDoc" class="doc-sheet page-break"></div>
   </div>
 </div>
 
@@ -602,6 +641,7 @@
 
     document.getElementById('proceedingDoc').style.display = document.getElementById('chkProc').checked ? 'block' : 'none';
     document.getElementById('ndcDoc').style.display = document.getElementById('chkNdc').checked ? 'block' : 'none';
+    document.getElementById('asrDoc').style.display = document.getElementById('chkAsr').checked ? 'block' : 'none';
 
     document.getElementById('proceedingDoc').innerHTML =
       '<div class="header-wrap">' +
@@ -631,6 +671,24 @@
       '<div class="doc-body" style="margin-top:20px;">Certified that the amount of <strong>Rs. ' + formatINR(amt) + '/-</strong> sanctioned towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> (' + hoa + ') in respect of <strong>' + mandal + '</strong> Mandal has <strong>not been drawn or claimed earlier</strong> in any bill or portal prior to this claim through <strong>IFMIS SNA SPARSH</strong>.</div>' +
       '<div class="doc-body">Further certified that the budget allotted by <strong>' + allottedBy + '</strong> is <strong>Rs. ' + formatINR(allottedAmt) + '/-</strong>, and after deducting the present claim of <strong>Rs. ' + formatINR(amt) + '/-</strong>, the balance amount is <strong>Rs. ' + formatINR(balance) + '/-</strong>.' + (ifmis ? ' (IFMIS Ref: ' + ifmis + ')' : '') + '</div>' +
       signBlock;
+
+    document.getElementById('asrDoc').innerHTML =
+      '<div class="header-wrap">' +
+        headerStampImg +
+        '<div class="doc-head" style="text-decoration:underline;margin-bottom:14px;">ADVANCE STAMPED RECEIPT</div>' +
+      '</div>' +
+      '<div class="doc-meta"><div>Ref. Procs.Rc.No. ' + procNo + '</div><div>Dated: ' + procDate + '</div></div>' +
+      '<div class="doc-body" style="margin-top:20px;">Received an amount of <strong>Rs. ' + formatINR(amt) + '/-</strong> in advance towards <strong>' + itemText + '</strong> for the month of <strong>' + month + ' ' + year + '</strong> (F.Y. ' + fy + ') under <strong>' + cat + ' – ' + grant + '</strong> (' + hoa + ') in respect of <strong>' + mandal + '</strong> Mandal, claimed through <strong>IFMIS SNA SPARSH</strong>' + (ifmis ? ' (Ref: ' + ifmis + ')' : '') + '.</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:60px;">' +
+        '<div style="text-align:center;">' +
+          '<div style="border:1.5px dashed #000;width:85px;height:95px;display:flex;align-items:center;justify-content:center;font-size:11px;margin-bottom:6px;">Affix<br>Revenue<br>Stamp</div>' +
+          '<strong>Signature of Payee</strong>' +
+        '</div>' +
+        '<div class="doc-sign">' +
+          signImgTag +
+          'Mandal Educational Officer,<br>' + mandal +
+        '</div>' +
+      '</div>';
   }
 
   function resetForm() {
