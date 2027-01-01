@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vulnerable Children Data Collection - Husnabad Mandal</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbe3ef;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 4px 0 0; opacity: 0.9; font-size: 0.92rem; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .label { font-size: 0.8rem; color: var(--muted); }
+    .stat .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; color: var(--primary-dark); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.05rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[readonly] { background: #f1f5f9; color: #334155; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
+    .btn-edit { background: #0284c7; color: #fff; padding: 6px 10px; font-size: 0.8rem; margin-right: 6px; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 700; }
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Vulnerable Children Data Collection Portal</h1>
+        <p>హుస్నాబాద్ మండలం – ప్రమాదంలో ఉన్న, రక్షణ అవసరమైన పిల్లల వివరాలు</p>
+      </div>
+      <div class="badge" id="syncBadge">Mode: Local Storage</div>
+    </header>
+
+    <div class="summary-grid" id="summaryGrid"></div>
+
+    <section class="card">
+      <h2 id="formTitle">కొత్త విద్యార్థి వివరాలు నమోదు చేయండి</h2>
+      <form id="entryForm">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div>
+            <label for="schoolSelect">School Name (పాఠశాల పేరు) *</label>
+            <select id="schoolSelect" required>
+              <option value="">-- School Select చేయండి --</option>
+            </select>
+          </div>
+          <div>
+            <label for="udiseCode">UDISE Code</label>
+            <input type="text" id="udiseCode" readonly placeholder="Auto-filled" />
+          </div>
+          <div>
+            <label for="studentName">Student Name (విద్యార్థి పేరు) *</label>
+            <input type="text" id="studentName" required placeholder="Enter student name" />
+          </div>
+          <div>
+            <label for="className">Class / తరగతి *</label>
+            <input type="text" id="className" required placeholder="e.g., 5th, 8th" />
+          </div>
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="Boy">Boy</option>
+              <option value="Girl">Girl</option>
+            </select>
+          </div>
+          <div>
+            <label for="category">Category (వర్గం) *</label>
+            <select id="category" required>
+              <option value="అనాథ పిల్లలు (Orphans)">అనాథ పిల్లలు (Orphans)</option>
+              <option value="పేద పిల్లలు (Poor / Destitute)">పేద పిల్లలు (Poor / Destitute)</option>
+              <option value="వీధి పిల్లలు (Street Children)">వీధి పిల్లలు (Street Children)</option>
+              <option value="బాల కార్మికులు (Child Labour)">బాల కార్మికులు (Child Labour)</option>
+              <option value="అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)">అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="remarks">Remarks / వివరాలు</label>
+            <textarea id="remarks" rows="2" placeholder="Optional notes..."></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="submitBtn">Save Entry</button>
+          <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+          <button type="button" class="btn-success" id="exportBtn">Download Excel (CSV)</button>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>నమోదు చేసిన వివరాలు (Records)</h2>
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Search by student name or UDISE..." />
+        <select id="filterSchool">
+          <option value="">All Schools (31)</option>
+        </select>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+          <option value="అనాథ పిల్లలు (Orphans)">అనాథ పిల్లలు (Orphans)</option>
+          <option value="పేద పిల్లలు (Poor / Destitute)">పేద పిల్లలు (Poor / Destitute)</option>
+          <option value="వీధి పిల్లలు (Street Children)">వీధి పిల్లలు (Street Children)</option>
+          <option value="బాల కార్మికులు (Child Labour)">బాల కార్మికులు (Child Labour)</option>
+          <option value="అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)">అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>School Name</th>
+              <th>UDISE Code</th>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Gender</th>
+              <th>Category</th>
+              <th>Remarks</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    const SCHOOLS = [
+      { name: "Pmshri Tgms Husnabad", udise: "36180600256" },
+      { name: "Zphs Husnabad", udise: "36180600222" },
+      { name: "Pmshri Zphs (G) Husnabad", udise: "36180600223" },
+      { name: "Zphs Potlapally", udise: "36180600102" },
+      { name: "Mpps Arapelly", udise: "36180600204" },
+      { name: "Mpps Banjerupally", udise: "36180601103" },
+      { name: "Mpps Potlapally", udise: "36180600101" },
+      { name: "Mpps Malapally", udise: "36180601104" },
+      { name: "Mpps (Stage) Pandilla", udise: "36180601102" },
+      { name: "Zphs Mohammadapur", udise: "36180600403" },
+      { name: "Mpps Kuchanapally", udise: "36180601001" },
+      { name: "Mpps Husnabad", udise: "36180600202" },
+      { name: "Mpps Yellambazar", udise: "36180600212" },
+      { name: "Mpps Mohammadapur", udise: "36180600402" },
+      { name: "Kgbv Husnabad", udise: "36180600239" },
+      { name: "Mpps Madatha", udise: "36180600302" },
+      { name: "Mpps Pandilla", udise: "36180601101" },
+      { name: "Mpps Devendernagar", udise: "36180600201" },
+      { name: "Zphs Potharam(s)", udise: "36180600802" },
+      { name: "Zphs Mirzapur", udise: "36180600704" },
+      { name: "Mpps Kastoorba Colony", udise: "36180600203" },
+      { name: "Mpups Jillallagadda", udise: "36180600602" },
+      { name: "Mpps Mirzapur", udise: "36180600703" },
+      { name: "Mpps Potharam(s)", udise: "36180600801" },
+      { name: "Mpups Gandhinagar", udise: "36180600234" },
+      { name: "Mpps Thotapally", udise: "36180600901" },
+      { name: "Mpps Poolnayak Thanda", udise: "36180600701" },
+      { name: "Mpups Nagaram", udise: "36180600501" },
+      { name: "Mpps Kashi Nagar", udise: "36180600205" },
+      { name: "Mpps Ballunayak Thanda", udise: "36180600702" },
+      { name: "Mpps Ummapur", udise: "36180600601" }
+    ];
+
+    const CATEGORIES = [
+      "అనాథ పిల్లలు (Orphans)",
+      "పేద పిల్లలు (Poor / Destitute)",
+      "వీధి పిల్లలు (Street Children)",
+      "బాల కార్మికులు (Child Labour)",
+      "అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)"
+    ];
+
+    const STORAGE_KEY = "husnabad_vulnerable_children_v1";
+
+    // Optional: Paste your Firebase config to enable multi-HM cloud sync
+    const FIREBASE_CONFIG = null;
+
+    let records = [];
+    let db = null;
+    let firestoreMod = null;
+
+    const schoolSelect = document.getElementById("schoolSelect");
+    const filterSchool = document.getElementById("filterSchool");
+    const udiseCodeInput = document.getElementById("udiseCode");
+    const recordsBody = document.getElementById("recordsBody");
+    const summaryGrid = document.getElementById("summaryGrid");
+    const entryForm = document.getElementById("entryForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const syncBadge = document.getElementById("syncBadge");
+
+    function initSchoolDropdowns() {
+      SCHOOLS.forEach((s) => {
+        const opt1 = new Option(`${s.name} (${s.udise})`, s.name);
+        opt1.dataset.udise = s.udise;
+        schoolSelect.add(opt1);
+
+        const opt2 = new Option(s.name, s.name);
+        filterSchool.add(opt2);
+      });
+
+      schoolSelect.addEventListener("change", () => {
+        const found = SCHOOLS.find((s) => s.name === schoolSelect.value);
+        udiseCodeInput.value = found ? found.udise : "";
+      });
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function loadLocal() {
+      try {
+        records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        records = [];
+      }
+    }
+
+    async function initStorage() {
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId) {
+        try {
+          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+          firestoreMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+          const app = initializeApp(FIREBASE_CONFIG);
+          db = firestoreMod.getFirestore(app);
+          syncBadge.textContent = "Mode: Firebase Cloud Sync";
+          const colRef = firestoreMod.collection(db, "vulnerable_children");
+          firestoreMod.onSnapshot(colRef, (snap) => {
+            records = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderAll();
+          });
+          return;
+        } catch (err) {
+          console.error(err);
+          statusMsg.textContent = "Firebase init failed; using local storage.";
+        }
+      }
+      loadLocal();
+      renderAll();
+    }
+
+    function renderSummary() {
+      const counts = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
+      records.forEach((r) => {
+        if (counts[r.category] !== undefined) counts[r.category]++;
+      });
+
+      const cards = [
+        { label: "Total Records", value: records.length },
+        ...CATEGORIES.map((c) => ({ label: c.split(" (")[0], value: counts[c] }))
+      ];
+
+      summaryGrid.innerHTML = cards
+        .map((c) => `<div class="stat"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`)
+        .join("");
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sFilter = filterSchool.value;
+      const cFilter = document.getElementById("filterCategory").value;
+
+      const filtered = records.filter((r) => {
+        const matchQ =
+          !q ||
+          (r.studentName || "").toLowerCase().includes(q) ||
+          (r.udiseCode || "").toLowerCase().includes(q) ||
+          (r.schoolName || "").toLowerCase().includes(q);
+        const matchS = !sFilter || r.schoolName === sFilter;
+        const matchC = !cFilter || r.category === cFilter;
+        return matchQ && matchS && matchC;
+      });
+
+      if (!filtered.length) {
+        recordsBody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;">No records found.</td></tr>`;
+        return;
+      }
+
+      recordsBody.innerHTML = filtered
+        .map(
+          (r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${escapeHtml(r.schoolName)}</td>
+            <td>${escapeHtml(r.udiseCode)}</td>
+            <td>${escapeHtml(r.studentName)}</td>
+            <td>${escapeHtml(r.className)}</td>
+            <td>${escapeHtml(r.gender || "")}</td>
+            <td>${escapeHtml(r.category)}</td>
+            <td>${escapeHtml(r.remarks || "")}</td>
+            <td>
+              <button class="btn-edit" onclick="window.__editRecord('${r.id}')">Edit</button>
+              <button class="btn-danger" onclick="window.__deleteRecord('${r.id}')">Delete</button>
+            </td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderTable();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.__editRecord = (id) => {
+      const r = records.find((x) => x.id === id);
+      if (!r) return;
+      document.getElementById("editId").value = r.id;
+      schoolSelect.value = r.schoolName;
+      udiseCodeInput.value = r.udiseCode;
+      document.getElementById("studentName").value = r.studentName;
+      document.getElementById("className").value = r.className;
+      document.getElementById("gender").value = r.gender || "Boy";
+      document.getElementById("category").value = r.category;
+      document.getElementById("remarks").value = r.remarks || "";
+      document.getElementById("formTitle").textContent = "వివరాలు Edit చేయండి";
+      document.getElementById("submitBtn").textContent = "Update Entry";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.__deleteRecord = async (id) => {
+      if (!confirm("ఈ రికార్డును తొలగించాలా?")) return;
+      if (db && firestoreMod) {
+        await firestoreMod.deleteDoc(firestoreMod.doc(db, "vulnerable_children", id));
+      } else {
+        records = records.filter((x) => x.id !== id);
+        saveLocal();
+        renderAll();
+      }
+    };
+
+    function resetForm() {
+      entryForm.reset();
+      document.getElementById("editId").value = "";
+      udiseCodeInput.value = "";
+      document.getElementById("formTitle").textContent = "కొత్త విద్యార్థి వివరాలు నమోదు చేయండి";
+      document.getElementById("submitBtn").textContent = "Save Entry";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    entryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const payload = {
+        schoolName: schoolSelect.value,
+        udiseCode: udiseCodeInput.value,
+        studentName: document.getElementById("studentName").value.trim(),
+        className: document.getElementById("className").value.trim(),
+        gender: document.getElementById("gender").value,
+        category: document.getElementById("category").value,
+        remarks: document.getElementById("remarks").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      if (db && firestoreMod) {
+        if (editId) {
+          await firestoreMod.updateDoc(firestoreMod.doc(db, "vulnerable_children", editId), payload);
+        } else {
+          await firestoreMod.addDoc(firestoreMod.collection(db, "vulnerable_children"), payload);
+        }
+      } else {
+        if (editId) {
+          records = records.map((x) => (x.id === editId ? { id: editId, ...payload } : x));
+        } else {
+          records.unshift({ id: String(Date.now()), ...payload });
+        }
+        saveLocal();
+        renderAll();
+      }
+
+      statusMsg.textContent = editId ? "Updated successfully." : "Saved successfully.";
+      resetForm();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    filterSchool.addEventListener("change", renderTable);
+    document.getElementById("filterCategory").addEventListener("change", renderTable);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const headers = ["S.No", "School Name", "UDISE Code", "Student Name", "Class", "Gender", "Category", "Remarks"];
+      const rows = records.map((r, idx) => [
+        idx + 1,
+        r.schoolName,
+        r.udiseCode,
+        r.studentName,
+        r.className,
+        r.gender || "",
+        r.category,
+        r.remarks || ""
+      ]);
+      const csvContent =
+        "\uFEFF" +
+        [headers, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "husnabad_vulnerable_children.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    initSchoolDropdowns();
+    initStorage();
+  </script>
+</body>
+</html>
