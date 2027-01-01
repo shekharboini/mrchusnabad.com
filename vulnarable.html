@@ -288,14 +288,10 @@
       "అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)"
     ];
 
-    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/YOUR_DEPLOYED_ID/exec";
-
-    // Optional: Paste your Firebase config to enable multi-HM cloud sync
-    const FIREBASE_CONFIG = null;
+    const STORAGE_KEY = "husnabad_vulnerable_children_v1";
+    const SHEET_WEB_APP_URL = "YOUR_APPS_SCRIPT_URL_HERE";
 
     let records = [];
-    let db = null;
-    let firestoreMod = null;
 
     const schoolSelect = document.getElementById("schoolSelect");
     const filterSchool = document.getElementById("filterSchool");
@@ -308,14 +304,9 @@
 
     function initSchoolDropdowns() {
       SCHOOLS.forEach((s) => {
-        const opt1 = new Option(`${s.name} (${s.udise})`, s.name);
-        opt1.dataset.udise = s.udise;
-        schoolSelect.add(opt1);
-
-        const opt2 = new Option(s.name, s.name);
-        filterSchool.add(opt2);
+        schoolSelect.add(new Option(`${s.name} (${s.udise})`, s.name));
+        filterSchool.add(new Option(s.name, s.name));
       });
-
       schoolSelect.addEventListener("change", () => {
         const found = SCHOOLS.find((s) => s.name === schoolSelect.value);
         udiseCodeInput.value = found ? found.udise : "";
@@ -334,27 +325,46 @@
       }
     }
 
-    async function initStorage() {
-      if (FIREBASE_CONFIG && FIREBASE_CONFIG.projectId) {
-        try {
-          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-          firestoreMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-          const app = initializeApp(FIREBASE_CONFIG);
-          db = firestoreMod.getFirestore(app);
-          syncBadge.textContent = "Mode: Firebase Cloud Sync";
-          const colRef = firestoreMod.collection(db, "vulnerable_children");
-          firestoreMod.onSnapshot(colRef, (snap) => {
-            records = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            renderAll();
-          });
-          return;
-        } catch (err) {
-          console.error(err);
-          statusMsg.textContent = "Firebase init failed; using local storage.";
-        }
+    function hasSheetUrl() {
+      return Boolean(SHEET_WEB_APP_URL && SHEET_WEB_APP_URL.startsWith("https://script.google.com/"));
+    }
+
+    async function fetchSheetRecords() {
+      const res = await fetch(SHEET_WEB_APP_URL, { cache: "no-store" });
+      const data = await res.json();
+      if (data && Array.isArray(data.records)) {
+        records = data.records;
+        saveLocal();
+        renderAll();
       }
+    }
+
+    async function postSheetAction(payload) {
+      await fetch(SHEET_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      setTimeout(() => {
+        fetchSheetRecords().catch(() => {});
+      }, 900);
+    }
+
+    async function initStorage() {
       loadLocal();
       renderAll();
+      if (hasSheetUrl()) {
+        syncBadge.textContent = "Mode: Google Sheet Sync";
+        try {
+          await fetchSheetRecords();
+        } catch (err) {
+          console.error(err);
+          statusMsg.textContent = "Sheet sync failed; showing cached data.";
+        }
+      } else {
+        syncBadge.textContent = "Mode: Local Storage";
+      }
     }
 
     function renderSummary() {
@@ -362,15 +372,21 @@
       records.forEach((r) => {
         if (counts[r.category] !== undefined) counts[r.category]++;
       });
-
       const cards = [
         { label: "Total Records", value: records.length },
         ...CATEGORIES.map((c) => ({ label: c.split(" (")[0], value: counts[c] }))
       ];
-
       summaryGrid.innerHTML = cards
         .map((c) => `<div class="stat"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`)
         .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function renderTable() {
@@ -420,16 +436,8 @@
       renderTable();
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     window.__editRecord = (id) => {
-      const r = records.find((x) => x.id === id);
+      const r = records.find((x) => String(x.id) === String(id));
       if (!r) return;
       document.getElementById("editId").value = r.id;
       schoolSelect.value = r.schoolName;
@@ -447,12 +455,11 @@
 
     window.__deleteRecord = async (id) => {
       if (!confirm("ఈ రికార్డును తొలగించాలా?")) return;
-      if (db && firestoreMod) {
-        await firestoreMod.deleteDoc(firestoreMod.doc(db, "vulnerable_children", id));
-      } else {
-        records = records.filter((x) => x.id !== id);
-        saveLocal();
-        renderAll();
+      records = records.filter((x) => String(x.id) !== String(id));
+      saveLocal();
+      renderAll();
+      if (hasSheetUrl()) {
+        await postSheetAction({ action: "delete", id });
       }
     };
 
@@ -462,78 +469,4 @@
       udiseCodeInput.value = "";
       document.getElementById("formTitle").textContent = "కొత్త విద్యార్థి వివరాలు నమోదు చేయండి";
       document.getElementById("submitBtn").textContent = "Save Entry";
-      document.getElementById("cancelEditBtn").style.display = "none";
-    }
-
-    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
-
-    entryForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("editId").value;
-      const payload = {
-        schoolName: schoolSelect.value,
-        udiseCode: udiseCodeInput.value,
-        studentName: document.getElementById("studentName").value.trim(),
-        className: document.getElementById("className").value.trim(),
-        gender: document.getElementById("gender").value,
-        category: document.getElementById("category").value,
-        remarks: document.getElementById("remarks").value.trim(),
-        updatedAt: new Date().toISOString()
-      };
-
-      if (db && firestoreMod) {
-        if (editId) {
-          await firestoreMod.updateDoc(firestoreMod.doc(db, "vulnerable_children", editId), payload);
-        } else {
-          await firestoreMod.addDoc(firestoreMod.collection(db, "vulnerable_children"), payload);
-        }
-      } else {
-        if (editId) {
-          records = records.map((x) => (x.id === editId ? { id: editId, ...payload } : x));
-        } else {
-          records.unshift({ id: String(Date.now()), ...payload });
-        }
-        saveLocal();
-        renderAll();
-      }
-
-      statusMsg.textContent = editId ? "Updated successfully." : "Saved successfully.";
-      resetForm();
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderTable);
-    filterSchool.addEventListener("change", renderTable);
-    document.getElementById("filterCategory").addEventListener("change", renderTable);
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const headers = ["S.No", "School Name", "UDISE Code", "Student Name", "Class", "Gender", "Category", "Remarks"];
-      const rows = records.map((r, idx) => [
-        idx + 1,
-        r.schoolName,
-        r.udiseCode,
-        r.studentName,
-        r.className,
-        r.gender || "",
-        r.category,
-        r.remarks || ""
-      ]);
-      const csvContent =
-        "\uFEFF" +
-        [headers, ...rows]
-          .map((row) => row.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-          .join("\n");
-
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "husnabad_vulnerable_children.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    initSchoolDropdowns();
-    initStorage();
-  </script>
-</body>
-</html>
+      document.getElementById("cancelEditBtn").style
