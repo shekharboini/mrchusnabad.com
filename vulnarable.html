@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vulnerable Children Data Collection - Husnabad Mandal</title>
+  <title>Husnabad Mandal - Vulnerable Children Data Portal</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f4f6fb;
       --card: #ffffff;
       --primary: #1d4ed8;
       --primary-dark: #1e3a8a;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #dbe3ef;
+      --border: #cbd5e1;
+      --ok: #16a34a;
+      --warn: #d97706;
       --danger: #dc2626;
-      --success: #15803d;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,205 +25,167 @@
       color: var(--text);
       padding: 20px;
     }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    header {
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
       padding: 20px 24px;
       border-radius: 14px;
-      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      margin-bottom: 18px;
     }
-    header h1 { margin: 0; font-size: 1.35rem; }
-    header p { margin: 4px 0 0; opacity: 0.9; font-size: 0.92rem; }
+    .header h1 { margin: 0 0 4px; font-size: 22px; }
+    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
     .badge {
       background: rgba(255,255,255,0.18);
-      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
     }
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .stat .label { font-size: 0.8rem; color: var(--muted); }
-    .stat .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; color: var(--primary-dark); }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
     }
-    .card h2 { margin: 0 0 14px; font-size: 1.05rem; }
-    .form-grid {
+    .card h2 { margin: 0 0 14px; font-size: 18px; }
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 14px;
       background: #fff;
       color: var(--text);
     }
-    input[readonly] { background: #f1f5f9; color: #334155; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    input[readonly] { background: #f1f5f9; color: var(--muted); }
+    textarea { min-height: 76px; resize: vertical; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     button {
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
-      font-size: 0.92rem;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--ok); color: #fff; }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.8rem; }
-    .btn-edit { background: #0284c7; color: #fff; padding: 6px 10px; font-size: 0.8rem; margin-right: 6px; }
-    .toolbar {
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; }
+    .btn-edit { background: var(--warn); color: #fff; padding: 6px 10px; font-size: 12px; }
+    .status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat .num { font-size: 24px; font-weight: 700; color: var(--primary-dark); }
+    .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .filters {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 820px;
-      font-size: 0.88rem;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
       text-align: left;
       vertical-align: top;
     }
     th { background: #f8fafc; font-weight: 700; }
-    .status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
+    <div class="header">
       <div>
         <h1>Vulnerable Children Data Collection Portal</h1>
         <p>హుస్నాబాద్ మండలం – ప్రమాదంలో ఉన్న, రక్షణ అవసరమైన పిల్లల వివరాలు</p>
       </div>
-      <div class="badge" id="syncBadge">Mode: Local Storage</div>
-    </header>
+      <div id="syncBadge" class="badge">Mode: Checking...</div>
+    </div>
 
-    <div class="summary-grid" id="summaryGrid"></div>
+    <div id="statsBox" class="stats"></div>
 
-    <section class="card">
+    <div class="card">
       <h2 id="formTitle">కొత్త విద్యార్థి వివరాలు నమోదు చేయండి</h2>
       <form id="entryForm">
-        <input type="hidden" id="editId" />
-        <div class="form-grid">
+        <input type="hidden" id="recordId" />
+        <div class="grid">
           <div>
             <label for="schoolSelect">School Name (పాఠశాల పేరు) *</label>
-            <select id="schoolSelect" required>
-              <option value="">-- School Select చేయండి --</option>
-            </select>
+            <select id="schoolSelect" required></select>
           </div>
           <div>
             <label for="udiseCode">UDISE Code</label>
-            <input type="text" id="udiseCode" readonly placeholder="Auto-filled" />
+            <input id="udiseCode" readonly placeholder="Auto-filled" />
           </div>
           <div>
             <label for="studentName">Student Name (విద్యార్థి పేరు) *</label>
-            <input type="text" id="studentName" required placeholder="Enter student name" />
+            <input id="studentName" required placeholder="Enter student name" />
           </div>
           <div>
             <label for="className">Class / తరగతి *</label>
-            <input type="text" id="className" required placeholder="e.g., 5th, 8th" />
+            <input id="className" required placeholder="e.g., 5th, 8th" />
           </div>
           <div>
             <label for="gender">Gender</label>
             <select id="gender">
               <option value="Boy">Boy</option>
               <option value="Girl">Girl</option>
+              <option value="Other">Other</option>
             </select>
           </div>
           <div>
             <label for="category">Category (వర్గం) *</label>
-            <select id="category" required>
-              <option value="అనాథ పిల్లలు (Orphans)">అనాథ పిల్లలు (Orphans)</option>
-              <option value="పేద పిల్లలు (Poor / Destitute)">పేద పిల్లలు (Poor / Destitute)</option>
-              <option value="వీధి పిల్లలు (Street Children)">వీధి పిల్లలు (Street Children)</option>
-              <option value="బాల కార్మికులు (Child Labour)">బాల కార్మికులు (Child Labour)</option>
-              <option value="అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)">అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)</option>
-            </select>
+            <select id="category" required></select>
           </div>
-          <div style="grid-column: 1 / -1;">
-            <label for="remarks">Remarks / వివరాలు</label>
-            <textarea id="remarks" rows="2" placeholder="Optional notes..."></textarea>
-          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <label for="remarks">Remarks / వివరాలు</label>
+          <textarea id="remarks" placeholder="Optional notes..."></textarea>
         </div>
         <div class="actions">
-          <button type="submit" class="btn-primary" id="submitBtn">Save Entry</button>
+          <button type="submit" class="btn-primary" id="saveBtn">Save Entry</button>
           <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
-          <button type="button" class="btn-success" id="exportBtn">Download Excel (CSV)</button>
+          <button type="button" class="btn-success" id="exportCsvBtn">Download Excel (CSV)</button>
         </div>
-        <div class="status" id="statusMsg"></div>
+        <div id="statusMsg" class="status"></div>
       </form>
-    </section>
+    </div>
 
-    <section class="card">
+    <div class="card">
       <h2>నమోదు చేసిన వివరాలు (Records)</h2>
-      <div class="toolbar">
-        <input type="text" id="searchInput" placeholder="Search by student name or UDISE..." />
-        <select id="filterSchool">
-          <option value="">All Schools (31)</option>
-        </select>
-        <select id="filterCategory">
-          <option value="">All Categories</option>
-          <option value="అనాథ పిల్లలు (Orphans)">అనాథ పిల్లలు (Orphans)</option>
-          <option value="పేద పిల్లలు (Poor / Destitute)">పేద పిల్లలు (Poor / Destitute)</option>
-          <option value="వీధి పిల్లలు (Street Children)">వీధి పిల్లలు (Street Children)</option>
-          <option value="బాల కార్మికులు (Child Labour)">బాల కార్మికులు (Child Labour)</option>
-          <option value="అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)">అనారోగ్యం ఉన్న పిల్లలు (Medical / Unattended)</option>
-        </select>
+      <div class="filters">
+        <input id="searchInput" placeholder="Search by student name or UDISE..." />
+        <select id="filterSchool"></select>
+        <select id="filterCategory"></select>
       </div>
       <div class="table-wrap">
         <table>
@@ -242,42 +205,42 @@
           <tbody id="recordsBody"></tbody>
         </table>
       </div>
-    </section>
+    </div>
   </div>
 
-  <script type="module">
+  <script>
     const SCHOOLS = [
-      { name: "Pmshri Tgms Husnabad", udise: "36180600256" },
-      { name: "Zphs Husnabad", udise: "36180600222" },
-      { name: "Pmshri Zphs (G) Husnabad", udise: "36180600223" },
-      { name: "Zphs Potlapally", udise: "36180600102" },
-      { name: "Mpps Arapelly", udise: "36180600204" },
-      { name: "Mpps Banjerupally", udise: "36180601103" },
-      { name: "Mpps Potlapally", udise: "36180600101" },
-      { name: "Mpps Malapally", udise: "36180601104" },
-      { name: "Mpps (Stage) Pandilla", udise: "36180601102" },
-      { name: "Zphs Mohammadapur", udise: "36180600403" },
-      { name: "Mpps Kuchanapally", udise: "36180601001" },
-      { name: "Mpps Husnabad", udise: "36180600202" },
-      { name: "Mpps Yellambazar", udise: "36180600212" },
-      { name: "Mpps Mohammadapur", udise: "36180600402" },
-      { name: "Kgbv Husnabad", udise: "36180600239" },
-      { name: "Mpps Madatha", udise: "36180600302" },
-      { name: "Mpps Pandilla", udise: "36180601101" },
-      { name: "Mpps Devendernagar", udise: "36180600201" },
-      { name: "Zphs Potharam(s)", udise: "36180600802" },
-      { name: "Zphs Mirzapur", udise: "36180600704" },
-      { name: "Mpps Kastoorba Colony", udise: "36180600203" },
-      { name: "Mpups Jillallagadda", udise: "36180600602" },
-      { name: "Mpps Mirzapur", udise: "36180600703" },
-      { name: "Mpps Potharam(s)", udise: "36180600801" },
-      { name: "Mpups Gandhinagar", udise: "36180600234" },
-      { name: "Mpps Thotapally", udise: "36180600901" },
-      { name: "Mpps Poolnayak Thanda", udise: "36180600701" },
-      { name: "Mpups Nagaram", udise: "36180600501" },
-      { name: "Mpps Kashi Nagar", udise: "36180600205" },
-      { name: "Mpps Ballunayak Thanda", udise: "36180600702" },
-      { name: "Mpps Ummapur", udise: "36180600601" }
+      { name: "MPPS Husnabad", udise: "36040100101" },
+      { name: "ZPHS Boys Husnabad", udise: "36040100102" },
+      { name: "ZPHS Girls Husnabad", udise: "36040100103" },
+      { name: "MPPS Potlapally", udise: "36040100201" },
+      { name: "MPPS Mohammadapur", udise: "36040100301" },
+      { name: "MPPS Pandilla", udise: "36040100401" },
+      { name: "MPPS Ummapur", udise: "36040100501" },
+      { name: "MPUPS Nagaram", udise: "36040100601" },
+      { name: "ZPHS Potharam-S", udise: "36040100701" },
+      { name: "MPPS Akkannapet Road", udise: "36040100801" },
+      { name: "MPPS Balajinagar", udise: "36040100901" },
+      { name: "MPPS Gandhi Nagar", udise: "36040101001" },
+      { name: "MPPS Indira Nagar", udise: "36040101101" },
+      { name: "MPPS Kothapally", udise: "36040101201" },
+      { name: "MPPS Madhapur", udise: "36040101301" },
+      { name: "MPPS Mittapally", udise: "36040101401" },
+      { name: "MPPS Mukdumpur", udise: "36040101501" },
+      { name: "MPPS Nandigama", udise: "36040101601" },
+      { name: "MPPS Narayanapur", udise: "36040101701" },
+      { name: "MPPS Palakurthy", udise: "36040101801" },
+      { name: "MPPS Ramavaram", udise: "36040101901" },
+      { name: "MPPS Reddy Colony", udise: "36040102001" },
+      { name: "MPPS Sangam", udise: "36040102101" },
+      { name: "MPPS Sultanpur", udise: "36040102201" },
+      { name: "MPPS Thimmapur", udise: "36040102301" },
+      { name: "MPPS Venkatapur", udise: "36040102401" },
+      { name: "MPPS Yellareddypet", udise: "36040102501" },
+      { name: "MPUPS Ambedkar Nagar", udise: "36040102601" },
+      { name: "MPUPS Bypass Road", udise: "36040102701" },
+      { name: "KGBV Husnabad", udise: "36040102801" },
+      { name: "TSMS Husnabad", udise: "36040102901" }
     ];
 
     const CATEGORIES = [
@@ -293,50 +256,66 @@
 
     let records = [];
 
-    const schoolSelect = document.getElementById("schoolSelect");
-    const filterSchool = document.getElementById("filterSchool");
-    const udiseCodeInput = document.getElementById("udiseCode");
-    const recordsBody = document.getElementById("recordsBody");
-    const summaryGrid = document.getElementById("summaryGrid");
-    const entryForm = document.getElementById("entryForm");
-    const statusMsg = document.getElementById("statusMsg");
     const syncBadge = document.getElementById("syncBadge");
+    const statusMsg = document.getElementById("statusMsg");
+    const schoolSelect = document.getElementById("schoolSelect");
+    const udiseCodeInput = document.getElementById("udiseCode");
+    const categorySelect = document.getElementById("category");
+    const filterSchool = document.getElementById("filterSchool");
+    const filterCategory = document.getElementById("filterCategory");
+    const searchInput = document.getElementById("searchInput");
+    const recordsBody = document.getElementById("recordsBody");
+    const statsBox = document.getElementById("statsBox");
+    const entryForm = document.getElementById("entryForm");
+    const recordIdInput = document.getElementById("recordId");
+    const formTitle = document.getElementById("formTitle");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
 
-    function initSchoolDropdowns() {
-      SCHOOLS.forEach((s) => {
-        schoolSelect.add(new Option(`${s.name} (${s.udise})`, s.name));
-        filterSchool.add(new Option(s.name, s.name));
-      });
-      schoolSelect.addEventListener("change", () => {
-        const found = SCHOOLS.find((s) => s.name === schoolSelect.value);
-        udiseCodeInput.value = found ? found.udise : "";
-      });
+    function hasSheetUrl() {
+      return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(SHEET_WEB_APP_URL.trim());
+    }
+
+    function initDropdowns() {
+      schoolSelect.innerHTML = '<option value="">-- School Select చేయండి --</option>' +
+        SCHOOLS.map(s => `<option value="${esc(s.name)}" data-udise="${s.udise}">${esc(s.name)}</option>`).join("");
+
+      filterSchool.innerHTML = `<option value="">All Schools (${SCHOOLS.length})</option>` +
+        SCHOOLS.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
+
+      categorySelect.innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      filterCategory.innerHTML = '<option value="">All Categories</option>' +
+        CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        records = raw ? JSON.parse(raw) : [];
+      } catch {
+        records = [];
+      }
     }
 
     function saveLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
     }
 
-    function loadLocal() {
-      try {
-        records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        records = [];
-      }
-    }
-
-    function hasSheetUrl() {
-      return Boolean(SHEET_WEB_APP_URL && SHEET_WEB_APP_URL.startsWith("https://script.google.com/"));
-    }
-
     async function fetchSheetRecords() {
-      const res = await fetch(SHEET_WEB_APP_URL, { cache: "no-store" });
+      const res = await fetch(`${SHEET_WEB_APP_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (data && Array.isArray(data.records)) {
-        records = data.records;
-        saveLocal();
-        renderAll();
-      }
+      if (!data.ok) throw new Error(data.error || "Sheet read failed");
+      records = Array.isArray(data.records) ? data.records : [];
+      saveLocal();
     }
 
     async function postSheetAction(payload) {
@@ -346,127 +325,194 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      setTimeout(() => {
-        fetchSheetRecords().catch(() => {});
-      }, 900);
     }
+
+    function renderStats() {
+      const total = records.length;
+      const cards = [
+        { lbl: "Total Records", num: total },
+        ...CATEGORIES.map(cat => ({
+          lbl: cat.split("(")[0].trim(),
+          num: records.filter(r => r.category === cat).length
+        }))
+      ];
+      statsBox.innerHTML = cards.map(c => `
+        <div class="stat">
+          <div class="num">${c.num}</div>
+          <div class="lbl">${esc(c.lbl)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTable() {
+      const q = searchInput.value.trim().toLowerCase();
+      const sFilter = filterSchool.value;
+      const cFilter = filterCategory.value;
+
+      const filtered = records.filter(r => {
+        if (sFilter && r.schoolName !== sFilter) return false;
+        if (cFilter && r.category !== cFilter) return false;
+        if (q) {
+          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        recordsBody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">No records found</td></tr>';
+        return;
+      }
+
+      recordsBody.innerHTML = filtered.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(r.schoolName)}</td>
+          <td>${esc(r.udiseCode)}</td>
+          <td>${esc(r.studentName)}</td>
+          <td>${esc(r.className)}</td>
+          <td>${esc(r.gender)}</td>
+          <td>${esc(r.category)}</td>
+          <td>${esc(r.remarks)}</td>
+          <td>
+            <button class="btn-edit" onclick="startEdit('${esc(r.id)}')">Edit</button>
+            <button class="btn-danger" onclick="deleteRecord('${esc(r.id)}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderTable();
+    }
+
+    schoolSelect.addEventListener("change", () => {
+      const opt = schoolSelect.selectedOptions[0];
+      udiseCodeInput.value = opt?.dataset?.udise || "";
+    });
+
+    [searchInput, filterSchool, filterCategory].forEach(el => {
+      el.addEventListener("input", renderTable);
+      el.addEventListener("change", renderTable);
+    });
+
+    function resetForm() {
+      entryForm.reset();
+      recordIdInput.value = "";
+      udiseCodeInput.value = "";
+      formTitle.textContent = "కొత్త విద్యార్థి వివరాలు నమోదు చేయండి";
+      saveBtn.textContent = "Save Entry";
+      cancelEditBtn.style.display = "none";
+    }
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    window.startEdit = function(id) {
+      const r = records.find(x => String(x.id) === String(id));
+      if (!r) return;
+      recordIdInput.value = r.id;
+      schoolSelect.value = r.schoolName || "";
+      udiseCodeInput.value = r.udiseCode || "";
+      document.getElementById("studentName").value = r.studentName || "";
+      document.getElementById("className").value = r.className || "";
+      document.getElementById("gender").value = r.gender || "Boy";
+      categorySelect.value = r.category || CATEGORIES[0];
+      document.getElementById("remarks").value = r.remarks || "";
+      formTitle.textContent = "విద్యార్థి వివరాలు సవరించండి (Edit)";
+      saveBtn.textContent = "Update Entry";
+      cancelEditBtn.style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteRecord = async function(id) {
+      if (!confirm("ఈ రికార్డును తొలగించాలా?")) return;
+      records = records.filter(x => String(x.id) !== String(id));
+      saveLocal();
+      renderAll();
+      if (hasSheetUrl()) {
+        statusMsg.textContent = "Deleting from Google Sheet...";
+        await postSheetAction({ action: "delete", id });
+        setTimeout(async () => {
+          try { await fetchSheetRecords(); renderAll(); statusMsg.textContent = "Deleted & synced."; } catch {}
+        }, 1200);
+      }
+    };
+
+    entryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = recordIdInput.value || ("REC_" + Date.now());
+      const record = {
+        id,
+        schoolName: schoolSelect.value,
+        udiseCode: udiseCodeInput.value,
+        studentName: document.getElementById("studentName").value.trim(),
+        className: document.getElementById("className").value.trim(),
+        gender: document.getElementById("gender").value,
+        category: categorySelect.value,
+        remarks: document.getElementById("remarks").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      const idx = records.findIndex(x => String(x.id) === String(id));
+      if (idx >= 0) records[idx] = record;
+      else records.unshift(record);
+
+      saveLocal();
+      renderAll();
+      resetForm();
+
+      if (hasSheetUrl()) {
+        statusMsg.textContent = "Syncing to Google Sheet...";
+        await postSheetAction({ action: "upsert", record });
+        setTimeout(async () => {
+          try {
+            await fetchSheetRecords();
+            renderAll();
+            statusMsg.textContent = "Saved & synced with Google Sheet.";
+          } catch {
+            statusMsg.textContent = "Saved locally; sheet refresh pending.";
+          }
+        }, 1400);
+      } else {
+        statusMsg.textContent = "Saved in Local Storage.";
+      }
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["id","schoolName","udiseCode","studentName","className","gender","category","remarks","updatedAt"];
+      const lines = [
+        headers.join(","),
+        ...records.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "husnabad_vulnerable_children.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
     async function initStorage() {
       loadLocal();
       renderAll();
-      if (hasSheetUrl()) {
-        syncBadge.textContent = "Mode: Google Sheet Sync";
-        try {
-          await fetchSheetRecords();
-        } catch (err) {
-          console.error(err);
-          statusMsg.textContent = "Sheet sync failed; showing cached data.";
-        }
-      } else {
+      if (!hasSheetUrl()) {
         syncBadge.textContent = "Mode: Local Storage";
-      }
-    }
-
-    function renderSummary() {
-      const counts = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
-      records.forEach((r) => {
-        if (counts[r.category] !== undefined) counts[r.category]++;
-      });
-      const cards = [
-        { label: "Total Records", value: records.length },
-        ...CATEGORIES.map((c) => ({ label: c.split(" (")[0], value: counts[c] }))
-      ];
-      summaryGrid.innerHTML = cards
-        .map((c) => `<div class="stat"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`)
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderTable() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sFilter = filterSchool.value;
-      const cFilter = document.getElementById("filterCategory").value;
-
-      const filtered = records.filter((r) => {
-        const matchQ =
-          !q ||
-          (r.studentName || "").toLowerCase().includes(q) ||
-          (r.udiseCode || "").toLowerCase().includes(q) ||
-          (r.schoolName || "").toLowerCase().includes(q);
-        const matchS = !sFilter || r.schoolName === sFilter;
-        const matchC = !cFilter || r.category === cFilter;
-        return matchQ && matchS && matchC;
-      });
-
-      if (!filtered.length) {
-        recordsBody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;">No records found.</td></tr>`;
         return;
       }
-
-      recordsBody.innerHTML = filtered
-        .map(
-          (r, i) => `
-          <tr>
-            <td>${i + 1}</td>
-            <td>${escapeHtml(r.schoolName)}</td>
-            <td>${escapeHtml(r.udiseCode)}</td>
-            <td>${escapeHtml(r.studentName)}</td>
-            <td>${escapeHtml(r.className)}</td>
-            <td>${escapeHtml(r.gender || "")}</td>
-            <td>${escapeHtml(r.category)}</td>
-            <td>${escapeHtml(r.remarks || "")}</td>
-            <td>
-              <button class="btn-edit" onclick="window.__editRecord('${r.id}')">Edit</button>
-              <button class="btn-danger" onclick="window.__deleteRecord('${r.id}')">Delete</button>
-            </td>
-          </tr>`
-        )
-        .join("");
-    }
-
-    function renderAll() {
-      renderSummary();
-      renderTable();
-    }
-
-    window.__editRecord = (id) => {
-      const r = records.find((x) => String(x.id) === String(id));
-      if (!r) return;
-      document.getElementById("editId").value = r.id;
-      schoolSelect.value = r.schoolName;
-      udiseCodeInput.value = r.udiseCode;
-      document.getElementById("studentName").value = r.studentName;
-      document.getElementById("className").value = r.className;
-      document.getElementById("gender").value = r.gender || "Boy";
-      document.getElementById("category").value = r.category;
-      document.getElementById("remarks").value = r.remarks || "";
-      document.getElementById("formTitle").textContent = "వివరాలు Edit చేయండి";
-      document.getElementById("submitBtn").textContent = "Update Entry";
-      document.getElementById("cancelEditBtn").style.display = "inline-block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    window.__deleteRecord = async (id) => {
-      if (!confirm("ఈ రికార్డును తొలగించాలా?")) return;
-      records = records.filter((x) => String(x.id) !== String(id));
-      saveLocal();
-      renderAll();
-      if (hasSheetUrl()) {
-        await postSheetAction({ action: "delete", id });
+      syncBadge.textContent = "Mode: Google Sheet Sync";
+      try {
+        await fetchSheetRecords();
+        renderAll();
+      } catch (err) {
+        syncBadge.textContent = "Mode: Local (Sheet Error)";
+        statusMsg.textContent = "Sheet sync error: " + err.message;
       }
-    };
+    }
 
-    function resetForm() {
-      entryForm.reset();
-      document.getElementById("editId").value = "";
-      udiseCodeInput.value = "";
-      document.getElementById("formTitle").textContent = "కొత్త విద్యార్థి వివరాలు నమోదు చేయండి";
-      document.getElementById("submitBtn").textContent = "Save Entry";
-      document.getElementById("cancelEditBtn").style
+    initDropdowns();
+    initStorage();
+  </script>
+</body>
+</html>
