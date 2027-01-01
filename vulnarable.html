@@ -152,7 +152,7 @@
           </div>
           <div>
             <label for="className">Class / తరగతి *</label>
-            <input id="className" required placeholder="e.g., 5th, 8th" />
+            <select id="className" required></select>
           </div>
           <div>
             <label for="gender">Gender</label>
@@ -210,37 +210,42 @@
 
   <script>
     const SCHOOLS = [
-      { name: "MPPS Husnabad", udise: "36040100101" },
-      { name: "ZPHS Boys Husnabad", udise: "36040100102" },
-      { name: "ZPHS Girls Husnabad", udise: "36040100103" },
-      { name: "MPPS Potlapally", udise: "36040100201" },
-      { name: "MPPS Mohammadapur", udise: "36040100301" },
-      { name: "MPPS Pandilla", udise: "36040100401" },
-      { name: "MPPS Ummapur", udise: "36040100501" },
-      { name: "MPUPS Nagaram", udise: "36040100601" },
-      { name: "ZPHS Potharam-S", udise: "36040100701" },
-      { name: "MPPS Akkannapet Road", udise: "36040100801" },
-      { name: "MPPS Balajinagar", udise: "36040100901" },
-      { name: "MPPS Gandhi Nagar", udise: "36040101001" },
-      { name: "MPPS Indira Nagar", udise: "36040101101" },
-      { name: "MPPS Kothapally", udise: "36040101201" },
-      { name: "MPPS Madhapur", udise: "36040101301" },
-      { name: "MPPS Mittapally", udise: "36040101401" },
-      { name: "MPPS Mukdumpur", udise: "36040101501" },
-      { name: "MPPS Nandigama", udise: "36040101601" },
-      { name: "MPPS Narayanapur", udise: "36040101701" },
-      { name: "MPPS Palakurthy", udise: "36040101801" },
-      { name: "MPPS Ramavaram", udise: "36040101901" },
-      { name: "MPPS Reddy Colony", udise: "36040102001" },
-      { name: "MPPS Sangam", udise: "36040102101" },
-      { name: "MPPS Sultanpur", udise: "36040102201" },
-      { name: "MPPS Thimmapur", udise: "36040102301" },
-      { name: "MPPS Venkatapur", udise: "36040102401" },
-      { name: "MPPS Yellareddypet", udise: "36040102501" },
-      { name: "MPUPS Ambedkar Nagar", udise: "36040102601" },
-      { name: "MPUPS Bypass Road", udise: "36040102701" },
-      { name: "KGBV Husnabad", udise: "36040102801" },
-      { name: "TSMS Husnabad", udise: "36040102901" }
+      { name: "Kgbv Husnabad", udise: "36180600239" },
+      { name: "Mpps (Stage) Pandilla", udise: "36180601102" },
+      { name: "Mpps Arapelly", udise: "36180600204" },
+      { name: "Mpps Ballunayak Thanda", udise: "36180600702" },
+      { name: "Mpps Banjerupally", udise: "36180601103" },
+      { name: "Mpps Devendernagar", udise: "36180600201" },
+      { name: "Mpps Husnabad", udise: "36180600202" },
+      { name: "Mpps Kashi Nagar", udise: "36180600205" },
+      { name: "Mpps Kastoorba Colony", udise: "36180600203" },
+      { name: "Mpps Kuchanapally", udise: "36180601001" },
+      { name: "Mpps Madatha", udise: "36180600302" },
+      { name: "Mpps Malapally", udise: "36180601104" },
+      { name: "Mpps Mirzapur", udise: "36180600703" },
+      { name: "Mpps Mohammadapur", udise: "36180600402" },
+      { name: "Mpps Pandilla", udise: "36180601101" },
+      { name: "Mpps Poolnayak Thanda", udise: "36180600701" },
+      { name: "Mpps Potharam(s)", udise: "36180600801" },
+      { name: "Mpps Potlapally", udise: "36180600101" },
+      { name: "Mpps Thotapally", udise: "36180600901" },
+      { name: "Mpps Ummapur", udise: "36180600601" },
+      { name: "Mpps Yellambazar", udise: "36180600212" },
+      { name: "Mpups Gandhinagar", udise: "36180600234" },
+      { name: "Mpups Jillallagadda", udise: "36180600602" },
+      { name: "Mpups Nagaram", udise: "36180600501" },
+      { name: "Pmshri Tgms Husnabad", udise: "36180600256" },
+      { name: "Pmshri Zphs (G) Husnabad", udise: "36180600223" },
+      { name: "Zphs Husnabad", udise: "36180600222" },
+      { name: "Zphs Mirzapur", udise: "36180600704" },
+      { name: "Zphs Mohammadapur", udise: "36180600403" },
+      { name: "Zphs Potharam(s)", udise: "36180600802" },
+      { name: "Zphs Potlapally", udise: "36180600102" }
+    ];
+
+    const CLASSES = [
+      "Nursery", "LKG", "UKG",
+      "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"
     ];
 
     const CATEGORIES = [
@@ -260,6 +265,7 @@
     const statusMsg = document.getElementById("statusMsg");
     const schoolSelect = document.getElementById("schoolSelect");
     const udiseCodeInput = document.getElementById("udiseCode");
+    const classSelect = document.getElementById("className");
     const categorySelect = document.getElementById("category");
     const filterSchool = document.getElementById("filterSchool");
     const filterCategory = document.getElementById("filterCategory");
@@ -276,24 +282,27 @@
       return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(SHEET_WEB_APP_URL.trim());
     }
 
-    function initDropdowns() {
-      schoolSelect.innerHTML = '<option value="">-- School Select చేయండి --</option>' +
-        SCHOOLS.map(s => `<option value="${esc(s.name)}" data-udise="${s.udise}">${esc(s.name)}</option>`).join("");
-
-      filterSchool.innerHTML = `<option value="">All Schools (${SCHOOLS.length})</option>` +
-        SCHOOLS.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
-
-      categorySelect.innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-      filterCategory.innerHTML = '<option value="">All Categories</option>' +
-        CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-    }
-
     function esc(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function initDropdowns() {
+      schoolSelect.innerHTML = '<option value="">-- School Select చేయండి --</option>' +
+        SCHOOLS.map(s => `<option value="${esc(s.name)}" data-udise="${esc(s.udise)}">${esc(s.name)}</option>`).join("");
+
+      filterSchool.innerHTML = `<option value="">All Schools (${SCHOOLS.length})</option>` +
+        SCHOOLS.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
+
+      classSelect.innerHTML = '<option value="">-- Class Select చేయండి --</option>' +
+        CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      categorySelect.innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      filterCategory.innerHTML = '<option value="">All Categories</option>' +
+        CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
     }
 
     function loadLocal() {
@@ -415,7 +424,7 @@
       schoolSelect.value = r.schoolName || "";
       udiseCodeInput.value = r.udiseCode || "";
       document.getElementById("studentName").value = r.studentName || "";
-      document.getElementById("className").value = r.className || "";
+      classSelect.value = r.className || "";
       document.getElementById("gender").value = r.gender || "Boy";
       categorySelect.value = r.category || CATEGORIES[0];
       document.getElementById("remarks").value = r.remarks || "";
@@ -447,7 +456,7 @@
         schoolName: schoolSelect.value,
         udiseCode: udiseCodeInput.value,
         studentName: document.getElementById("studentName").value.trim(),
-        className: document.getElementById("className").value.trim(),
+        className: classSelect.value,
         gender: document.getElementById("gender").value,
         category: categorySelect.value,
         remarks: document.getElementById("remarks").value.trim(),
