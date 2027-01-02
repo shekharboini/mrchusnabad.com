@@ -26,7 +26,7 @@
       color: var(--text);
       padding: 20px;
     }
-    .container { max-width: 1180px; margin: 0 auto; }
+    .container { max-width: 1240px; margin: 0 auto; }
     .header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
@@ -66,6 +66,7 @@
       gap: 14px;
       align-items: end;
     }
+    .hidden-field { display: none; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #1e293b; }
     input, select, textarea {
       width: 100%;
@@ -133,6 +134,7 @@
       border-bottom: 1px solid #e2e8f0;
       text-align: left;
       vertical-align: top;
+      white-space: nowrap;
     }
     th { background: #f0fdfa; font-weight: 700; color: var(--primary-dark); }
     .admin-only { display: none; }
@@ -256,6 +258,18 @@
             <label for="category">Category (వర్గం) *</label>
             <select id="category" required></select>
           </div>
+          <div id="fatherField" class="hidden-field">
+            <label for="fatherName">Father Name *</label>
+            <input id="fatherName" placeholder="Enter father name" />
+          </div>
+          <div id="motherField" class="hidden-field">
+            <label for="motherName">Mother Name *</label>
+            <input id="motherName" placeholder="Enter mother name" />
+          </div>
+          <div id="guardianField" class="hidden-field">
+            <label for="guardianName">Guardian Name *</label>
+            <input id="guardianName" placeholder="Enter guardian name" />
+          </div>
           <div>
             <label for="mobileNumber">Parent / Guardian Mobile Number *</label>
             <input
@@ -301,6 +315,9 @@
               <th>Gender</th>
               <th>Caste</th>
               <th>Category (వర్గం)</th>
+              <th>Father Name</th>
+              <th>Mother Name</th>
+              <th>Guardian Name</th>
               <th>Mobile Number</th>
               <th>Remarks</th>
               <th>Actions</th>
@@ -390,6 +407,12 @@
     const classSelect = document.getElementById("className");
     const casteSelect = document.getElementById("caste");
     const categorySelect = document.getElementById("category");
+    const fatherField = document.getElementById("fatherField");
+    const motherField = document.getElementById("motherField");
+    const guardianField = document.getElementById("guardianField");
+    const fatherNameInput = document.getElementById("fatherName");
+    const motherNameInput = document.getElementById("motherName");
+    const guardianNameInput = document.getElementById("guardianName");
     const mobileNumberInput = document.getElementById("mobileNumber");
     const filterSchool = document.getElementById("filterSchool");
     const filterCaste = document.getElementById("filterCaste");
@@ -402,6 +425,28 @@
     const formTitle = document.getElementById("formTitle");
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    function updateRelationFields() {
+      const cat = categorySelect.value;
+      const isOrphan = cat.includes("Orphans") && !cat.includes("Semi Orphans");
+      const isSemiOrphan = cat.includes("Semi Orphans");
+
+      const showFather = !isOrphan;
+      const showMother = !isOrphan;
+      const showGuardian = isOrphan || isSemiOrphan;
+
+      fatherField.classList.toggle("hidden-field", !showFather);
+      motherField.classList.toggle("hidden-field", !showMother);
+      guardianField.classList.toggle("hidden-field", !showGuardian);
+
+      fatherNameInput.required = !isOrphan && !isSemiOrphan;
+      motherNameInput.required = !isOrphan && !isSemiOrphan;
+      guardianNameInput.required = isOrphan;
+
+      if (!showFather) fatherNameInput.value = "";
+      if (!showMother) motherNameInput.value = "";
+      if (!showGuardian) guardianNameInput.value = "";
+    }
 
     function askCaution(message, title = "Caution") {
       confirmTitle.textContent = title;
@@ -495,6 +540,8 @@
       categorySelect.innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
       filterCategory.innerHTML = '<option value="">All Categories</option>' +
         CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      updateRelationFields();
     }
 
     function loadLocal() {
@@ -556,14 +603,14 @@
         if (csFilter && r.caste !== csFilter) return false;
         if (cFilter && r.category !== cFilter) return false;
         if (q) {
-          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""} ${r.caste || ""} ${r.mobileNumber || ""}`.toLowerCase();
+          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""} ${r.caste || ""} ${r.mobileNumber || ""} ${r.fatherName || ""} ${r.motherName || ""} ${r.guardianName || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       if (!filtered.length) {
-        recordsBody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;">No records found</td></tr>';
+        recordsBody.innerHTML = '<tr><td colspan="14" style="text-align:center;color:#64748b;">No records found</td></tr>';
         return;
       }
 
@@ -577,6 +624,9 @@
           <td>${esc(r.gender)}</td>
           <td>${esc(r.caste)}</td>
           <td>${esc(r.category)}</td>
+          <td>${esc(r.fatherName)}</td>
+          <td>${esc(r.motherName)}</td>
+          <td>${esc(r.guardianName)}</td>
           <td>${esc(r.mobileNumber)}</td>
           <td>${esc(r.remarks)}</td>
           <td>
@@ -597,6 +647,8 @@
       udiseCodeInput.value = opt?.dataset?.udise || "";
     });
 
+    categorySelect.addEventListener("change", updateRelationFields);
+
     mobileNumberInput.addEventListener("input", () => {
       mobileNumberInput.value = mobileNumberInput.value.replace(/\D/g, "").slice(0, 10);
     });
@@ -614,6 +666,7 @@
       formTitle.style.display = "none";
       saveBtn.textContent = "Save Entry";
       cancelEditBtn.style.display = "none";
+      updateRelationFields();
     }
 
     cancelEditBtn.addEventListener("click", resetForm);
@@ -630,6 +683,10 @@
       document.getElementById("gender").value = r.gender || "Boy";
       casteSelect.value = r.caste || "";
       categorySelect.value = r.category || CATEGORIES[0];
+      updateRelationFields();
+      fatherNameInput.value = r.fatherName || "";
+      motherNameInput.value = r.motherName || "";
+      guardianNameInput.value = r.guardianName || "";
       mobileNumberInput.value = r.mobileNumber || "";
       document.getElementById("remarks").value = r.remarks || "";
       formTitle.textContent = "Edit Entry";
@@ -660,6 +717,17 @@
 
     entryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const cat = categorySelect.value;
+      const isSemiOrphan = cat.includes("Semi Orphans");
+      const fName = fatherNameInput.value.trim();
+      const mName = motherNameInput.value.trim();
+      const gName = guardianNameInput.value.trim();
+
+      if (isSemiOrphan && !fName && !mName && !gName) {
+        showPopup("Enter at least Father, Mother, or Guardian name.", true);
+        return;
+      }
+
       const isUpdate = Boolean(recordIdInput.value);
       const ok = await askCaution(
         isUpdate ? "Update this student entry?" : "Confirm and save this student entry?",
@@ -676,7 +744,10 @@
         className: classSelect.value,
         gender: document.getElementById("gender").value,
         caste: casteSelect.value,
-        category: categorySelect.value,
+        category: cat,
+        fatherName: fName,
+        motherName: mName,
+        guardianName: gName,
         mobileNumber: mobileNumberInput.value.trim(),
         remarks: document.getElementById("remarks").value.trim(),
         updatedAt: new Date().toISOString()
@@ -704,7 +775,7 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       if (!isAdmin()) return;
-      const headers = ["id","schoolName","udiseCode","studentName","className","gender","caste","category","mobileNumber","remarks","updatedAt"];
+      const headers = ["id","schoolName","udiseCode","studentName","className","gender","caste","category","fatherName","motherName","guardianName","mobileNumber","remarks","updatedAt"];
       const lines = [
         headers.join(","),
         ...records.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
