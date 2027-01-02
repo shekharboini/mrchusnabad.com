@@ -38,8 +38,7 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .header h1 { margin: 0 0 4px; font-size: 22px; }
-    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
+    .header h1 { margin: 0; font-size: 22px; }
     .header-right { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .badge {
       background: rgba(255,255,255,0.18);
@@ -94,7 +93,7 @@
     .status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -108,7 +107,7 @@
     .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -132,7 +131,6 @@
     <div class="header">
       <div>
         <h1>Vulnerable Children Data Collection Portal</h1>
-        <p>హుస్నాబాద్ మండలం – ప్రమాదంలో ఉన్న, రక్షణ అవసరమైన పిల్లల వివరాలు</p>
       </div>
       <div class="header-right">
         <div id="syncBadge" class="badge">Mode: Checking...</div>
@@ -143,7 +141,7 @@
     <div id="statsBox" class="stats admin-only"></div>
 
     <div class="card">
-      <h2 id="formTitle">కొత్త విద్యార్థి వివరాలు నమోదు చేయండి</h2>
+      <h2 id="formTitle" style="display:none;"></h2>
       <form id="entryForm">
         <input type="hidden" id="recordId" />
         <div class="grid">
@@ -172,6 +170,10 @@
             </select>
           </div>
           <div>
+            <label for="caste">Caste (కులం) *</label>
+            <select id="caste" required></select>
+          </div>
+          <div>
             <label for="category">Category (వర్గం) *</label>
             <select id="category" required></select>
           </div>
@@ -194,6 +196,7 @@
       <div class="filters">
         <input id="searchInput" placeholder="Search by student name or UDISE..." />
         <select id="filterSchool"></select>
+        <select id="filterCaste"></select>
         <select id="filterCategory"></select>
       </div>
       <div class="table-wrap">
@@ -206,6 +209,7 @@
               <th>Student Name</th>
               <th>Class</th>
               <th>Gender</th>
+              <th>Caste</th>
               <th>Category</th>
               <th>Remarks</th>
               <th>Actions</th>
@@ -257,8 +261,16 @@
       "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"
     ];
 
+    const CASTES = [
+      "SC-I", "SC-II", "SC-III",
+      "ST",
+      "BC-A", "BC-B", "BC-C", "BC-D", "BC-E",
+      "OC"
+    ];
+
     const CATEGORIES = [
       "అనాథ పిల్లలు (Orphans)",
+      "సెమీ అనాథ పిల్లలు (Semi Orphans)",
       "పేద పిల్లలు (Poor / Destitute)",
       "వీధి పిల్లలు (Street Children)",
       "బాల కార్మికులు (Child Labour)",
@@ -278,8 +290,10 @@
     const schoolSelect = document.getElementById("schoolSelect");
     const udiseCodeInput = document.getElementById("udiseCode");
     const classSelect = document.getElementById("className");
+    const casteSelect = document.getElementById("caste");
     const categorySelect = document.getElementById("category");
     const filterSchool = document.getElementById("filterSchool");
+    const filterCaste = document.getElementById("filterCaste");
     const filterCategory = document.getElementById("filterCategory");
     const searchInput = document.getElementById("searchInput");
     const recordsBody = document.getElementById("recordsBody");
@@ -339,6 +353,12 @@
       classSelect.innerHTML = '<option value="">-- Class Select చేయండి --</option>' +
         CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
+      casteSelect.innerHTML = '<option value="">-- Caste Select చేయండి --</option>' +
+        CASTES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      filterCaste.innerHTML = '<option value="">All Castes</option>' +
+        CASTES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
       categorySelect.innerHTML = CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
       filterCategory.innerHTML = '<option value="">All Categories</option>' +
         CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -395,20 +415,22 @@
     function renderTable() {
       const q = searchInput.value.trim().toLowerCase();
       const sFilter = filterSchool.value;
+      const csFilter = filterCaste.value;
       const cFilter = filterCategory.value;
 
       const filtered = records.filter(r => {
         if (sFilter && r.schoolName !== sFilter) return false;
+        if (csFilter && r.caste !== csFilter) return false;
         if (cFilter && r.category !== cFilter) return false;
         if (q) {
-          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""}`.toLowerCase();
+          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""} ${r.caste || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       if (!filtered.length) {
-        recordsBody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">No records found</td></tr>';
+        recordsBody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;">No records found</td></tr>';
         return;
       }
 
@@ -420,6 +442,7 @@
           <td>${esc(r.studentName)}</td>
           <td>${esc(r.className)}</td>
           <td>${esc(r.gender)}</td>
+          <td>${esc(r.caste)}</td>
           <td>${esc(r.category)}</td>
           <td>${esc(r.remarks)}</td>
           <td>
@@ -440,7 +463,7 @@
       udiseCodeInput.value = opt?.dataset?.udise || "";
     });
 
-    [searchInput, filterSchool, filterCategory].forEach(el => {
+    [searchInput, filterSchool, filterCaste, filterCategory].forEach(el => {
       el.addEventListener("input", renderTable);
       el.addEventListener("change", renderTable);
     });
@@ -449,7 +472,8 @@
       entryForm.reset();
       recordIdInput.value = "";
       udiseCodeInput.value = "";
-      formTitle.textContent = "కొత్త విద్యార్థి వివరాలు నమోదు చేయండి";
+      formTitle.textContent = "";
+      formTitle.style.display = "none";
       saveBtn.textContent = "Save Entry";
       cancelEditBtn.style.display = "none";
     }
@@ -466,9 +490,11 @@
       document.getElementById("studentName").value = r.studentName || "";
       classSelect.value = r.className || "";
       document.getElementById("gender").value = r.gender || "Boy";
+      casteSelect.value = r.caste || "";
       categorySelect.value = r.category || CATEGORIES[0];
       document.getElementById("remarks").value = r.remarks || "";
-      formTitle.textContent = "విద్యార్థి వివరాలు సవరించండి (Edit)";
+      formTitle.textContent = "Edit Entry";
+      formTitle.style.display = "block";
       saveBtn.textContent = "Update Entry";
       cancelEditBtn.style.display = "inline-block";
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -499,6 +525,7 @@
         studentName: document.getElementById("studentName").value.trim(),
         className: classSelect.value,
         gender: document.getElementById("gender").value,
+        caste: casteSelect.value,
         category: categorySelect.value,
         remarks: document.getElementById("remarks").value.trim(),
         updatedAt: new Date().toISOString()
@@ -531,7 +558,7 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       if (!isAdmin()) return;
-      const headers = ["id","schoolName","udiseCode","studentName","className","gender","category","remarks","updatedAt"];
+      const headers = ["id","schoolName","udiseCode","studentName","className","gender","caste","category","remarks","updatedAt"];
       const lines = [
         headers.join(","),
         ...records.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
