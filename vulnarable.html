@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,21 +29,21 @@
     .header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-radius: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .header h1 { margin: 0; font-size: 22px; }
+    .header h1 { margin: 0; font-size: 21px; }
     .header-right { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .badge {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.35);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -53,20 +53,24 @@
       background: var(--card);
       border: 1px solid #e2e8f0;
       border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(15,23,42,0.04);
     }
-    .card h2 { margin: 0 0 14px; font-size: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 18px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
     }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .remarks-row {
+      margin-top: 10px;
+      max-width: 520px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 14px;
@@ -74,8 +78,14 @@
       color: var(--text);
     }
     input[readonly] { background: #f1f5f9; color: var(--muted); }
-    textarea { min-height: 76px; resize: vertical; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    textarea {
+      height: 44px;
+      min-height: 44px;
+      max-height: 90px;
+      resize: vertical;
+      line-height: 1.35;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     button {
       border: none;
       border-radius: 8px;
@@ -90,12 +100,13 @@
     .btn-light { background: #ffffff; color: var(--primary-dark); }
     .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; }
     .btn-edit { background: var(--warn); color: #fff; padding: 6px 10px; font-size: 12px; }
-    .status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px; }
+    .status { margin-top: 8px; font-size: 13px; color: var(--ok); font-weight: 600; min-height: 18px; }
+    .status.error { color: var(--danger); }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .stat {
       background: var(--card);
@@ -146,7 +157,7 @@
         <input type="hidden" id="recordId" />
         <div class="grid">
           <div>
-            <label for="schoolSelect">School Name (పాఠశాల పేరు) *</label>
+            <label for="schoolSelect">School Name *</label>
             <select id="schoolSelect" required></select>
           </div>
           <div>
@@ -154,11 +165,11 @@
             <input id="udiseCode" readonly placeholder="Auto-filled" />
           </div>
           <div>
-            <label for="studentName">Student Name (విద్యార్థి పేరు) *</label>
+            <label for="studentName">Student Name *</label>
             <input id="studentName" required placeholder="Enter student name" />
           </div>
           <div>
-            <label for="className">Class / తరగతి *</label>
+            <label for="className">Class *</label>
             <select id="className" required></select>
           </div>
           <div>
@@ -170,7 +181,7 @@
             </select>
           </div>
           <div>
-            <label for="caste">Caste (కులం) *</label>
+            <label for="caste">Caste *</label>
             <select id="caste" required></select>
           </div>
           <div>
@@ -178,8 +189,8 @@
             <select id="category" required></select>
           </div>
         </div>
-        <div style="margin-top:14px;">
-          <label for="remarks">Remarks / వివరాలు</label>
+        <div class="remarks-row">
+          <label for="remarks">Remarks</label>
           <textarea id="remarks" placeholder="Optional notes..."></textarea>
         </div>
         <div class="actions">
@@ -192,7 +203,7 @@
     </div>
 
     <div class="card admin-only">
-      <h2>నమోదు చేసిన వివరాలు (Records)</h2>
+      <h2>Records</h2>
       <div class="filters">
         <input id="searchInput" placeholder="Search by student name or UDISE..." />
         <select id="filterSchool"></select>
@@ -210,7 +221,7 @@
               <th>Class</th>
               <th>Gender</th>
               <th>Caste</th>
-              <th>Category</th>
+              <th>Category (వర్గం)</th>
               <th>Remarks</th>
               <th>Actions</th>
             </tr>
@@ -304,6 +315,11 @@
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
 
+    function setStatus(msg, isError = false) {
+      statusMsg.textContent = msg;
+      statusMsg.classList.toggle("error", isError);
+    }
+
     function isAdmin() {
       return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
     }
@@ -321,13 +337,13 @@
         applyAdminUI();
         return;
       }
-      const pin = prompt("MEO / Admin PIN ఎంటర్ చేయండి:");
+      const pin = prompt("Enter MEO / Admin PIN:");
       if (pin === null) return;
       if (pin.trim() === ADMIN_PIN) {
         sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
         applyAdminUI();
       } else {
-        alert("తప్పు PIN.");
+        alert("Invalid PIN.");
       }
     });
 
@@ -344,16 +360,16 @@
     }
 
     function initDropdowns() {
-      schoolSelect.innerHTML = '<option value="">-- School Select చేయండి --</option>' +
+      schoolSelect.innerHTML = '<option value="">-- Select School --</option>' +
         SCHOOLS.map(s => `<option value="${esc(s.name)}" data-udise="${esc(s.udise)}">${esc(s.name)}</option>`).join("");
 
       filterSchool.innerHTML = `<option value="">All Schools (${SCHOOLS.length})</option>` +
         SCHOOLS.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
 
-      classSelect.innerHTML = '<option value="">-- Class Select చేయండి --</option>' +
+      classSelect.innerHTML = '<option value="">-- Select Class --</option>' +
         CLASSES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
-      casteSelect.innerHTML = '<option value="">-- Caste Select చేయండి --</option>' +
+      casteSelect.innerHTML = '<option value="">-- Select Caste --</option>' +
         CASTES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
       filterCaste.innerHTML = '<option value="">All Castes</option>' +
@@ -502,15 +518,19 @@
 
     window.deleteRecord = async function(id) {
       if (!isAdmin()) return;
-      if (!confirm("ఈ రికార్డును తొలగించాలా?")) return;
+      if (!confirm("Delete this record?")) return;
       records = records.filter(x => String(x.id) !== String(id));
       saveLocal();
       renderAll();
       if (hasSheetUrl()) {
-        statusMsg.textContent = "Deleting from Google Sheet...";
+        setStatus("Deleting from Google Sheet...");
         await postSheetAction({ action: "delete", id });
         setTimeout(async () => {
-          try { await fetchSheetRecords(); renderAll(); statusMsg.textContent = "Deleted & synced."; } catch {}
+          try {
+            await fetchSheetRecords();
+            renderAll();
+            setStatus("Deleted successfully.");
+          } catch {}
         }, 1200);
       }
     };
@@ -538,21 +558,19 @@
       saveLocal();
       renderAll();
       resetForm();
+      setStatus("Saved successfully.");
 
       if (hasSheetUrl()) {
-        statusMsg.textContent = "Syncing to Google Sheet...";
         await postSheetAction({ action: "upsert", record });
         setTimeout(async () => {
           try {
             await fetchSheetRecords();
             renderAll();
-            statusMsg.textContent = "Saved & synced with Google Sheet.";
+            setStatus("Saved successfully.");
           } catch {
-            statusMsg.textContent = "Saved locally; sheet refresh pending.";
+            setStatus("Saved successfully.", false);
           }
         }, 1400);
-      } else {
-        statusMsg.textContent = "Saved in Local Storage.";
       }
     });
 
@@ -585,7 +603,7 @@
         renderAll();
       } catch (err) {
         syncBadge.textContent = "Mode: Local (Sheet Error)";
-        statusMsg.textContent = "Sheet sync error: " + err.message;
+        setStatus("Sheet sync error: " + err.message, true);
       }
     }
 
