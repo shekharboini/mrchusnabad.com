@@ -188,6 +188,18 @@
             <label for="category">Category (వర్గం) *</label>
             <select id="category" required></select>
           </div>
+          <div>
+            <label for="mobileNumber">Parent / Guardian Mobile Number *</label>
+            <input
+              id="mobileNumber"
+              type="tel"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+              placeholder="10-digit mobile number"
+            />
+          </div>
         </div>
         <div class="remarks-row">
           <label for="remarks">Remarks</label>
@@ -205,7 +217,7 @@
     <div class="card admin-only">
       <h2>Records</h2>
       <div class="filters">
-        <input id="searchInput" placeholder="Search by student name or UDISE..." />
+        <input id="searchInput" placeholder="Search by student, UDISE, or mobile..." />
         <select id="filterSchool"></select>
         <select id="filterCaste"></select>
         <select id="filterCategory"></select>
@@ -222,6 +234,7 @@
               <th>Gender</th>
               <th>Caste</th>
               <th>Category (వర్గం)</th>
+              <th>Mobile Number</th>
               <th>Remarks</th>
               <th>Actions</th>
             </tr>
@@ -303,6 +316,7 @@
     const classSelect = document.getElementById("className");
     const casteSelect = document.getElementById("caste");
     const categorySelect = document.getElementById("category");
+    const mobileNumberInput = document.getElementById("mobileNumber");
     const filterSchool = document.getElementById("filterSchool");
     const filterCaste = document.getElementById("filterCaste");
     const filterCategory = document.getElementById("filterCategory");
@@ -439,14 +453,14 @@
         if (csFilter && r.caste !== csFilter) return false;
         if (cFilter && r.category !== cFilter) return false;
         if (q) {
-          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""} ${r.caste || ""}`.toLowerCase();
+          const hay = `${r.studentName || ""} ${r.udiseCode || ""} ${r.schoolName || ""} ${r.caste || ""} ${r.mobileNumber || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       if (!filtered.length) {
-        recordsBody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;">No records found</td></tr>';
+        recordsBody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:#64748b;">No records found</td></tr>';
         return;
       }
 
@@ -460,6 +474,7 @@
           <td>${esc(r.gender)}</td>
           <td>${esc(r.caste)}</td>
           <td>${esc(r.category)}</td>
+          <td>${esc(r.mobileNumber)}</td>
           <td>${esc(r.remarks)}</td>
           <td>
             <button class="btn-edit" onclick="startEdit('${esc(r.id)}')">Edit</button>
@@ -477,6 +492,10 @@
     schoolSelect.addEventListener("change", () => {
       const opt = schoolSelect.selectedOptions[0];
       udiseCodeInput.value = opt?.dataset?.udise || "";
+    });
+
+    mobileNumberInput.addEventListener("input", () => {
+      mobileNumberInput.value = mobileNumberInput.value.replace(/\D/g, "").slice(0, 10);
     });
 
     [searchInput, filterSchool, filterCaste, filterCategory].forEach(el => {
@@ -508,6 +527,7 @@
       document.getElementById("gender").value = r.gender || "Boy";
       casteSelect.value = r.caste || "";
       categorySelect.value = r.category || CATEGORIES[0];
+      mobileNumberInput.value = r.mobileNumber || "";
       document.getElementById("remarks").value = r.remarks || "";
       formTitle.textContent = "Edit Entry";
       formTitle.style.display = "block";
@@ -547,6 +567,7 @@
         gender: document.getElementById("gender").value,
         caste: casteSelect.value,
         category: categorySelect.value,
+        mobileNumber: mobileNumberInput.value.trim(),
         remarks: document.getElementById("remarks").value.trim(),
         updatedAt: new Date().toISOString()
       };
@@ -576,7 +597,7 @@
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
       if (!isAdmin()) return;
-      const headers = ["id","schoolName","udiseCode","studentName","className","gender","caste","category","remarks","updatedAt"];
+      const headers = ["id","schoolName","udiseCode","studentName","className","gender","caste","category","mobileNumber","remarks","updatedAt"];
       const lines = [
         headers.join(","),
         ...records.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))
